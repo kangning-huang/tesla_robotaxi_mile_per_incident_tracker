@@ -464,6 +464,7 @@ const fleetData = [
     { date: '2026-11-26', size: 778 },
     { date: '2026-11-27', size: 778 },
     { date: '2026-11-28', size: 777 },
+    { date: '2026-11-29', size: 777 },
 ];
 
 // Compute exponential trend parameters via log-linear regression on incidentData
