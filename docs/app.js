@@ -205,7 +205,7 @@ const incidentDataActive = incidentDataActiveStationary;
 // Latest active fleet size (from fleet_data.json). Corrected from a bogus
 // scraped value (-94752) that came from a subtraction bug during a scrape
 // where Bay Area active vehicles were missing from the source.
-const latestActiveFleetSize = 791;
+const latestActiveFleetSize = 800;
 
 // Fleet mode toggle state: 'total' or 'active'
 let fleetMode = 'total';
@@ -467,6 +467,7 @@ const fleetData = [
     { date: '2026-11-29', size: 777 },
     { date: '2026-11-30', size: 777 },
     { date: '2026-12-02', size: 791 },
+    { date: '2026-12-03', size: 800 },
 ];
 
 // Compute exponential trend parameters via log-linear regression on incidentData
