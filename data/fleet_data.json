@@ -1,7 +1,7 @@
 {
   "metadata": {
     "description": "Tesla Robotaxi fleet size data from robotaxitracker.com (scraped) and news sources",
-    "last_updated": "2026-12-06",
+    "last_updated": "2026-12-08",
     "sources": [
       "robotaxitracker.com (primary - automated scraping)",
       "Tesla official announcements",
@@ -4091,6 +4091,15 @@
       "source": "robotaxitracker.com",
       "notes": "Current fleet: 817 Austin + None Bay Area = 817 total",
       "austin_active_vehicles": 817
+    },
+    {
+      "date": "2026-12-08",
+      "austin_vehicles": 832,
+      "bayarea_vehicles": null,
+      "total_robotaxi": 832,
+      "source": "robotaxitracker.com",
+      "notes": "Current fleet: 832 Austin + None Bay Area = 832 total",
+      "austin_active_vehicles": 832
     }
   ],
   "assumptions": {
