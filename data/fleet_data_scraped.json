@@ -1,18 +1,18 @@
 {
   "metadata": {
-    "scraped_at": "2026-12-13T21:32:49.167600",
+    "scraped_at": "2026-12-15T01:39:55.482452",
     "source": "https://robotaxitracker.com",
     "scraper_version": "2.0.0"
   },
   "current_fleet": {
-    "austin_vehicles": null,
+    "austin_vehicles": 866,
     "bayarea_vehicles": null,
     "total_vehicles": null,
     "austin_available": null,
     "bayarea_available": null
   },
   "active_fleet": {
-    "austin_active": null,
+    "austin_active": 866,
     "bayarea_active": null,
     "total_active": null
   },
