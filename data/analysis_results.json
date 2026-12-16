@@ -1,9 +1,9 @@
 {
-  "analysis_date": "2026-12-15T01:38:21.313394",
+  "analysis_date": "2026-12-16T02:18:35.377418",
   "service_start": "2025-06-25",
   "data_source": "nhtsa",
   "fleet_data_source": "total",
-  "incident_count": 51,
+  "incident_count": 72,
   "daily_miles_assumption": 115,
   "excluded_dates": [
     "2026-01-25",
@@ -29,9 +29,9 @@
       "cumulative_miles": 8625,
       "cumulative_incidents": 1,
       "cumulative_mpi": 8625.0,
-      "roadway_type": "Street",
-      "precrash_speed_mph": 8,
-      "precrash_movement": "Other, see Narrative"
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 2,
+      "precrash_movement": "Making Right Turn"
     },
     {
       "incident_number": 2,
@@ -58,8 +58,8 @@
       "cumulative_incidents": 3,
       "cumulative_mpi": 3795.0,
       "roadway_type": "Street",
-      "precrash_speed_mph": 0,
-      "precrash_movement": "Stopped"
+      "precrash_speed_mph": 8,
+      "precrash_movement": "Other, see Narrative"
     },
     {
       "incident_number": 4,
@@ -71,9 +71,9 @@
       "cumulative_miles": 12765,
       "cumulative_incidents": 4,
       "cumulative_mpi": 3191.25,
-      "roadway_type": "Intersection",
-      "precrash_speed_mph": 2,
-      "precrash_movement": "Making Right Turn"
+      "roadway_type": "Street",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
     },
     {
       "incident_number": 5,
@@ -99,9 +99,9 @@
       "cumulative_miles": 15525,
       "cumulative_incidents": 6,
       "cumulative_mpi": 2587.5,
-      "roadway_type": "Street",
-      "precrash_speed_mph": 0,
-      "precrash_movement": "Stopped"
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 2,
+      "precrash_movement": "Making Right Turn"
     },
     {
       "incident_number": 7,
@@ -113,9 +113,9 @@
       "cumulative_miles": 16905,
       "cumulative_incidents": 7,
       "cumulative_mpi": 2415.0,
-      "roadway_type": "Street",
-      "precrash_speed_mph": 8,
-      "precrash_movement": "Other, see Narrative"
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 2,
+      "precrash_movement": "Making Right Turn"
     },
     {
       "incident_number": 8,
@@ -127,9 +127,9 @@
       "cumulative_miles": 18285,
       "cumulative_incidents": 8,
       "cumulative_mpi": 2285.625,
-      "roadway_type": "Intersection",
-      "precrash_speed_mph": 2,
-      "precrash_movement": "Making Right Turn"
+      "roadway_type": "Street",
+      "precrash_speed_mph": 8,
+      "precrash_movement": "Other, see Narrative"
     },
     {
       "incident_number": 9,
@@ -141,9 +141,9 @@
       "cumulative_miles": 19665,
       "cumulative_incidents": 9,
       "cumulative_mpi": 2185.0,
-      "roadway_type": "Intersection",
-      "precrash_speed_mph": 2,
-      "precrash_movement": "Making Right Turn"
+      "roadway_type": "Street",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
     },
     {
       "incident_number": 10,
@@ -155,9 +155,9 @@
       "cumulative_miles": 120865,
       "cumulative_incidents": 10,
       "cumulative_mpi": 12086.5,
-      "roadway_type": "Parking Lot",
-      "precrash_speed_mph": 6,
-      "precrash_movement": "Making Left Turn"
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 27,
+      "precrash_movement": "Stopped"
     },
     {
       "incident_number": 11,
@@ -170,8 +170,8 @@
       "cumulative_incidents": 11,
       "cumulative_mpi": 11144.545454545454,
       "roadway_type": "Intersection",
-      "precrash_speed_mph": 27,
-      "precrash_movement": "Stopped"
+      "precrash_speed_mph": 6,
+      "precrash_movement": "Proceeding Straight"
     },
     {
       "incident_number": 12,
@@ -183,9 +183,9 @@
       "cumulative_miles": 124315,
       "cumulative_incidents": 12,
       "cumulative_mpi": 10359.583333333334,
-      "roadway_type": "Street",
-      "precrash_speed_mph": 0,
-      "precrash_movement": "Stopped"
+      "roadway_type": "Parking Lot",
+      "precrash_speed_mph": 6,
+      "precrash_movement": "Making Left Turn"
     },
     {
       "incident_number": 13,
@@ -197,9 +197,9 @@
       "cumulative_miles": 126040,
       "cumulative_incidents": 13,
       "cumulative_mpi": 9695.384615384615,
-      "roadway_type": "Intersection",
-      "precrash_speed_mph": 6,
-      "precrash_movement": "Proceeding Straight"
+      "roadway_type": "Street",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
     },
     {
       "incident_number": 14,
@@ -239,9 +239,9 @@
       "cumulative_miles": 131215,
       "cumulative_incidents": 16,
       "cumulative_mpi": 8200.9375,
-      "roadway_type": "Parking Lot",
-      "precrash_speed_mph": 6,
-      "precrash_movement": "Making Left Turn"
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 27,
+      "precrash_movement": "Stopped"
     },
     {
       "incident_number": 17,
@@ -253,9 +253,9 @@
       "cumulative_miles": 132940,
       "cumulative_incidents": 17,
       "cumulative_mpi": 7820.0,
-      "roadway_type": "Intersection",
-      "precrash_speed_mph": 27,
-      "precrash_movement": "Stopped"
+      "roadway_type": "Parking Lot",
+      "precrash_speed_mph": 6,
+      "precrash_movement": "Making Left Turn"
     },
     {
       "incident_number": 18,
@@ -380,8 +380,8 @@
       "cumulative_incidents": 26,
       "cumulative_mpi": 18121.346153846152,
       "roadway_type": "Street",
-      "precrash_speed_mph": 4,
-      "precrash_movement": "Proceeding Straight"
+      "precrash_speed_mph": 9,
+      "precrash_movement": "Lane / Road Departure"
     },
     {
       "incident_number": 27,
@@ -436,8 +436,8 @@
       "cumulative_incidents": 30,
       "cumulative_mpi": 16226.5,
       "roadway_type": "Street",
-      "precrash_speed_mph": 9,
-      "precrash_movement": "Lane / Road Departure"
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
     },
     {
       "incident_number": 31,
@@ -477,9 +477,9 @@
       "cumulative_miles": 498525,
       "cumulative_incidents": 33,
       "cumulative_mpi": 15106.818181818182,
-      "roadway_type": "Street",
-      "precrash_speed_mph": 9,
-      "precrash_movement": "Lane / Road Departure"
+      "roadway_type": "Parking Lot",
+      "precrash_speed_mph": 1,
+      "precrash_movement": "Backing"
     },
     {
       "incident_number": 34,
@@ -491,9 +491,9 @@
       "cumulative_miles": 502435,
       "cumulative_incidents": 34,
       "cumulative_mpi": 14777.5,
-      "roadway_type": "Parking Lot",
-      "precrash_speed_mph": 1,
-      "precrash_movement": "Backing"
+      "roadway_type": "Street",
+      "precrash_speed_mph": 4,
+      "precrash_movement": "Proceeding Straight"
     },
     {
       "incident_number": 35,
@@ -506,8 +506,8 @@
       "cumulative_incidents": 35,
       "cumulative_mpi": 14467.0,
       "roadway_type": "Street",
-      "precrash_speed_mph": 0,
-      "precrash_movement": "Stopped"
+      "precrash_speed_mph": 9,
+      "precrash_movement": "Lane / Road Departure"
     },
     {
       "incident_number": 36,
@@ -577,9 +577,9 @@
       "cumulative_miles": 2028140,
       "cumulative_incidents": 40,
       "cumulative_mpi": 50703.5,
-      "roadway_type": "Intersection",
+      "roadway_type": "Parking Lot",
       "precrash_speed_mph": 0,
-      "precrash_movement": "Stopped"
+      "precrash_movement": "Backing"
     },
     {
       "incident_number": 41,
@@ -591,9 +591,9 @@
       "cumulative_miles": 2041020,
       "cumulative_incidents": 41,
       "cumulative_mpi": 49780.9756097561,
-      "roadway_type": "Parking Lot",
+      "roadway_type": "Intersection",
       "precrash_speed_mph": 0,
-      "precrash_movement": "Backing"
+      "precrash_movement": "Stopped"
     },
     {
       "incident_number": 42,
@@ -648,7 +648,7 @@
       "cumulative_incidents": 45,
       "cumulative_mpi": 66076.44444444444,
       "roadway_type": "Parking Lot",
-      "precrash_speed_mph": 1,
+      "precrash_speed_mph": 5,
       "precrash_movement": "Proceeding Straight"
     },
     {
@@ -676,7 +676,7 @@
       "cumulative_incidents": 47,
       "cumulative_mpi": 63935.10638297872,
       "roadway_type": "Parking Lot",
-      "precrash_speed_mph": 5,
+      "precrash_speed_mph": 1,
       "precrash_movement": "Proceeding Straight"
     },
     {
@@ -695,28 +695,28 @@
     },
     {
       "incident_number": 49,
+      "incident_date": "2026-08-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 15755,
+      "mpi_since_previous": 15755,
+      "avg_fleet_size": 137.0,
+      "cumulative_miles": 3036460,
+      "cumulative_incidents": 49,
+      "cumulative_mpi": 61968.57142857143,
+      "roadway_type": "Parking Lot",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Parked"
+    },
+    {
+      "incident_number": 50,
       "incident_date": "2026-09-01",
       "days_since_previous": 31,
       "miles_since_previous": 512785,
       "mpi_since_previous": 512785,
       "avg_fleet_size": 139.34375,
-      "cumulative_miles": 3533490,
-      "cumulative_incidents": 49,
-      "cumulative_mpi": 72112.04081632652,
-      "roadway_type": "Street",
-      "precrash_speed_mph": 0,
-      "precrash_movement": "Stopped"
-    },
-    {
-      "incident_number": 50,
-      "incident_date": "2026-09-01",
-      "days_since_previous": 0,
-      "miles_since_previous": 12650,
-      "mpi_since_previous": 12650,
-      "avg_fleet_size": 110.0,
-      "cumulative_miles": 3546140,
+      "cumulative_miles": 3549245,
       "cumulative_incidents": 50,
-      "cumulative_mpi": 70922.8,
+      "cumulative_mpi": 70984.9,
       "roadway_type": "Parking Lot",
       "precrash_speed_mph": 3,
       "precrash_movement": "Proceeding Straight"
@@ -728,44 +728,338 @@
       "miles_since_previous": 12650,
       "mpi_since_previous": 12650,
       "avg_fleet_size": 110.0,
-      "cumulative_miles": 3558790,
+      "cumulative_miles": 3561895,
       "cumulative_incidents": 51,
-      "cumulative_mpi": 69780.19607843137,
+      "cumulative_mpi": 69841.07843137255,
+      "roadway_type": "Street",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
+    },
+    {
+      "incident_number": 52,
+      "incident_date": "2026-09-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 12650,
+      "mpi_since_previous": 12650,
+      "avg_fleet_size": 110.0,
+      "cumulative_miles": 3574545,
+      "cumulative_incidents": 52,
+      "cumulative_mpi": 68741.25,
       "roadway_type": "Parking Lot",
       "precrash_speed_mph": 0,
       "precrash_movement": "Stopped"
+    },
+    {
+      "incident_number": 53,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 30,
+      "miles_since_previous": 664355,
+      "mpi_since_previous": 664355,
+      "avg_fleet_size": 186.3548387096774,
+      "cumulative_miles": 4238900,
+      "cumulative_incidents": 53,
+      "cumulative_mpi": 79979.24528301887,
+      "roadway_type": "Street",
+      "precrash_speed_mph": 3,
+      "precrash_movement": "Making Left Turn"
+    },
+    {
+      "incident_number": 54,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4263165,
+      "cumulative_incidents": 54,
+      "cumulative_mpi": 78947.5,
+      "roadway_type": "Street",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
+    },
+    {
+      "incident_number": 55,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4287430,
+      "cumulative_incidents": 55,
+      "cumulative_mpi": 77953.27272727272,
+      "roadway_type": "Street",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
+    },
+    {
+      "incident_number": 56,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4311695,
+      "cumulative_incidents": 56,
+      "cumulative_mpi": 76994.55357142857,
+      "roadway_type": "Street",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Backing"
+    },
+    {
+      "incident_number": 57,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4335960,
+      "cumulative_incidents": 57,
+      "cumulative_mpi": 76069.47368421052,
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
+    },
+    {
+      "incident_number": 58,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4360225,
+      "cumulative_incidents": 58,
+      "cumulative_mpi": 75176.29310344828,
+      "roadway_type": "Parking Lot",
+      "precrash_speed_mph": 1,
+      "precrash_movement": "Making Right Turn"
+    },
+    {
+      "incident_number": 59,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4384490,
+      "cumulative_incidents": 59,
+      "cumulative_mpi": 74313.38983050847,
+      "roadway_type": "Street",
+      "precrash_speed_mph": 45,
+      "precrash_movement": "Proceeding Straight"
+    },
+    {
+      "incident_number": 60,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4408755,
+      "cumulative_incidents": 60,
+      "cumulative_mpi": 73479.25,
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 1,
+      "precrash_movement": "Making Left Turn"
+    },
+    {
+      "incident_number": 61,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4433020,
+      "cumulative_incidents": 61,
+      "cumulative_mpi": 72672.45901639345,
+      "roadway_type": "Parking Lot",
+      "precrash_speed_mph": 2,
+      "precrash_movement": "Making Right Turn"
+    },
+    {
+      "incident_number": 62,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4457285,
+      "cumulative_incidents": 62,
+      "cumulative_mpi": 71891.69354838709,
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 4,
+      "precrash_movement": "Proceeding Straight"
+    },
+    {
+      "incident_number": 63,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4481550,
+      "cumulative_incidents": 63,
+      "cumulative_mpi": 71135.71428571429,
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 2,
+      "precrash_movement": "Proceeding Straight"
+    },
+    {
+      "incident_number": 64,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4505815,
+      "cumulative_incidents": 64,
+      "cumulative_mpi": 70403.359375,
+      "roadway_type": "Street",
+      "precrash_speed_mph": 3,
+      "precrash_movement": "Proceeding Straight"
+    },
+    {
+      "incident_number": 65,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4530080,
+      "cumulative_incidents": 65,
+      "cumulative_mpi": 69693.53846153847,
+      "roadway_type": "Street",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
+    },
+    {
+      "incident_number": 66,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4554345,
+      "cumulative_incidents": 66,
+      "cumulative_mpi": 69005.22727272728,
+      "roadway_type": "Parking Lot",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
+    },
+    {
+      "incident_number": 67,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4578610,
+      "cumulative_incidents": 67,
+      "cumulative_mpi": 68337.46268656716,
+      "roadway_type": "Parking Lot",
+      "precrash_speed_mph": 1,
+      "precrash_movement": "Making Left Turn"
+    },
+    {
+      "incident_number": 68,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4602875,
+      "cumulative_incidents": 68,
+      "cumulative_mpi": 67689.33823529411,
+      "roadway_type": "Street",
+      "precrash_speed_mph": 1,
+      "precrash_movement": "Making Left Turn"
+    },
+    {
+      "incident_number": 69,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4627140,
+      "cumulative_incidents": 69,
+      "cumulative_mpi": 67060.0,
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 1,
+      "precrash_movement": "Making Left Turn"
+    },
+    {
+      "incident_number": 70,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4651405,
+      "cumulative_incidents": 70,
+      "cumulative_mpi": 66448.64285714286,
+      "roadway_type": "Street",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
+    },
+    {
+      "incident_number": 71,
+      "incident_date": "2026-10-01",
+      "days_since_previous": 0,
+      "miles_since_previous": 24265,
+      "mpi_since_previous": 24265,
+      "avg_fleet_size": 211.0,
+      "cumulative_miles": 4675670,
+      "cumulative_incidents": 71,
+      "cumulative_mpi": 65854.50704225352,
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 0,
+      "precrash_movement": "Stopped"
+    },
+    {
+      "incident_number": 72,
+      "incident_date": "2026-11-01",
+      "days_since_previous": 31,
+      "miles_since_previous": 1211295,
+      "mpi_since_previous": 1211295,
+      "avg_fleet_size": 329.15625,
+      "cumulative_miles": 5886965,
+      "cumulative_incidents": 72,
+      "cumulative_mpi": 81763.40277777778,
+      "roadway_type": "Intersection",
+      "precrash_speed_mph": 2,
+      "precrash_movement": "Proceeding Straight"
     }
   ],
   "trend_analysis": {
     "best_model": "exponential",
     "best_fit": {
       "type": "exponential",
-      "a": 1904.4109804184534,
-      "b": 0.00894713658503973,
-      "r_squared": 0.41447179382496946,
+      "a": 2394.812661140624,
+      "b": 0.006682607141916141,
+      "r_squared": 0.40063211461497283,
       "interpretation": "improving",
-      "growth_rate_per_day": 0.00894713658503973,
-      "doubling_time_days": 77.47139813635329,
+      "growth_rate_per_day": 0.006682607141916141,
+      "doubling_time_days": 103.72406544928143,
       "halving_time_days": null
     },
     "all_models": {
       "exponential": {
         "type": "exponential",
-        "a": 1904.4109804184534,
-        "b": 0.00894713658503973,
-        "r_squared": 0.41447179382496946,
+        "a": 2394.812661140624,
+        "b": 0.006682607141916141,
+        "r_squared": 0.40063211461497283,
         "interpretation": "improving",
-        "growth_rate_per_day": 0.00894713658503973,
-        "doubling_time_days": 77.47139813635329,
+        "growth_rate_per_day": 0.006682607141916141,
+        "doubling_time_days": 103.72406544928143,
         "halving_time_days": null
       }
     }
   },
   "summary": {
-    "average_mpi": 69780.19607843137,
-    "latest_mpi": 12650,
-    "cumulative_mpi": 69780.19607843137,
-    "total_miles": 3558790,
+    "average_mpi": 81763.40277777778,
+    "latest_mpi": 1211295,
+    "cumulative_mpi": 81763.40277777778,
+    "total_miles": 5886965,
     "total_excluded_days": 2
   },
   "active_fleet": {
@@ -780,9 +1074,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 1,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Street",
-        "precrash_speed_mph": 8,
-        "precrash_movement": "Other, see Narrative"
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 2,
+        "precrash_movement": "Making Right Turn"
       },
       {
         "incident_number": 2,
@@ -809,8 +1103,8 @@
         "cumulative_incidents": 3,
         "cumulative_mpi": 0.0,
         "roadway_type": "Street",
-        "precrash_speed_mph": 0,
-        "precrash_movement": "Stopped"
+        "precrash_speed_mph": 8,
+        "precrash_movement": "Other, see Narrative"
       },
       {
         "incident_number": 4,
@@ -822,9 +1116,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 4,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Intersection",
-        "precrash_speed_mph": 2,
-        "precrash_movement": "Making Right Turn"
+        "roadway_type": "Street",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
       },
       {
         "incident_number": 5,
@@ -850,9 +1144,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 6,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Street",
-        "precrash_speed_mph": 0,
-        "precrash_movement": "Stopped"
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 2,
+        "precrash_movement": "Making Right Turn"
       },
       {
         "incident_number": 7,
@@ -864,9 +1158,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 7,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Street",
-        "precrash_speed_mph": 8,
-        "precrash_movement": "Other, see Narrative"
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 2,
+        "precrash_movement": "Making Right Turn"
       },
       {
         "incident_number": 8,
@@ -878,9 +1172,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 8,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Intersection",
-        "precrash_speed_mph": 2,
-        "precrash_movement": "Making Right Turn"
+        "roadway_type": "Street",
+        "precrash_speed_mph": 8,
+        "precrash_movement": "Other, see Narrative"
       },
       {
         "incident_number": 9,
@@ -892,9 +1186,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 9,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Intersection",
-        "precrash_speed_mph": 2,
-        "precrash_movement": "Making Right Turn"
+        "roadway_type": "Street",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
       },
       {
         "incident_number": 10,
@@ -906,9 +1200,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 10,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Parking Lot",
-        "precrash_speed_mph": 6,
-        "precrash_movement": "Making Left Turn"
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 27,
+        "precrash_movement": "Stopped"
       },
       {
         "incident_number": 11,
@@ -921,8 +1215,8 @@
         "cumulative_incidents": 11,
         "cumulative_mpi": 0.0,
         "roadway_type": "Intersection",
-        "precrash_speed_mph": 27,
-        "precrash_movement": "Stopped"
+        "precrash_speed_mph": 6,
+        "precrash_movement": "Proceeding Straight"
       },
       {
         "incident_number": 12,
@@ -934,9 +1228,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 12,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Street",
-        "precrash_speed_mph": 0,
-        "precrash_movement": "Stopped"
+        "roadway_type": "Parking Lot",
+        "precrash_speed_mph": 6,
+        "precrash_movement": "Making Left Turn"
       },
       {
         "incident_number": 13,
@@ -948,9 +1242,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 13,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Intersection",
-        "precrash_speed_mph": 6,
-        "precrash_movement": "Proceeding Straight"
+        "roadway_type": "Street",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
       },
       {
         "incident_number": 14,
@@ -990,9 +1284,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 16,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Parking Lot",
-        "precrash_speed_mph": 6,
-        "precrash_movement": "Making Left Turn"
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 27,
+        "precrash_movement": "Stopped"
       },
       {
         "incident_number": 17,
@@ -1004,9 +1298,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 17,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Intersection",
-        "precrash_speed_mph": 27,
-        "precrash_movement": "Stopped"
+        "roadway_type": "Parking Lot",
+        "precrash_speed_mph": 6,
+        "precrash_movement": "Making Left Turn"
       },
       {
         "incident_number": 18,
@@ -1131,8 +1425,8 @@
         "cumulative_incidents": 26,
         "cumulative_mpi": 0.0,
         "roadway_type": "Street",
-        "precrash_speed_mph": 4,
-        "precrash_movement": "Proceeding Straight"
+        "precrash_speed_mph": 9,
+        "precrash_movement": "Lane / Road Departure"
       },
       {
         "incident_number": 27,
@@ -1187,8 +1481,8 @@
         "cumulative_incidents": 30,
         "cumulative_mpi": 0.0,
         "roadway_type": "Street",
-        "precrash_speed_mph": 9,
-        "precrash_movement": "Lane / Road Departure"
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
       },
       {
         "incident_number": 31,
@@ -1228,9 +1522,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 33,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Street",
-        "precrash_speed_mph": 9,
-        "precrash_movement": "Lane / Road Departure"
+        "roadway_type": "Parking Lot",
+        "precrash_speed_mph": 1,
+        "precrash_movement": "Backing"
       },
       {
         "incident_number": 34,
@@ -1242,9 +1536,9 @@
         "cumulative_miles": 0,
         "cumulative_incidents": 34,
         "cumulative_mpi": 0.0,
-        "roadway_type": "Parking Lot",
-        "precrash_speed_mph": 1,
-        "precrash_movement": "Backing"
+        "roadway_type": "Street",
+        "precrash_speed_mph": 4,
+        "precrash_movement": "Proceeding Straight"
       },
       {
         "incident_number": 35,
@@ -1257,8 +1551,8 @@
         "cumulative_incidents": 35,
         "cumulative_mpi": 0.0,
         "roadway_type": "Street",
-        "precrash_speed_mph": 0,
-        "precrash_movement": "Stopped"
+        "precrash_speed_mph": 9,
+        "precrash_movement": "Lane / Road Departure"
       },
       {
         "incident_number": 36,
@@ -1328,9 +1622,9 @@
         "cumulative_miles": 228045,
         "cumulative_incidents": 40,
         "cumulative_mpi": 5701.125,
-        "roadway_type": "Intersection",
+        "roadway_type": "Parking Lot",
         "precrash_speed_mph": 0,
-        "precrash_movement": "Stopped"
+        "precrash_movement": "Backing"
       },
       {
         "incident_number": 41,
@@ -1342,9 +1636,9 @@
         "cumulative_miles": 234140,
         "cumulative_incidents": 41,
         "cumulative_mpi": 5710.731707317073,
-        "roadway_type": "Parking Lot",
+        "roadway_type": "Intersection",
         "precrash_speed_mph": 0,
-        "precrash_movement": "Backing"
+        "precrash_movement": "Stopped"
       },
       {
         "incident_number": 42,
@@ -1399,7 +1693,7 @@
         "cumulative_incidents": 45,
         "cumulative_mpi": 20125.0,
         "roadway_type": "Parking Lot",
-        "precrash_speed_mph": 1,
+        "precrash_speed_mph": 5,
         "precrash_movement": "Proceeding Straight"
       },
       {
@@ -1427,7 +1721,7 @@
         "cumulative_incidents": 47,
         "cumulative_mpi": 19890.106382978724,
         "roadway_type": "Parking Lot",
-        "precrash_speed_mph": 5,
+        "precrash_speed_mph": 1,
         "precrash_movement": "Proceeding Straight"
       },
       {
@@ -1446,28 +1740,28 @@
       },
       {
         "incident_number": 49,
+        "incident_date": "2026-08-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 14605,
+        "mpi_since_previous": 14605,
+        "avg_fleet_size": 127.0,
+        "cumulative_miles": 964045,
+        "cumulative_incidents": 49,
+        "cumulative_mpi": 19674.38775510204,
+        "roadway_type": "Parking Lot",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Parked"
+      },
+      {
+        "incident_number": 50,
         "incident_date": "2026-09-01",
         "days_since_previous": 31,
         "miles_since_previous": 487945,
         "mpi_since_previous": 487945,
         "avg_fleet_size": 132.59375,
-        "cumulative_miles": 1437385,
-        "cumulative_incidents": 49,
-        "cumulative_mpi": 29334.38775510204,
-        "roadway_type": "Street",
-        "precrash_speed_mph": 0,
-        "precrash_movement": "Stopped"
-      },
-      {
-        "incident_number": 50,
-        "incident_date": "2026-09-01",
-        "days_since_previous": 0,
-        "miles_since_previous": 12650,
-        "mpi_since_previous": 12650,
-        "avg_fleet_size": 110.0,
-        "cumulative_miles": 1450035,
+        "cumulative_miles": 1451990,
         "cumulative_incidents": 50,
-        "cumulative_mpi": 29000.7,
+        "cumulative_mpi": 29039.8,
         "roadway_type": "Parking Lot",
         "precrash_speed_mph": 3,
         "precrash_movement": "Proceeding Straight"
@@ -1479,12 +1773,306 @@
         "miles_since_previous": 12650,
         "mpi_since_previous": 12650,
         "avg_fleet_size": 110.0,
-        "cumulative_miles": 1462685,
+        "cumulative_miles": 1464640,
         "cumulative_incidents": 51,
-        "cumulative_mpi": 28680.098039215685,
+        "cumulative_mpi": 28718.43137254902,
+        "roadway_type": "Street",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
+      },
+      {
+        "incident_number": 52,
+        "incident_date": "2026-09-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 12650,
+        "mpi_since_previous": 12650,
+        "avg_fleet_size": 110.0,
+        "cumulative_miles": 1477290,
+        "cumulative_incidents": 52,
+        "cumulative_mpi": 28409.423076923078,
         "roadway_type": "Parking Lot",
         "precrash_speed_mph": 0,
         "precrash_movement": "Stopped"
+      },
+      {
+        "incident_number": 53,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 30,
+        "miles_since_previous": 664355,
+        "mpi_since_previous": 664355,
+        "avg_fleet_size": 186.3548387096774,
+        "cumulative_miles": 2141645,
+        "cumulative_incidents": 53,
+        "cumulative_mpi": 40408.3962264151,
+        "roadway_type": "Street",
+        "precrash_speed_mph": 3,
+        "precrash_movement": "Making Left Turn"
+      },
+      {
+        "incident_number": 54,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2165910,
+        "cumulative_incidents": 54,
+        "cumulative_mpi": 40109.444444444445,
+        "roadway_type": "Street",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
+      },
+      {
+        "incident_number": 55,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2190175,
+        "cumulative_incidents": 55,
+        "cumulative_mpi": 39821.36363636364,
+        "roadway_type": "Street",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
+      },
+      {
+        "incident_number": 56,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2214440,
+        "cumulative_incidents": 56,
+        "cumulative_mpi": 39543.57142857143,
+        "roadway_type": "Street",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Backing"
+      },
+      {
+        "incident_number": 57,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2238705,
+        "cumulative_incidents": 57,
+        "cumulative_mpi": 39275.52631578947,
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
+      },
+      {
+        "incident_number": 58,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2262970,
+        "cumulative_incidents": 58,
+        "cumulative_mpi": 39016.724137931036,
+        "roadway_type": "Parking Lot",
+        "precrash_speed_mph": 1,
+        "precrash_movement": "Making Right Turn"
+      },
+      {
+        "incident_number": 59,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2287235,
+        "cumulative_incidents": 59,
+        "cumulative_mpi": 38766.69491525424,
+        "roadway_type": "Street",
+        "precrash_speed_mph": 45,
+        "precrash_movement": "Proceeding Straight"
+      },
+      {
+        "incident_number": 60,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2311500,
+        "cumulative_incidents": 60,
+        "cumulative_mpi": 38525.0,
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 1,
+        "precrash_movement": "Making Left Turn"
+      },
+      {
+        "incident_number": 61,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2335765,
+        "cumulative_incidents": 61,
+        "cumulative_mpi": 38291.229508196724,
+        "roadway_type": "Parking Lot",
+        "precrash_speed_mph": 2,
+        "precrash_movement": "Making Right Turn"
+      },
+      {
+        "incident_number": 62,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2360030,
+        "cumulative_incidents": 62,
+        "cumulative_mpi": 38065.0,
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 4,
+        "precrash_movement": "Proceeding Straight"
+      },
+      {
+        "incident_number": 63,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2384295,
+        "cumulative_incidents": 63,
+        "cumulative_mpi": 37845.95238095238,
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 2,
+        "precrash_movement": "Proceeding Straight"
+      },
+      {
+        "incident_number": 64,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2408560,
+        "cumulative_incidents": 64,
+        "cumulative_mpi": 37633.75,
+        "roadway_type": "Street",
+        "precrash_speed_mph": 3,
+        "precrash_movement": "Proceeding Straight"
+      },
+      {
+        "incident_number": 65,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2432825,
+        "cumulative_incidents": 65,
+        "cumulative_mpi": 37428.07692307692,
+        "roadway_type": "Street",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
+      },
+      {
+        "incident_number": 66,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2457090,
+        "cumulative_incidents": 66,
+        "cumulative_mpi": 37228.63636363636,
+        "roadway_type": "Parking Lot",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
+      },
+      {
+        "incident_number": 67,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2481355,
+        "cumulative_incidents": 67,
+        "cumulative_mpi": 37035.149253731346,
+        "roadway_type": "Parking Lot",
+        "precrash_speed_mph": 1,
+        "precrash_movement": "Making Left Turn"
+      },
+      {
+        "incident_number": 68,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2505620,
+        "cumulative_incidents": 68,
+        "cumulative_mpi": 36847.35294117647,
+        "roadway_type": "Street",
+        "precrash_speed_mph": 1,
+        "precrash_movement": "Making Left Turn"
+      },
+      {
+        "incident_number": 69,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2529885,
+        "cumulative_incidents": 69,
+        "cumulative_mpi": 36665.0,
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 1,
+        "precrash_movement": "Making Left Turn"
+      },
+      {
+        "incident_number": 70,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2554150,
+        "cumulative_incidents": 70,
+        "cumulative_mpi": 36487.857142857145,
+        "roadway_type": "Street",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
+      },
+      {
+        "incident_number": 71,
+        "incident_date": "2026-10-01",
+        "days_since_previous": 0,
+        "miles_since_previous": 24265,
+        "mpi_since_previous": 24265,
+        "avg_fleet_size": 211.0,
+        "cumulative_miles": 2578415,
+        "cumulative_incidents": 71,
+        "cumulative_mpi": 36315.704225352114,
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 0,
+        "precrash_movement": "Stopped"
+      },
+      {
+        "incident_number": 72,
+        "incident_date": "2026-11-01",
+        "days_since_previous": 31,
+        "miles_since_previous": 1211295,
+        "mpi_since_previous": 1211295,
+        "avg_fleet_size": 329.15625,
+        "cumulative_miles": 3789710,
+        "cumulative_incidents": 72,
+        "cumulative_mpi": 52634.86111111111,
+        "roadway_type": "Intersection",
+        "precrash_speed_mph": 2,
+        "precrash_movement": "Proceeding Straight"
       }
     ],
     "trend_analysis": {
@@ -1513,10 +2101,10 @@
       }
     },
     "summary": {
-      "average_mpi": 28680.098039215685,
-      "latest_mpi": 12650,
-      "cumulative_mpi": 28680.098039215685,
-      "total_miles": 1462685,
+      "average_mpi": 52634.86111111111,
+      "latest_mpi": 1211295,
+      "cumulative_mpi": 52634.86111111111,
+      "total_miles": 3789710,
       "total_excluded_days": 2
     }
   },
