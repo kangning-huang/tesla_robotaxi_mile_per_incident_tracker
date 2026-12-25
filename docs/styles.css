@@ -458,3 +458,263 @@ footer {
     font-size: clamp(37px, 11vw, 48px);
   }
 }
+
+/* Unslop pass: quieter hierarchy, stable layout, full-row ledger */
+.intro {
+  padding: 36px 0 24px;
+}
+.intro h1 {
+  font-size: clamp(34px, 4.4vw, 60px);
+  margin: 0;
+}
+h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin: 0 0 22px;
+}
+article h1 {
+  font-size: clamp(34px, 4.4vw, 56px);
+}
+article h2 {
+  font-size: 28px;
+}
+section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
+}
+.muted,
+.note {
+  color: #4d6166;
+}
+.note {
+  font-size: 14px;
+  max-width: 90ch;
+}
+.panel .muted {
+  color: #b9c9c5;
+  font-size: 13px;
+}
+#warning {
+  min-height: 3em;
+}
+#shock {
+  min-height: 1.5em;
+}
+#scale {
+  min-height: 190px;
+}
+.results h2 {
+  font-size: clamp(36px, 4vw, 56px);
+  margin: 8px 0;
+}
+.trend-summary {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.legend {
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.key-line {
+  width: 22px;
+  border-top: 3px solid var(--ink);
+}
+.key-bar {
+  width: 14px;
+  height: 12px;
+  background: #c9cfc6;
+}
+.chart {
+  width: 100%;
+  aspect-ratio: 1000 / 360;
+  border-bottom: 1px solid var(--line);
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.chart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.chart .axis {
+  font:
+    13px Arial,
+    sans-serif;
+  fill: #4d6166;
+}
+.chart .month {
+  fill: #c9cfc6;
+}
+.chart .cumul {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.chart .cumul-dot {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.chart .mark {
+  stroke: #4d6166;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+summary {
+  grid-template-columns: 1.1fr 1.1fr 1.8fr 1fr 18px;
+  align-items: center;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::marker {
+  content: "";
+}
+summary:hover {
+  background: #ece7d9;
+}
+summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.chev {
+  font-size: 22px;
+  line-height: 1;
+  color: #4d6166;
+  transition: transform 0.15s;
+  justify-self: end;
+}
+details[open] .chev {
+  transform: rotate(90deg);
+}
+.flag {
+  font-size: 13px;
+  color: var(--orange);
+}
+#patterns button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+@media (max-width: 640px) {
+  .chart {
+    aspect-ratio: 420 / 300;
+  }
+  .chart .axis {
+    font-size: 13px;
+  }
+  summary {
+    grid-template-columns: 1fr 1fr 16px;
+  }
+  summary > span:nth-of-type(2) {
+    grid-column: 1 / 3;
+  }
+  summary b {
+    text-align: left;
+  }
+  .chev {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+#waterfall {
+  min-height: 153px;
+}
+#formula,
+#count {
+  min-height: 1.5em;
+}
+#patterns {
+  min-height: 352px;
+}
+#rows {
+  min-height: 680px;
+}
+#bands {
+  min-height: 184px;
+}
+#window {
+  min-height: 96px;
+}
+#safety {
+  min-height: 48px;
+}
+#physics {
+  min-height: 1.5em;
+}
+@media (max-width: 640px) {
+  #warning {
+    min-height: 4.5em;
+  }
+  #shock {
+    min-height: 3em;
+  }
+  #waterfall {
+    min-height: 146px;
+  }
+  #patterns {
+    min-height: 337px;
+  }
+  #bands {
+    min-height: 265px;
+  }
+  #window {
+    min-height: 192px;
+  }
+  #safety {
+    min-height: 72px;
+  }
+  #physics {
+    min-height: 3em;
+  }
+  summary {
+    grid-template-columns: 1fr 1fr auto 16px;
+    grid-template-areas:
+      "id city city chev"
+      "pattern pattern cost chev";
+    row-gap: 4px;
+  }
+  summary > strong {
+    grid-area: id;
+  }
+  summary > span:nth-of-type(1) {
+    grid-area: city;
+  }
+  summary > span:nth-of-type(2) {
+    grid-area: pattern;
+    grid-column: auto;
+  }
+  summary > b {
+    grid-area: cost;
+    text-align: right;
+    white-space: nowrap;
+  }
+  summary > .chev {
+    grid-area: chev;
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+#trend-note {
+  min-height: 4.5em;
+}
+#trend-summary {
+  min-height: 1.5em;
+}
+@media (max-width: 640px) {
+  #trend-note {
+    min-height: 14em;
+  }
+  #trend-summary {
+    min-height: 3em;
+  }
+}

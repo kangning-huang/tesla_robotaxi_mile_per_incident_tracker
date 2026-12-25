@@ -27,41 +27,60 @@
     </header>
     <main>
       <div class="intro">
-        <div>
-          <small>Field notes &nbsp; / &nbsp; Insurance economics</small>
-          <h1>Tesla Robotaxi<br />insurance <em>per mile</em></h1>
-        </div>
-        <img src="car.svg" alt="" />
+        <h1>Tesla Robotaxi insurance cost per mile</h1>
       </div>
       <div class="panel">
         <div class="split">
           <div>
             <small id="kind">Modeled insurance cost</small>
             <div class="price">
-              <span id="price" aria-live="polite">—</span><span> / mi</span>
+              <span id="price" aria-live="polite">$0.1706</span><span> / mi</span>
             </div>
-            <strong id="sample"></strong>
-            <p id="warning"></p>
+            <strong id="sample">45 priced reports / 3,112,541 miles</strong>
+            <p id="warning">
+              2026-02 to 2026-10 · 4 monitor reports excluded. Month-only dates
+              make this an approximate match.
+            </p>
           </div>
           <div>
-            <small>Cost per mile &nbsp; / &nbsp; US dollars</small>
-            <div id="scale"></div>
-            <a href="#sources">* Analyst estimates</a> · AAA personal premium
+            <div id="scale">
+              <div class="bar"><span>Your model</span><div><i style="width: 57%"></i></div><b>$0.1706</b></div>
+              <div class="bar"><span>AAA</span><div><i style="width: 47%"></i></div><b>$0.140</b></div>
+              <div class="bar"><span>ARK*</span><div><i style="width: 3%"></i></div><b>$0.010</b></div>
+              <div class="bar"><span>UBS*</span><div><i style="width: 50%"></i></div><b>$0.150</b></div>
+              <div class="bar"><span>Morgan Stanley*</span><div><i style="width: 100%"></i></div><b>$0.300</b></div>
+            </div>
+            <span class="muted">* Analyst estimate</span>
           </div>
         </div>
-        <div id="controls"></div>
+        <div id="controls"><fieldset><legend>Scope</legend><label><input type="radio" name="g0" value="0" checked /><span>Unsupervised</span></label><label><input type="radio" name="g0" value="1" /><span>All ADS</span></label></fieldset><fieldset><legend>Severity</legend><label><input type="radio" name="g1" value="0" /><span>Low</span></label><label><input type="radio" name="g1" value="1" checked /><span>Base</span></label><label><input type="radio" name="g1" value="2" /><span>High</span></label></fieldset><fieldset><legend>Recovery</legend><label><input type="radio" name="g2" value="0" checked /><span>0%</span></label><label><input type="radio" name="g2" value="1" /><span>50%</span></label><label><input type="radio" name="g2" value="2" /><span>100%</span></label></fieldset><fieldset><legend>Expense load</legend><label><input type="radio" name="g3" value="0" /><span>Pure loss</span></label><label><input type="radio" name="g3" value="1" checked /><span>1.49×</span></label></fieldset></div>
       </div>
       <p id="pending"></p>
       <div class="line">
-        <span
-          >Actual claims and recoveries are private.
-          <a href="#method">Review assumptions ↓</a></span
-        ><a id="share" href="/">Link to scenario ↗</a
-        ><button id="reset">Reset model ↺</button>
+        <a id="share" href="/">Scenario link</a
+        ><button id="reset">Reset</button>
       </div>
+      <section id="trend-time">
+        <h2>Insurance cost per mile over time</h2>
+        <p id="trend-summary" class="trend-summary">
+          May 2026: cumulative $0.0107/mi. Oct 2026: cumulative $0.1706/mi.
+        </p>
+        <div class="legend">
+          <span><i class="key-line"></i>Cumulative</span
+          ><span><i class="key-bar"></i>Monthly</span>
+        </div>
+        <div id="chart" class="chart"></div>
+        <p id="trend-note" class="note">
+          Unsupervised reports from Jan 2026 to Oct 2026. Tesla publishes only
+          cumulative miles by city for 2026-01-22 to 2026-10-18. Monthly miles
+          are estimated: the Austin fleet model (115 miles per vehicle-day) sets
+          each month's share, scaled to Tesla's 3,112,541 total miles. NHTSA
+          gives months only. No FSD software version dates are in the source
+          data.
+        </p>
+      </section>
       <section id="bridge">
-        <small>01 &nbsp; / &nbsp; Loss sensitivity</small>
-        <h2>What if one large claim lands?</h2>
+        <h2>Cost of one large settlement</h2>
         <div class="split">
           <div>
             <label
@@ -71,21 +90,22 @@
             <div class="line">
               <span>$0</span><span>$250K</span><span>$1M</span><span>$5M</span>
             </div>
-            <p id="shock"></p>
-            One hypothetical payment after expenses, with no recovery or
-            additional load. This tests a single loss without predicting its
-            probability.
+            <p id="shock">A $1 million settlement would add $0.3213 per mile.</p>
           </div>
           <div>
-            <small>Cost bridge &nbsp; / &nbsp; per mile</small>
-            <div id="waterfall"></div>
-            <p id="formula"></p>
+            <div id="waterfall">
+              <div class="bar"><span>Gross damage</span><div><i style="width: 67%"></i></div><b>$0.1145</b></div>
+              <div class="bar"><span>Recovery</span><div><i style="width: 0%; margin-left: 67%"></i></div><b>$0.0000</b></div>
+              <div class="bar"><span>Expenses</span><div><i style="width: 33%; margin-left: 67%"></i></div><b>$0.0561</b></div>
+              <div class="bar"><span>Settlement</span><div><i style="width: 0%; margin-left: 100%"></i></div><b>$0.0000</b></div>
+              <div class="bar"><span>Final cost</span><div><i style="width: 100%"></i></div><b>$0.1706</b></div>
+            </div>
+            <p id="formula">$531,028 ÷ 3,112,541 miles = $0.1706/mi</p>
           </div>
         </div>
       </section>
       <section id="profit">
-        <small>02 &nbsp; / &nbsp; Fleet economics</small>
-        <h2>How much reaches the bottom line?</h2>
+        <h2>Cybercab profit</h2>
         <div class="split">
           <div id="dials">
             <label
@@ -118,36 +138,34 @@
             /></label>
             <label
               >Compare with
-              <select id="compare"></select
+              <select id="compare"
+                ><option value="0.13986666666666667">AAA · $0.140/mi</option></select
             ></label>
           </div>
-          <div class="results" id="results"></div>
+          <div class="results" id="results">
+            <small>Annual gross profit change per Cybercab</small>
+            <h2>−$1,844.54</h2>
+            <span>At $0.1706/mi · $0.0307 above reference</span>
+            <div class="line">Fleet profit change <b>−$1,844,541</b></div>
+            <div class="line">Fleet revenue <b>$67,500,000</b></div>
+            <div class="line">Operating margin change <b>−2.73 pp</b></div>
+          </div>
         </div>
-        <p>
-          Illustrative inputs. Annual gross profit change equals the cost gap
-          times all miles. Fleet operating margin changes by that amount divided
-          by fare revenue, holding other costs fixed. Comparisons span different
-          coverages. Pure losses omit premium expenses.
-        </p>
       </section>
       <section id="trend">
-        <small>03 &nbsp; / &nbsp; Collision anatomy · full history</small>
-        <h2 id="median"></h2>
-        <p id="physics"></p>
+        <h2 id="median">Median Tesla speed before impact: 1 mph</h2>
+        <p id="physics">
+          In 36 of 66 reports, another road user appears to have struck a
+          stopped or slow Tesla.
+        </p>
         <div id="patterns"></div>
-        <p>
-          Each dot represents one report. Orange marks potential recovery cases
-          based on who initiated contact. Select a row to filter the ledger.
-          Tesla speed does not measure impact speed or fault.
+        <p class="note">
+          One dot per report. Orange: another road user appears to have caused
+          the contact. Select a row to filter the ledger.
         </p>
       </section>
       <section id="ledger">
-        <small>04 &nbsp; / &nbsp; NHTSA · latest version per report</small>
         <h2>Incident ledger</h2>
-        <p>
-          Ledger filters leave the model unchanged. Expand a report for the
-          original narrative and gross estimates.
-        </p>
         <div id="filters">
           <input
             type="search"
@@ -157,18 +175,17 @@
           /><select id="subset" aria-label="Ledger scope">
             <option>All reports</option>
             <option>Safety window</option></select
-          ><select id="city" aria-label="City"></select
-          ><select id="vehicle" aria-label="Vehicle"></select
-          ><select id="tier" aria-label="Tier"></select
-          ><select id="pattern" aria-label="Pattern"></select
+          ><select id="city" aria-label="City"><option value="">All cities</option></select
+          ><select id="vehicle" aria-label="Vehicle"><option value="">All models</option></select
+          ><select id="tier" aria-label="Tier"><option value="">All tiers</option></select
+          ><select id="pattern" aria-label="Pattern"><option value="">All patterns</option></select
           ><button id="clear">Clear filters</button>
         </div>
-        <p id="count"></p>
+        <p id="count">66 of 66 reports</p>
         <div id="rows"></div>
       </section>
       <section id="method">
-        <small>05 &nbsp; / &nbsp; Model notes</small>
-        <h2>From a report to a dollar amount</h2>
+        <h2>How costs are estimated</h2>
         <p id="window"></p>
         <p id="safety"></p>
         <p>
@@ -194,12 +211,11 @@
           allegations.
         </p>
         <a href="data/cost.json" download
-          >Download incident data and model inputs ↓</a
+          >Download incident data and model inputs</a
         >
       </section>
       <section id="sources">
-        <small>06 &nbsp; / &nbsp; Reference desk</small>
-        <h2>Sources &amp; benchmarks</h2>
+        <h2>Sources and benchmarks</h2>
         <p>
           <a
             href="https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv"

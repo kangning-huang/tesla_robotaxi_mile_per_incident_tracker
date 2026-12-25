@@ -25,6 +25,12 @@ const patterns = {
   H: "Parked vehicle",
   "?": "Pending review",
 };
+const monthName = (m) =>
+  new Date(m + "-01T00:00:00Z").toLocaleString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 function bars(id, rows) {
   const max = Math.max(...rows.map((r) => r[1] + (r[3] || 0)));
   put(
@@ -49,6 +55,7 @@ async function main() {
     ratio,
     pending,
     bands,
+    timeline,
   } = await read("data/cost.json");
   const matched = all.filter((r) => r.matched);
   const M = m.total;
@@ -116,7 +123,7 @@ async function main() {
           .map(([c, n]) => c + " " + n)
           .join(" · "),
       ) +
-      ' across full history. <a href="tesla-robotaxi-crash-rate.html">Monthly reports →</a> · <a href="expansion.html">City miles →</a>',
+      ' across full history. <a href="tesla-robotaxi-crash-rate.html">Monthly reports</a> · <a href="expansion.html">City miles</a>',
   );
   if (pending.length)
     $("pending").textContent =
@@ -151,15 +158,6 @@ async function main() {
     ["Recovery", ["0%", "50%", "100%"]],
     ["Expense load", ["Pure loss", "1.49×"]],
   ];
-  put(
-    "controls",
-    controls
-      .map(
-        ([k, opts], i) =>
-          `<fieldset><legend>${k}</legend>${opts.map((o, j) => `<label><input type="radio" name="g${i}" value="${j}" ${[0, 1, 0, 1][i] === j ? "checked" : ""}><span>${o}</span></label>`).join("")}</fieldset>`,
-      )
-      .join(""),
-  );
   const inputs = [...document.querySelectorAll("input[type=range],#compare")];
   const params = new URLSearchParams(location.search);
   controls.forEach(([k, opts], i) => {
@@ -172,6 +170,93 @@ async function main() {
     const value = params.get(e.id);
     if (e.type === "range" || refs.some(([, v]) => String(v) === value))
       e.value = value;
+  }
+  let trend = [];
+  function drawTrend(full, band, rec, loaded) {
+    const months = timeline.months.filter((t) =>
+      full ? true : t.unsupervisedMiles > 0,
+    );
+    let cumCost = 0,
+      cumMiles = 0;
+    trend = months.map((t) => {
+      const rows = all.filter(
+        (r) => r.month === t.month && r.costs && (full || r.matched),
+      );
+      const gross = rows.reduce((a, r) => a + r.costs[band], 0);
+      const eligible = rows
+        .filter((r) => r.eligible)
+        .reduce((a, r) => a + r.costs[band], 0);
+      const net = gross - (eligible * rec) / 2;
+      const cost = loaded ? net / ratio : net;
+      const miles = full ? t.austinModeledMiles : t.unsupervisedMiles;
+      cumCost += cost;
+      cumMiles += miles;
+      return {
+        month: t.month,
+        reports: rows.length,
+        miles,
+        monthly: miles ? cost / miles : 0,
+        cumulative: cumMiles ? cumCost / cumMiles : 0,
+      };
+    });
+    const narrow = document.documentElement.clientWidth <= 640;
+    const W = narrow ? 420 : 1000,
+      H = narrow ? 300 : 360,
+      L = narrow ? 62 : 78,
+      R = narrow ? 12 : 24,
+      T = narrow ? 40 : 44,
+      B = 46;
+    const top = Math.max(
+      0.01,
+      ...trend.map((d) => Math.max(d.monthly, d.cumulative)),
+    );
+    const step = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2].find(
+      (s) => top / s <= 5,
+    );
+    const ymax = Math.ceil(top / step) * step;
+    const n = trend.length;
+    const bw = (W - L - R) / n;
+    const x = (i) => L + bw * (i + 0.5);
+    const y = (v) => T + (H - T - B) * (1 - v / ymax);
+    let svg = "";
+    for (let v = 0; v <= ymax + 1e-9; v += step) {
+      svg += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${L - 10}" y="${y(v) + 4}" text-anchor="end">$${v.toFixed(2)}</text>`;
+    }
+    trend.forEach((d, i) => {
+      const h = y(0) - y(d.monthly);
+      svg += `<rect class="month" x="${x(i) - bw * 0.3}" y="${y(d.monthly)}" width="${bw * 0.6}" height="${Math.max(0, h)}"><title>${monthName(d.month)}: monthly ${rate(d.monthly)}/mi, cumulative ${rate(d.cumulative)}/mi, ${d.reports} reports, ${num(Math.round(d.miles))} miles</title></rect>`;
+      let label =
+        n <= 10 || i % 2 === 0 || d.month.endsWith("-01")
+          ? monthName(d.month).replace(" ", " ")
+          : "";
+      if (narrow && n > 10 && i % 2 === 1) label = "";
+      if (label)
+        svg += `<text class="axis" x="${x(i)}" y="${H - B + 24}" text-anchor="middle">${narrow ? label.slice(0, 3) + (d.month.endsWith("-01") || i === 0 ? " ’" + d.month.slice(2, 4) : "") : d.month.endsWith("-01") || i === 0 ? label : label.slice(0, 3)}</text>`;
+    });
+    svg += `<polyline class="cumul" points="${trend.map((d, i) => `${x(i)},${y(d.cumulative)}`).join(" ")}"/>`;
+    trend.forEach((d, i) => {
+      svg += `<circle class="cumul-dot" cx="${x(i)}" cy="${y(d.cumulative)}" r="4"><title>${monthName(d.month)}: cumulative ${rate(d.cumulative)}/mi</title></circle>`;
+    });
+    for (const ms of timeline.milestones) {
+      const i = trend.findIndex((d) => d.month === ms.date.slice(0, 7));
+      if (i < 0) continue;
+      const day = +ms.date.slice(8, 10);
+      const dim = new Date(
+        Date.UTC(+ms.date.slice(0, 4), +ms.date.slice(5, 7), 0),
+      ).getUTCDate();
+      const mx = x(i) + bw * ((day - 0.5) / dim - 0.5);
+      const end = ms.date === m.end;
+      svg += `<line class="mark" x1="${mx}" x2="${mx}" y1="${T - 8}" y2="${y(0)}"/><text class="axis mark-label" x="${end ? mx - 6 : mx + 6}" y="${T - 16 + (narrow && end ? 14 : 0)}" text-anchor="${end ? "end" : "start"}">${narrow ? (end ? "Ends " : "Starts ") : end ? "Window ends " : "Window starts "}${ms.date}</text>`;
+    }
+    $("chart").innerHTML =
+      `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Insurance cost per mile by month, monthly and cumulative">${svg}</svg>`;
+    const first = trend.find((d) => d.reports > 0) || trend[0];
+    const last = trend[trend.length - 1];
+    $("trend-summary").textContent =
+      `${monthName(first.month)}: cumulative ${rate(first.cumulative)}/mi. ${monthName(last.month)}: cumulative ${rate(last.cumulative)}/mi.`;
+    $("trend-note").textContent = full
+      ? "All ADS reports, including safety-monitor reports, from June 2025 to November 2026. Monthly miles are estimated: interpolated Austin fleet counts × 115 miles per vehicle-day, minus stoppage days. Reports from other cities are included, so later months overstate cost per mile. The headline above divides all reports by Tesla's unsupervised miles, so it differs from the last point. No FSD software version dates are in the source data."
+      : `Unsupervised reports from ${monthName(trend[0].month)} to ${monthName(last.month)}. Tesla publishes only cumulative miles by city for ${m.start} to ${m.end}. Monthly miles are estimated: the Austin fleet model (${timeline.dailyMilesPerVehicle} miles per vehicle-day) sets each month's share, scaled to Tesla's ${num(M)} total miles. NHTSA gives months only. No FSD software version dates are in the source data.`;
   }
   function calculate() {
     const [full, band, rec, loaded] = controls.map(
@@ -218,10 +303,8 @@ async function main() {
     ]);
     $("stress").textContent = usd(tail);
     $("shock").textContent = tail
-      ? "This adds " + rate(tail / M) + " per mile."
-      : "Just one $1 million settlement would add " +
-        rate(1e6 / M) +
-        " per mile.";
+      ? "Adds " + rate(tail / M) + " per mile."
+      : "A $1 million settlement would add " + rate(1e6 / M) + " per mile.";
     bars(
       "waterfall",
       [
@@ -252,8 +335,9 @@ async function main() {
       profit = miles * delta;
     put(
       "results",
-      `<small>Annual gross profit change / Cybercab</small><h2>${usd(profit)}</h2>At ${rate(cost)}/mi · ${rate(Math.abs(delta))} ${delta < 0 ? "above" : "below"} reference<div class="line">Fleet profit change <b>${usd(Math.round(profit * fleet))}</b></div><div class="line">Fleet revenue <b>${usd(Math.round(((fare * miles * paid) / 100) * fleet))}</b></div><div class="line">Operating margin Δ <b>${(((delta / fare) * 10000) / paid).toFixed(2)} pp</b></div>`,
+      `<small>Annual gross profit change per Cybercab</small><h2>${usd(profit).replace("-", "−")}</h2><span>At ${rate(cost)}/mi · ${rate(Math.abs(delta))} ${delta < 0 ? "above" : "below"} reference</span><div class="line">Fleet profit change <b>${usd(Math.round(profit * fleet)).replace("-", "−")}</b></div><div class="line">Fleet revenue <b>${usd(Math.round(((fare * miles * paid) / 100) * fleet))}</b></div><div class="line">Operating margin change <b>${(((delta / fare) * 10000) / paid).toFixed(2).replace("-", "−")} pp</b></div>`,
     );
+    drawTrend(full, band, rec, loaded);
   }
   for (const id of ["controls", "tail", "dials"]) $(id).oninput = calculate;
   $("reset").onclick = () => {
@@ -273,11 +357,11 @@ async function main() {
     .filter((x) => x !== null)
     .sort((a, b) => a - b);
   $("median").textContent =
-    "The median Tesla speed was " +
+    "Median Tesla speed before impact: " +
     (speeds[Math.floor((speeds.length - 1) / 2)] +
       speeds[Math.floor(speeds.length / 2)]) /
       2 +
-    " mph.";
+    " mph";
   $("physics").textContent =
     "In " +
     all.filter((r) => r.eligible).length +
@@ -300,6 +384,7 @@ async function main() {
     ["tier", "tier", "All tiers"],
     ["pattern", "pattern", "All patterns"],
   ]) {
+    $(id).length = 0;
     $(id).add(new Option(title, ""));
     for (const [k] of tally(key))
       $(id).add(
@@ -324,29 +409,19 @@ async function main() {
           .toLowerCase()
           .includes(term),
     );
-    $("count").textContent =
-      list.length +
-      " of " +
-      all.length +
-      " reports · Gross estimates show low / base / high";
+    $("count").textContent = list.length + " of " + all.length + " reports";
     put(
       "rows",
       list
         .map((r) => {
-          const badges = [
+          const flags = [
             r.monitor ? "Monitor" : "",
-            r.tow.includes("Yes") ? "Towed" : "",
-            r.bag.includes("Yes") ? "Airbag" : "",
-            r.injury.startsWith("Minor")
-              ? "Injury alleged"
-              : r.injury === "Unknown"
-                ? "Injury unknown"
-                : "",
-            r.eligible ? "Recovery case" : "",
+            r.injury === "Minor W/ Hospitalization" ? "Hospitalization" : "",
+            r.tier ? "" : "Pending",
           ].filter(Boolean);
-          return `<details><summary><strong>${esc(r.id)} · v${r.version}<br>${r.month}</strong><span>${esc(r.city)} · ${esc(r.model)}<br>${r.speed ?? "—"} mph</span><span>${patterns[r.pattern]}<br><small>${badges.join(" · ")}</small></span><b>${r.tier ? "T" + r.tier + " · " + usd(r.costs[1]) : "Pending"} ＋</b></summary>
+          return `<details><summary><strong>${esc(r.id)}<br><span class="muted">${r.month}</span></strong><span>${esc(r.city)} · ${esc(r.model)}</span><span>${patterns[r.pattern]}${flags.length ? `<br><span class="flag">${flags.join(" · ")}</span>` : ""}</span><b>${r.tier ? "T" + r.tier + " · " + usd(r.costs[1]) : "Pending"}</b><span class="chev" aria-hidden="true">›</span></summary>
  <div><strong>${esc(r.summary)}</strong><p>${r.costs ? "T" + r.propertyTier + " property + " + r.injuryCosts.map(usd).join(" / ") + " injury = " + r.costs.map(usd).join(" / ") : "Unpriced"}</p>
- <p>Tesla contact · ${esc(r.teslaContact.join(", "))}. Partner · ${esc(r.partner)} · ${esc(r.partnerContact.join(", ") || "—")}<br>Tow · ${esc(r.tow)}<br>Airbags · ${esc(r.bag)}<br>Highest injury alleged · ${esc(r.injury)}</p>
+ <p>Report version ${r.version} · Tesla speed ${r.speed ?? "—"} mph<br>Tesla contact · ${esc(r.teslaContact.join(", "))}. Partner · ${esc(r.partner)} · ${esc(r.partnerContact.join(", ") || "—")}<br>Tow · ${esc(r.tow)}<br>Airbags · ${esc(r.bag)}<br>Highest injury alleged · ${esc(r.injury)}</p>
  ${r.id === "13781-17554" ? "The narrative mentions Cybercab. We use the structured Model Y field." : ""}
  <p><small>NHTSA narrative · verbatim</small></p><blockquote>${esc(r.narrative)}</blockquote></div></details>`;
         })

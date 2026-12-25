@@ -76,6 +76,27 @@ class Model(unittest.TestCase):
                     self.assertAlmostEqual(result["total"], total)
                     self.assertAlmostEqual(result["perMile"], total / miles)
 
+    def test_timeline(self):
+        t = self.data["timeline"]
+        months = t["months"]
+        self.assertEqual(months[0]["month"], "2025-06")
+        self.assertEqual(months[-1]["month"], "2026-11")
+        self.assertAlmostEqual(
+            sum(r["unsupervisedMiles"] for r in months), 3112541, places=1
+        )
+        self.assertEqual(
+            sum(r["austinModeledMiles"] for r in months),
+            json.loads((DOCS / "data.json").read_text())["summary"]["total_miles"],
+        )
+        self.assertEqual(
+            [r["date"] for r in t["milestones"]], ["2026-01-22", "2026-10-18"]
+        )
+        miles = sum(r["unsupervisedMiles"] for r in months)
+        self.assertAlmostEqual(
+            scenario(self.matched, 1)["total"] / miles,
+            self.data["default"]["perMile"],
+        )
+
     def test_public_files(self):
         self.assertEqual(
             json.loads((DOCS / "data/cost.json").read_text()),

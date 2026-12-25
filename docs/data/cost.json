@@ -2393,5 +2393,112 @@
     "net": 356319.5,
     "total": 531027.5707898658,
     "perMile": 0.17060902034378528
+  },
+  "timeline": {
+    "dailyMilesPerVehicle": 115,
+    "modeledWindowMiles": 3962325,
+    "scale": 0.7855339983469302,
+    "months": [
+      {
+        "month": "2025-06",
+        "austinModeledMiles": 7245,
+        "unsupervisedMiles": 0.0
+      },
+      {
+        "month": "2025-07",
+        "austinModeledMiles": 47495,
+        "unsupervisedMiles": 0.0
+      },
+      {
+        "month": "2025-08",
+        "austinModeledMiles": 51980,
+        "unsupervisedMiles": 0.0
+      },
+      {
+        "month": "2025-09",
+        "austinModeledMiles": 60490,
+        "unsupervisedMiles": 0.0
+      },
+      {
+        "month": "2025-10",
+        "austinModeledMiles": 64400,
+        "unsupervisedMiles": 0.0
+      },
+      {
+        "month": "2025-11",
+        "austinModeledMiles": 84640,
+        "unsupervisedMiles": 0.0
+      },
+      {
+        "month": "2025-12",
+        "austinModeledMiles": 105800,
+        "unsupervisedMiles": 0.0
+      },
+      {
+        "month": "2026-01",
+        "austinModeledMiles": 163645,
+        "unsupervisedMiles": 54021.17
+      },
+      {
+        "month": "2026-02",
+        "austinModeledMiles": 277725,
+        "unsupervisedMiles": 218162.43
+      },
+      {
+        "month": "2026-03",
+        "austinModeledMiles": 321425,
+        "unsupervisedMiles": 252490.27
+      },
+      {
+        "month": "2026-04",
+        "austinModeledMiles": 326715,
+        "unsupervisedMiles": 256645.74
+      },
+      {
+        "month": "2026-05",
+        "austinModeledMiles": 376855,
+        "unsupervisedMiles": 296032.41
+      },
+      {
+        "month": "2026-06",
+        "austinModeledMiles": 407675,
+        "unsupervisedMiles": 320242.57
+      },
+      {
+        "month": "2026-07",
+        "austinModeledMiles": 465865,
+        "unsupervisedMiles": 365952.8
+      },
+      {
+        "month": "2026-08",
+        "austinModeledMiles": 500135,
+        "unsupervisedMiles": 392873.05
+      },
+      {
+        "month": "2026-09",
+        "austinModeledMiles": 640090,
+        "unsupervisedMiles": 502812.46
+      },
+      {
+        "month": "2026-10",
+        "austinModeledMiles": 1162075,
+        "unsupervisedMiles": 453308.1
+      },
+      {
+        "month": "2026-11",
+        "austinModeledMiles": 1949365,
+        "unsupervisedMiles": 0.0
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-01-22",
+        "label": "Tesla unsupervised mileage window starts"
+      },
+      {
+        "date": "2026-10-18",
+        "label": "Tesla unsupervised mileage window ends"
+      }
+    ]
   }
 }

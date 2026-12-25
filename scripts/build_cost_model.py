@@ -1,9 +1,15 @@
 """Build the public, version-reviewed ledger without fetching Tesla."""
 
+import calendar
 import csv
 import json
+import sys
+from datetime import timedelta
 from datetime import date, datetime
+
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shutil import copyfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,6 +125,57 @@ def scenario(rows, miles, band=1, recovery=0, loaded=True, tail=0):
     )
 
 
+def timeline(m):
+    """Monthly Austin fleet-model miles for the cost-over-time chart.
+
+    Uses the original Austin estimate: interpolated Austin fleet counts times
+    115 miles per vehicle-day, minus recorded stoppage days. Tesla publishes
+    only cumulative city totals, so the unsupervised series rescales these
+    modeled miles to Tesla's official total for 2026-01-22 to 2026-10-18.
+    """
+    from analyze_tesla_incidents import (
+        FleetInterpolator,
+        load_fleet_data,
+        load_service_stoppages,
+    )
+
+    fleet = FleetInterpolator(load_fleet_data(DATA), field="austin_vehicles")
+    excluded, _ = load_service_stoppages(DATA)
+
+    def miles(a, b):
+        return fleet.calculate_miles_in_period(a, b, 115, excluded)[0]
+
+    start, end = date.fromisoformat(m["start"]), date.fromisoformat(m["end"])
+    window = miles(datetime.combine(start, datetime.min.time()), datetime.combine(end, datetime.min.time()))
+    scale = m["total"] / window
+    months = []
+    cursor = datetime(2025, 6, 25)
+    last = datetime(2026, 11, 30)
+    while cursor <= last:
+        month_end = cursor.replace(day=calendar.monthrange(cursor.year, cursor.month)[1])
+        key = cursor.strftime("%Y-%m")
+        modeled = miles(cursor, month_end)
+        lo = max(cursor.date(), start)
+        hi = min(month_end.date(), end)
+        inside = 0
+        if lo <= hi:
+            inside = miles(datetime.combine(lo, datetime.min.time()), datetime.combine(hi, datetime.min.time()))
+        months.append(
+            dict(month=key, austinModeledMiles=modeled, unsupervisedMiles=round(inside * scale, 2))
+        )
+        cursor = month_end + timedelta(days=1)
+    return dict(
+        dailyMilesPerVehicle=115,
+        modeledWindowMiles=window,
+        scale=scale,
+        months=months,
+        milestones=[
+            dict(date=m["start"], label="Tesla unsupervised mileage window starts"),
+            dict(date=m["end"], label="Tesla unsupervised mileage window ends"),
+        ],
+    )
+
+
 def build():
     m = json.loads((DATA / "tesla_official_miles.json").read_text())
     if not (
@@ -151,6 +208,7 @@ def build():
         incidents=rows,
         pending=pending,
         default=scenario([r for r in rows if r["matched"]], m["total"]),
+        timeline=timeline(m),
     )
 
 
