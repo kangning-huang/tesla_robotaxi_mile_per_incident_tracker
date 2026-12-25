@@ -124,6 +124,16 @@ class Model(unittest.TestCase):
         self.assertEqual(round(scenario(self.matched, miles)["perMile"], 4), 0.1095)
         self.assertEqual(round(self.data["default"]["perMile"], 4), 0.1706)
 
+    def test_human_driven_benchmark(self):
+        human = self.data["benchmarks"]["humanDriven"]
+        self.assertEqual((human["annualInsurance"], human["annualMiles"]), (2098, 15000))
+        self.assertAlmostEqual(human["perMile"], 2098 / 15000)
+        self.assertEqual(round(human["perMile"], 3), 0.140)
+        self.assertEqual(human["year"], 2026)
+        self.assertTrue(human["url"].startswith("https://newsroom.aaa.com/"))
+        published = json.loads((DOCS / "data/cost.json").read_text())
+        self.assertEqual(published["benchmarks"], self.data["benchmarks"])
+
     def test_public_files(self):
         self.assertEqual(
             json.loads((DOCS / "data/cost.json").read_text()),

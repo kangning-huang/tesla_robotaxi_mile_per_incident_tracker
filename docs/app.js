@@ -48,6 +48,56 @@ async function read(file) {
   if (!r.ok) throw Error(file);
   return r.json();
 }
+// Put the benchmark label in the first clear spot: beside the line first, then the top corners.
+function placeBenchLabel(chart, left, right, top, base, lineY) {
+  const label = chart.querySelector(".bench-label");
+  const box = (e) => {
+    const b = e.getBBox();
+    return [b.x, b.y, b.x + b.width, b.y + b.height];
+  };
+  const obstacles = [
+    ...[...chart.querySelectorAll(".month")]
+      .filter((e) => e.getBBox().height > 0)
+      .map((e) => {
+        const [x0, y0, x1, y1] = box(e);
+        return [x0 - 3, y0 - 2, x1 + 3, y1];
+      }),
+    ...[...chart.querySelectorAll(".cumul-dot")].map((e) => {
+      const [x0, y0, x1, y1] = box(e);
+      return [x0 - 2, y0 - 2, x1 + 2, y1 + 2];
+    }),
+    ...[...chart.querySelectorAll(".mark")].map((e) => {
+      const [x0, , x1] = box(e);
+      return [x0 - 2, top, x1 + 2, base];
+    }),
+  ];
+  const [lx0, ly0, lx1, ly1] = box(label);
+  const w = lx1 - lx0 - 4,
+    h = ly1 - ly0 - 4;
+  const spots = [
+    [left + 8, lineY - 8, "start"],
+    [right - 4, lineY - 8, "end"],
+    [left + 8, lineY + h + 6, "start"],
+    [right - 4, lineY + h + 6, "end"],
+    [right - 4, top + h + 2, "end"],
+    [left + 8, top + h + 2, "start"],
+  ];
+  let best = null;
+  for (const [x, baseline, anchor] of spots) {
+    const x0 = anchor === "end" ? x - w : x;
+    const y1 = baseline + 3,
+      y0 = y1 - h - 3;
+    if (y0 < top - 2 || y1 > base) continue;
+    const hits = obstacles.filter(
+      ([a0, b0, a1, b1]) => x0 < a1 && x0 + w > a0 && y0 < b1 && y1 > b0,
+    ).length;
+    if (!best || hits < best.hits) best = { x, baseline, anchor, hits };
+    if (!hits) break;
+  }
+  label.setAttribute("x", best.x);
+  label.setAttribute("y", best.baseline);
+  label.setAttribute("text-anchor", best.anchor);
+}
 async function main() {
   const {
     incidents: all,
@@ -56,7 +106,9 @@ async function main() {
     pending,
     bands,
     timeline,
+    benchmarks,
   } = await read("data/cost.json");
+  const human = benchmarks.humanDriven;
   const matched = all.filter((r) => r.matched);
   const M = m.total;
   const sample = `${matched.length} reports approximately match ${num(M)} autonomous miles, or ${num(Math.round(M / matched.length))} miles per report. Tesla covers ${m.start} through ${m.end}. NHTSA publishes months only, so some final-month reports may fall outside the period.`;
@@ -139,7 +191,7 @@ async function main() {
       .join(""),
   );
   const refs = [
-    ["AAA", 2098 / 15000],
+    [human.label, human.perMile],
     ["ARK*", 0.01],
     ["UBS*", 0.15],
     ["Morgan Stanley*", 0.3],
@@ -208,6 +260,7 @@ async function main() {
       B = 46;
     const top = Math.max(
       0.01,
+      human.perMile,
       ...trend.map((d) => Math.max(d.monthly, d.cumulative)),
     );
     const step = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2].find(
@@ -235,6 +288,12 @@ async function main() {
         lastYear = year;
       }
     });
+    // Human-driven reference: AAA personal full-coverage insurance per mile.
+    const benchLabel = narrow
+      ? `${human.label} $${human.perMile.toFixed(3)}/mi`
+      : `${human.label} · AAA $${human.perMile.toFixed(3)}/mi`;
+    svg += `<line class="bench" x1="${L}" x2="${W - R}" y1="${y(human.perMile)}" y2="${y(human.perMile)}"/>`;
+    svg += `<text class="bench-label" x="${L + 8}" y="${y(human.perMile) - 8}">${benchLabel}</text>`;
     svg += `<polyline class="cumul" points="${trend.map((d, i) => `${x(i)},${y(d.cumulative)}`).join(" ")}"/>`;
     trend.forEach((d, i) => {
       svg += `<circle class="cumul-dot" cx="${x(i)}" cy="${y(d.cumulative)}" r="4"><title>${monthName(d.month)}: cumulative ${rate(d.cumulative)}/mi</title></circle>`;
@@ -253,6 +312,7 @@ async function main() {
     }
     const chart = $("chart");
     chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>`;
+    placeBenchLabel(chart, L, W - R, T, y(0), y(human.perMile));
     const dots = chart.querySelectorAll(".cumul-dot");
     let selected;
     function inspect(i) {
@@ -267,7 +327,7 @@ async function main() {
       $("monthly").textContent = rate(d.monthly) + "/mi";
       $("exposure").textContent = exposure;
       chart.setAttribute("aria-valuenow", i + 1);
-      chart.setAttribute("aria-valuetext", `${monthName(d.month)}, cumulative ${rate(d.cumulative)}/mi, monthly ${rate(d.monthly)}/mi, ${exposure}`);
+      chart.setAttribute("aria-valuetext", `${monthName(d.month)}, cumulative ${rate(d.cumulative)}/mi, monthly ${rate(d.monthly)}/mi, ${exposure}, ${benchLabel}`);
     }
     chart.setAttribute("aria-valuemax", n);
     chart.onpointerdown = chart.onpointermove = (event) => {

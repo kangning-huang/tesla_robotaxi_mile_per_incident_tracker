@@ -18,6 +18,18 @@ DOCS = ROOT / "docs"
 ADS = DATA / "SGO-2021-01_Incident_Reports_ADS.csv"
 RATIO = 0.671
 SELF, COLLISION, EV, PD, BI = 1941, 5349, 5810, 6705, 29098
+# AAA Your Driving Costs 2026: personal full-coverage insurance, $2,098 a year.
+# AAA averages costs over five years and 75,000 miles, or 15,000 miles a year.
+HUMAN_DRIVEN = dict(
+    label="Human-driven",
+    source="AAA Your Driving Costs 2026",
+    url="https://newsroom.aaa.com/wp-content/uploads/2026/09/AAA_YDC-Fact-Sheet_2026.pdf",
+    year=2026,
+    annualInsurance=2098,
+    annualMiles=15000,
+    perMile=2098 / 15000,
+    basis="Personal full-coverage premium for a driver under 65 with more than 6 years of driving experience and no accidents",
+)
 BANDS = {
     1: [SELF / 4, SELF / 2, SELF],
     2: [COLLISION, EV, PD],
@@ -244,6 +256,7 @@ def build():
         incidents=rows,
         pending=pending,
         default=scenario([r for r in rows if r["matched"]], m["total"]),
+        benchmarks=dict(humanDriven=HUMAN_DRIVEN),
         timeline=timeline(m),
     )
 

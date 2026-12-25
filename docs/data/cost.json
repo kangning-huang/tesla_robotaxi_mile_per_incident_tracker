@@ -2394,6 +2394,18 @@
     "total": 531027.5707898658,
     "perMile": 0.17060902034378528
   },
+  "benchmarks": {
+    "humanDriven": {
+      "label": "Human-driven",
+      "source": "AAA Your Driving Costs 2026",
+      "url": "https://newsroom.aaa.com/wp-content/uploads/2026/09/AAA_YDC-Fact-Sheet_2026.pdf",
+      "year": 2026,
+      "annualInsurance": 2098,
+      "annualMiles": 15000,
+      "perMile": 0.13986666666666667,
+      "basis": "Personal full-coverage premium for a driver under 65 with more than 6 years of driving experience and no accidents"
+    }
+  },
   "timeline": {
     "dailyMilesPerVehicle": 115,
     "fleetSource": "https://robotaxilog.com",
