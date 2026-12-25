@@ -1,145 +1,50 @@
-# Tesla Robotaxi Miles Per Incident Tracker
+# Robotaxi Safety Tracker
 
-An independent dashboard tracking Tesla's Robotaxi safety performance using NHTSA incident data and fleet size estimates.
+[The insurance model](https://robotaxi-safety-tracker.com/) runs as a static GitHub Pages site. The Python builders use only the standard library. The fleet scrapers and browser checks have additional dependencies in requirements.txt.
 
-## Live Dashboard
+## Preview and review
 
-**[View Live Dashboard](https://kangning-huang.github.io/tesla_robotaxi_mile_per_incident_tracker/)**
+Run from the repository root with Python 3.11 or newer.
 
-The dashboard displays:
-- **Safety Trend Analysis** — Miles per incident (MPI) chart with exponential trend projection
-- **Current Streak** — Live-updating miles driven since last reported incident
-- **Fleet Growth** — Austin robotaxi fleet size over time
-- **Industry Comparison** — Tesla vs human drivers (police reports & insurance claims) vs Waymo
-- **Incident Breakdown** — Table of all incidents with days between, fleet size, and miles driven
-
-## Project Structure
-
-```
-├── .github/workflows/
-│   ├── daily-analysis.yml      # Daily NHTSA data download & analysis
-│   └── deploy-pages.yml        # Deploy dashboard to GitHub Pages
-├── data/
-│   ├── fleet_data.json         # Fleet size snapshots (Austin)
-│   ├── fleet_data_scraped.json # Auto-scraped from robotaxitracker.com
-│   ├── fleet_growth_active.json # Active fleet time-series (preserved for future use)
-│   ├── fleet_growth_total.json  # Total fleet time-series (used for MPI)
-│   ├── service_stoppages.json  # Dates when service was suspended (e.g. storms)
-│   ├── analysis_results.json   # Latest MPI analysis output
-│   ├── mpi_trend_chart.png     # Generated trend chart
-│   └── SGO-2021-01_*.csv       # NHTSA incident data (downloaded)
-├── docs/
-│   ├── index.html              # Dashboard homepage
-│   ├── styles.css              # Dark/light theme styling
-│   └── app.js                  # Chart.js visualizations & calculations
-├── scripts/
-│   ├── download_nhtsa_data.py  # Download NHTSA ADS/ADAS CSV files
-│   ├── analyze_tesla_incidents.py  # Calculate MPI with trend analysis
-│   ├── scrape_fleet_data.py    # Scrape robotaxitracker.com via Playwright
-│   └── scrape_fleet_growth.py  # Scrape active/total fleet growth time-series
-└── requirements.txt
+```sh
+python3 scripts/analyze_tesla_incidents.py
+python3 scripts/build_cost_model.py
+python3 -m unittest discover -s tests -v
+python3 -m http.server 8317 --bind 127.0.0.1 --directory docs
 ```
 
-## Automated Daily Updates
+Open http://127.0.0.1:8317/ and use **Scenario link** to reproduce any model setting. In another terminal run `python3 tests/browser.py` with Playwright and Google Chrome installed. Screenshots go to /tmp/rt-*.png. Tests pin the December 2026 snapshot. Reconcile expected totals with new filings before changing the fixtures. The scheduled build does not freeze the incident count.
 
-The repository uses GitHub Actions to refresh data automatically.
+## Daily data
 
-| Job | Schedule | Description |
-|-----|----------|-------------|
-| `update-data` | Daily 6:00 AM UTC | Downloads NHTSA data, runs MPI analysis |
-| `scrape-fleet-data` | Daily 6:00 AM UTC | Scrapes robotaxitracker.com for fleet size |
+The daily workflow downloads [NHTSA filings](https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv) and runs both builders. The highest numeric version wins before filtering by make or city. The cost model reads the current ADS file only. The pre-June 2025 archive has no Tesla ADS reports. The separate Austin estimate uses interpolated fleet counts, 115 miles per vehicle per day and recorded service stoppages. Each interval ends on the last day of a month with reports. We allocate interval mileage equally to that month's reports. The weekly email uses this series.
 
-Updated files are auto-committed when changes are detected.
+New or amended filings appear as pending in docs/data/cost.json. Review the narrative, safety monitor wording, contacts, alleged injury, tow, airbags and speed. Update data/reviews.csv with the exact ID, version, pattern and plain-English summary. Check tier logic in scripts/build_cost_model.py before pricing any new injury category or unusual property damage. Unreviewed reports remain visible without a price. A missing previously reviewed ID fails the build.
 
-## Methodology
+Patterns A, B, D, F and G are rear impacts, reversing vehicles, pedicab or scooter contacts, sideswipes or chain crashes, and cross traffic. They qualify for assumed recovery. C covers fixed objects and road hazards, E animals or debris and H a parked vehicle struck under remote control. These assignments do not determine fault.
 
-### Miles Per Incident Calculation
+## Update the mileage snapshot
 
-```
-Miles between incidents = Σ (daily_fleet_size × 115 mi/day/vehicle)
-```
+1. Open [Tesla’s safety report](https://www.tesla.com/robotaxi/safety) manually. Record the reported period and city table. Ignore the live estimate.
+2. Increment version in data/tesla_official_miles.json. Replace start, end, verified, headline, total and cities. Confirm the monitor exclusions are unchanged. Set first_month to the first incident month to include after reviewing the boundary month. All five January 2026 filings mention a monitor.
+3. Run both builders, review the city sum, matching counts, benchmarks and tests, then commit the inputs and generated JSON together. If the report changes city coverage, revise the dated commentary on expansion.html. No Actions job requests Tesla.
 
-- **Fleet size**: Interpolated daily from robotaxitracker.com snapshots
-- **Total fleet size**: The calculation uses total fleet size (all vehicles in the Austin fleet), interpolated daily between known data points from robotaxitracker.com.
-- **115 mi/day/vehicle**: Validated from Tesla's Q3 2025 report (~250K miles driven)
-- **Incidents**: From NHTSA Standing General Order 2021-01 reports
+## Refresh the monthly mileage model
 
-### Trend Analysis
+The offline builder reads `data/robotaxilog_unsupervised_miles.json`. To regenerate it from saved `cars.json`, `miles.json` and `summary.json`, run the following command with the cache directory.
 
-The analysis fits three models and selects the best by R²:
-- **Linear**: MPI = a + b×t
-- **Exponential**: MPI = a × e^(bt)
-- **Quadratic**: MPI = a + bt + ct²
-
-Current best fit: **Exponential** (R² = 0.955) with safety doubling every ~69 days.
-
-### Human Driver Benchmarks
-
-| Benchmark | Value | Source |
-|-----------|-------|--------|
-| Police-Reported Crashes | ~500,000 mi/crash | NHTSA CRSS 2023 |
-| Insurance Claims | ~300,000 mi/claim | Swiss Re 2023 |
-
-The 300K benchmark is more comparable since NHTSA requires reporting of *all* AV incidents, while ~60% of human property damage crashes go unreported to police.
-
-## Data Sources
-
-| Source | Data |
-|--------|------|
-| [NHTSA SGO 2021-01](https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/) | ADS/ADAS incident CSV files |
-| [robotaxitracker.com](https://robotaxitracker.com) | Fleet size (Austin & Bay Area) |
-| [NHTSA CRSS 2023](https://crashstats.nhtsa.dot.gov/Api/Public/Publication/813705) | Human crash statistics |
-| [Swiss Re / Waymo Study](https://waymo.com/blog/2023/09/waymos-autonomous-vehicles-are-significantly-safer-than-human-driven-ones/) | Insurance claims analysis |
-
-## Service Stoppages
-
-The tracker accounts for days when Tesla's Robotaxi service was not operating. On these days, zero miles are accumulated — they are excluded from all MPI and streak calculations. Stoppage dates are recorded in [`data/service_stoppages.json`](data/service_stoppages.json) with sourced justifications.
-
-| Dates | Reason |
-|-------|--------|
-| Jan 25–26, 2026 | [January 2026 North American winter storm](https://en.wikipedia.org/wiki/January_2026_North_American_winter_storm) — ice storm hit Austin with up to ¼ inch of ice, roads "extremely dangerous and near impossible," CapMetro suspended all transit, City of Austin closed facilities. Tesla Robotaxi service was observed offline before being reported as resumed later during the storm. |
-
-**Why exclude these days?** Counting miles on days when no vehicles were operating would artificially inflate MPI figures and misrepresent the fleet's actual safety record. By zeroing out stoppage days, the tracker provides a more accurate miles-driven denominator.
-
-## Data Scope
-
-**Austin only**: All tracked incidents are from Austin, TX where Tesla operates true unsupervised Level 4 robotaxis. Bay Area vehicles have human safety drivers and aren't subject to ADS reporting requirements.
-
-## Limitations
-
-1. **Reporting Delays**: Tesla has been cited by NHTSA for delayed crash reporting
-2. **Fleet Estimates**: Fleet data may not cover all dates (linearly interpolated between known data points)
-3. **Miles Estimation**: No official daily miles data from Tesla
-4. **Severity Variance**: All incidents treated equally regardless of severity
-5. **Small Sample**: 10 incidents limits statistical confidence
-
-## Local Development
-
-```bash
-# Clone and install
-git clone https://github.com/kangning-huang/tesla_robotaxi_mile_per_incident_tracker.git
-cd tesla_robotaxi_mile_per_incident_tracker
-pip install -r requirements.txt
-
-# Download NHTSA data
-python scripts/download_nhtsa_data.py
-
-# Run analysis
-python scripts/analyze_tesla_incidents.py
-
-# Scrape fleet data (requires Playwright)
-pip install playwright && playwright install chromium
-python scripts/scrape_fleet_data.py
+```sh
+python3 scripts/fetch_robotaxilog_miles.py --from-dir /path/to/data-cache
+python3 scripts/build_cost_model.py
+python3 -m unittest discover -s tests -v
 ```
 
-## References
+Omit `--from-dir` to refresh from [The Robotaxi Log](https://robotaxilog.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The snapshot retains daily counts and a dated mileage reading. It omits vehicle identifiers. The counts include non-test unsupervised vehicles across all cities from first sighting through retirement, using last sighting as a fallback for retired cars. They can differ from the API’s current fleet summary.
 
-- [NHTSA SGO Crash Reporting](https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting)
-- [Tesla Robotaxi Fleet (Jalopnik)](https://www.jalopnik.com/2063124/tesla-austin-robotaxi-fleet-34-cars/)
-- [Swiss Re / Waymo Study (2024)](https://waymo.com/blog/2024/12/new-swiss-re-study-waymo)
+We allocate Tesla’s first 3,112,541 miles across January 22–October 18, 2026, then allocate the increment to 14,274,526 miles across October 19–December 14. The reported counter reading must agree between the miles and summary responses. The headline still uses the October 18 city total. The default chart combines both rates for October and excludes incomplete November filings. Review the reporting cutoff, source dates and chart text when updating the snapshot.
 
----
+## Interpreting results
 
-Created by [Kangning Huang](https://x.com/FytasoK60918) · [Substack](https://open.substack.com/pub/kangninghuang)
+The homepage documents and links each benchmark. Tier prices and recovery shares are scenario assumptions. The initial scenario uses base severity and zero recovery. Divide retained losses by 0.671 for the personal insurance proxy, add one optional settlement and divide by reported miles. All-history mode deliberately reuses a shorter exposure for sensitivity. The profit calculator estimates changes only. It assumes unchanged non-insurance costs and fare revenue proportional to paid miles.
 
-*This is an independent analysis tool. Not affiliated with Tesla, Inc.*
+The deployment workflow rebuilds the public cost file and copies the Austin series into docs/data.json. Hosting and custom domain settings stay in GitHub Pages. No CNAME file was present in the original tree.

@@ -1,1883 +1,346 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tesla Robotaxi Safety Tracker | MPI Trends & Incident Data</title>
-    <meta name="description" content="Live Tesla Robotaxi safety data: 10,235 miles per incident, 71-day doubling time, Austin fleet status. Independent tracking of Cybercab crash rates vs human drivers and Waymo.">
-    <meta name="keywords" content="robotaxi safety, Tesla remove safety monitors, when will Tesla robotaxis be unsupervised, robotaxi safety monitor removal, Tesla robotaxi safety signals, conditions for unsupervised robotaxi, Tesla Robotaxi safety tracker, miles per incident Tesla, safety parity thresholds, Tesla vs Waymo safety, robotaxi scaling feasibility, autonomous vehicle safety 2026, Tesla safety drivers Bay Area, Tesla robotaxi crash rate, Tesla robotaxi accidents Austin, Tesla robotaxi 10x crash rate, Tesla robotaxi redacted data, Tesla robotaxi NHTSA incidents, Tesla Cybercab crash frequency, robotaxi crash statistics 2026">
-    <meta name="author" content="Kangning Huang">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <meta name="google-site-verification" content="abZJn0glSeK0F1M5tJWNACVXJlmNoQoKrvEIEybbd8o" />
-    <link rel="canonical" href="https://robotaxi-safety-tracker.com/">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.svg">
-    <link rel="apple-touch-icon" href="/logo.svg">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://robotaxi-safety-tracker.com/">
-    <meta property="og:title" content="Tesla Robotaxi Safety Tracker: When Will Safety Monitors Be Removed at Large Scale?">
-    <meta property="og:description" content="Independent safety tracking: Tesla Cybercab achieving 10,235 miles between incidents in Austin. Safety doubling every 71 days. Compare to human drivers & Waymo.">
-    <meta property="og:site_name" content="Robotaxi Safety Tracker">
-    <meta property="og:image" content="https://robotaxi-safety-tracker.com/chart-preview.png">
-    <meta property="og:image:width" content="1782">
-    <meta property="og:image:height" content="1481">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://robotaxi-safety-tracker.com/">
-    <meta name="twitter:title" content="Tesla Robotaxi Safety Tracker: When Will Safety Monitors Be Removed at Large Scale?">
-    <meta name="twitter:description" content="Live safety data: 10,235 MPI, 71-day doubling time. Track Tesla Cybercab incidents vs human drivers.">
-    <meta name="twitter:image" content="https://robotaxi-safety-tracker.com/chart-preview.png">
-    <meta name="twitter:creator" content="@FytasoK60918">
-
-    <!-- Performance: DNS prefetch for CDN resources -->
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
-
-    <link rel="stylesheet" href="styles.css">
-
-    <!-- Structured Data / JSON-LD -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebSite",
-                "@id": "https://robotaxi-safety-tracker.com/#website",
-                "url": "https://robotaxi-safety-tracker.com/",
-                "name": "Robotaxi Safety Tracker",
-                "description": "Data-driven tracker estimating when Tesla robotaxis will operate without safety monitors at large scale. Some Austin vehicles already run without monitors, but fleet-wide removal depends on real-world safety signals including miles per incident, fleet growth, and geographic expansion.",
-                "publisher": {
-                    "@id": "https://robotaxi-safety-tracker.com/#person"
-                }
-            },
-            {
-                "@type": "WebPage",
-                "@id": "https://robotaxi-safety-tracker.com/#webpage",
-                "url": "https://robotaxi-safety-tracker.com/",
-                "name": "Tesla Robotaxi Safety Tracker: When Will Safety Monitors Be Removed at Large Scale?",
-                "description": "Tracks quantitative safety and deployment signals to estimate when Tesla robotaxis will operate without safety monitors at large scale — some Austin vehicles already run without monitors, but fleet-wide removal depends on sustained safety performance.",
-                "isPartOf": {
-                    "@id": "https://robotaxi-safety-tracker.com/#website"
-                },
-                "about": {
-                    "@id": "https://robotaxi-safety-tracker.com/#dataset"
-                },
-                "author": {
-                    "@id": "https://robotaxi-safety-tracker.com/#person"
-                }
-            },
-            {
-                "@type": "Person",
-                "@id": "https://robotaxi-safety-tracker.com/#person",
-                "name": "Kangning Huang",
-                "url": "https://open.substack.com/pub/kangninghuang",
-                "sameAs": [
-                    "https://x.com/FytasoK60918",
-                    "https://open.substack.com/pub/kangninghuang",
-                    "https://github.com/kangning-huang"
-                ]
-            },
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Robotaxi Safety Tracker",
-                        "item": "https://robotaxi-safety-tracker.com/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "Cities",
-                        "item": "https://robotaxi-safety-tracker.com/expansion.html"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 3,
-                        "name": "FAQ",
-                        "item": "https://robotaxi-safety-tracker.com/faq.html"
-                    }
-                ]
-            },
-            {
-                "@type": "Dataset",
-                "@id": "https://robotaxi-safety-tracker.com/#dataset",
-                "name": "Robotaxi Safety Data - Tesla Cybercab Fleet",
-                "description": "Robotaxi safety metrics including miles per incident data for Tesla's autonomous Cybercab fleet in Austin, TX. Tracks robotaxi safety trends, incident dates, fleet size, and comparison to human drivers.",
-                "url": "https://robotaxi-safety-tracker.com/",
-                "license": "https://opensource.org/licenses/MIT",
-                "creator": {
-                    "@id": "https://robotaxi-safety-tracker.com/#person"
-                },
-                "temporalCoverage": "2025-06/..",
-                "spatialCoverage": {
-                    "@type": "Place",
-                    "name": "Austin, Texas, USA"
-                },
-                "variableMeasured": [
-                    {
-                        "@type": "PropertyValue",
-                        "name": "Miles Per Incident",
-                        "description": "Miles driven between consecutive autonomous vehicle incidents",
-                        "unitText": "miles",
-                        "value": "92500",
-                        "measurementTechnique": "NHTSA SGO 2021-01 incident reports divided by estimated fleet miles"
-                    },
-                    {
-                        "@type": "PropertyValue",
-                        "name": "Fleet Size",
-                        "description": "Number of Tesla robotaxi vehicles in Austin fleet",
-                        "unitText": "vehicles",
-                        "value": "72"
-                    },
-                    {
-                        "@type": "PropertyValue",
-                        "name": "Safety Doubling Time",
-                        "description": "Number of days for MPI to double based on exponential trend model",
-                        "unitText": "days",
-                        "value": "79"
-                    },
-                    {
-                        "@type": "PropertyValue",
-                        "name": "Total Incidents",
-                        "description": "Total number of incidents reported to NHTSA since operations began",
-                        "value": "10"
-                    }
-                ],
-                "distribution": {
-                    "@type": "DataDownload",
-                    "encodingFormat": "application/json",
-                    "contentUrl": "https://robotaxi-safety-tracker.com/analysis_results.json"
-                },
-                "dateModified": "2026-01-29"
-            }
-        ]
-    }
-    </script>
-
-    <!-- AEO: Enhanced Statistics Schema for AI extraction -->
-    <script id="stats-schema" type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "Tesla Robotaxi Safety Tracker: When Will Safety Monitors Be Removed?",
-        "description": "Data-driven analysis tracking quantitative safety and deployment signals to estimate when Tesla robotaxis will operate without safety monitors at large scale. Some Austin vehicles already run without monitors — this tracker analyzes fleet growth, incident rates, and deployment patterns to estimate when fleet-wide removal becomes inevitable.",
-        "datePublished": "2025-06-25",
-        "dateModified": "2026-02-04",
-        "image": "https://robotaxi-safety-tracker.com/chart-preview.png",
-        "author": {
-            "@type": "Person",
-            "name": "Kangning Huang",
-            "url": "https://open.substack.com/pub/kangninghuang"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "Robotaxi Safety Tracker",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://robotaxi-safety-tracker.com/logo.svg",
-                "width": 512,
-                "height": 512
-            }
-        },
-        "about": [
-            {
-                "@type": "Thing",
-                "name": "Robotaxi Safety",
-                "description": "Safety performance and incident tracking for autonomous robotaxi vehicles"
-            },
-            {
-                "@type": "Thing",
-                "name": "Tesla Robotaxi",
-                "sameAs": "https://en.wikipedia.org/wiki/Tesla_Cybercab"
-            },
-            {
-                "@type": "Thing",
-                "name": "Autonomous Vehicle Safety",
-                "sameAs": "https://en.wikipedia.org/wiki/Self-driving_car"
-            },
-            {
-                "@type": "Organization",
-                "name": "NHTSA",
-                "sameAs": "https://en.wikipedia.org/wiki/National_Highway_Traffic_Safety_Administration",
-                "url": "https://www.nhtsa.gov/"
-            },
-            {
-                "@type": "Organization",
-                "name": "Waymo",
-                "sameAs": "https://en.wikipedia.org/wiki/Waymo",
-                "url": "https://waymo.com/"
-            }
-        ],
-        "mainEntityOfPage": "https://robotaxi-safety-tracker.com/"
-    }
-    </script>
-
-    <!-- Dataset Schema / JSON-LD (Task 16) -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Dataset",
-        "name": "Tesla Robotaxi Safety Incident Data - Miles Per Incident",
-        "description": "Open dataset tracking Tesla Cybercab autonomous vehicle incidents reported under NHTSA Standing General Order 2021-01. Includes incident dates, fleet size estimates, miles between incidents, pre-crash speeds, collision partner types, and severity classifications for the Austin, TX unsupervised robotaxi fleet.",
-        "url": "https://robotaxi-safety-tracker.com/",
-        "license": "https://opensource.org/licenses/MIT",
-        "isAccessibleForFree": true,
-        "creator": {
-            "@type": "Person",
-            "name": "Kangning Huang",
-            "url": "https://open.substack.com/pub/kangninghuang"
-        },
-        "distribution": [
-            {
-                "@type": "DataDownload",
-                "encodingFormat": "text/csv",
-                "contentUrl": "https://robotaxi-safety-tracker.com/tesla-robotaxi-incidents.csv"
-            },
-            {
-                "@type": "DataDownload",
-                "encodingFormat": "application/json",
-                "contentUrl": "https://robotaxi-safety-tracker.com/tesla-robotaxi-incidents.json"
-            }
-        ],
-        "temporalCoverage": "2025-06-25/..",
-        "spatialCoverage": {
-            "@type": "Place",
-            "name": "Austin, Texas, USA"
-        },
-        "variableMeasured": [
-            {"@type": "PropertyValue", "name": "Incident Date", "description": "Date of NHTSA-reported incident"},
-            {"@type": "PropertyValue", "name": "Miles Per Incident", "unitText": "miles", "description": "Fleet miles driven between consecutive incidents"},
-            {"@type": "PropertyValue", "name": "Fleet Size", "unitText": "vehicles", "description": "Average fleet size during interval"},
-            {"@type": "PropertyValue", "name": "Pre-Crash Speed", "unitText": "mph", "description": "Subject vehicle speed before impact"},
-            {"@type": "PropertyValue", "name": "Collision Partner Type", "description": "Type of other vehicle or object involved"},
-            {"@type": "PropertyValue", "name": "Severity", "description": "Highest alleged injury severity"}
-        ],
-        "dateModified": "2026-02-11",
-        "keywords": ["Tesla robotaxi", "autonomous vehicle safety", "NHTSA SGO 2021-01", "miles per incident", "Cybercab", "Austin robotaxi", "crash data", "AV incidents"]
-    }
-    </script>
-
-    <!-- FAQ Schema / JSON-LD (dynamically updated by app.js) -->
-    <script id="faq-schema" type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "When will Tesla robotaxis operate without safety monitors?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Tesla has already begun removing safety monitors from some Austin robotaxis. This tracker estimates when fleet-wide, large-scale removal becomes inevitable by analyzing real-world incident data, safety trends, and fleet growth patterns rather than relying on announcements."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What is Miles Per Incident (MPI)?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Miles Per Incident (MPI) measures how many miles a robotaxi fleet drives between incidents. It's calculated by dividing total fleet miles driven by the number of NHTSA-reported incidents. Higher MPI indicates better safety performance."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Where does Tesla robotaxi safety data come from?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Incident data comes from NHTSA Standing General Order 2021-01 reports, which require manufacturers to report autonomous vehicle crashes. Fleet size and mileage data comes from robotaxitracker.com and Tesla's official disclosures."
-                }
-            }
-        ]
-    }
-    </script>
-</head>
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <span class="logo-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 18v-3l2-1.5L8.5 9h7L19 13.5l2 1.5v3"/>
-                            <circle cx="7.5" cy="18" r="2"/>
-                            <circle cx="16.5" cy="18" r="2"/>
-                            <path d="M10 6a3 2.5 0 0 1 4 0" stroke-linecap="round"/>
-                            <path d="M8 4a5.5 4 0 0 1 8 0" stroke-linecap="round" opacity="0.6"/>
-                        </svg>
-                    </span>
-                    <span class="logo-text">Tesla Robotaxi <span class="highlight">Safety</span> Tracker</span>
-                </div>
-                <nav class="nav">
-                    <a href="#trend" class="nav-link">Trend</a>
-                    <a href="/expansion.html" class="nav-link">Cities</a>
-                    <a href="/methodology.html" class="nav-link">Methods</a>
-                    <a href="/faq.html" class="nav-link">FAQ</a>
-                    <a href="#creator" class="nav-link">Creator</a>
-                    <a href="https://github.com/kangning-huang/tesla_robotaxi_mile_per_incident_tracker" class="nav-link github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                    </a>
-                    <button class="subscribe-btn" id="open-subscribe" aria-label="Subscribe to weekly updates" title="Subscribe to weekly updates">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                            <polyline points="22,6 12,13 2,6"/>
-                        </svg>
-                    </button>
-                </nav>
-            </div>
-        </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Estimate Tesla Robotaxi insurance cost per mile from NHTSA reports. Explore recovery, severity, catastrophic claims and Cybercab profit sensitivity."
+    />
+    <title>
+      Tesla Robotaxi insurance cost per mile | Robotaxi Safety Tracker
+    </title>
+    <link rel="canonical" href="https://robotaxi-safety-tracker.com/" />
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+    <script defer src="cookie-consent.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <a href="/" class="brand">Robotaxi Safety Tracker</a>
+        <a href="/#model">Cost model</a>
+        <a href="/#profit">Profit</a>
+        <a href="/#ledger">Ledger</a>
+        <a href="/expansion.html">Cities</a>
+        <a href="/#sources">Sources</a>
+      </nav>
     </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <p class="hero-label">Independent Robotaxi Safety Tracking</p>
-                <h1 class="hero-title">When Will Tesla Robotaxis Operate<br class="desktop-only">Without Safety Monitors at Large Scale?</h1>
-                <p class="hero-subtitle">Tesla has begun removing safety monitors from some Austin robotaxis. This tracker estimates when fleet-wide, large-scale removal becomes inevitable—using real-world incident data and safety trends, not announcements.</p>
-                <p class="hero-detail">No hype. No insider claims. Just numbers.</p>
-
-                <div class="hero-streak-card">
-                    <div class="hero-streak-header">
-                        <span class="hero-streak-label" id="hero-streak-label">Current Streak</span>
-                        <span class="hero-streak-live">
-                            <span class="live-dot"></span>
-                            Live
-                        </span>
-                    </div>
-                    <div class="hero-streak-value" id="hero-streak-value">--</div>
-                    <div class="hero-streak-sublabel" id="hero-streak-sublabel">miles since last incident</div>
-                    <div class="hero-streak-progress">
-                        <div class="hero-streak-bar" id="hero-streak-bar"></div>
-                        <div class="hero-streak-target" id="hero-streak-target">500K</div>
-                    </div>
-                    <div class="hero-streak-context" id="hero-streak-context">Human driver benchmark (police-reported)</div>
-                </div>
-
+    <main id="model">
+      <div class="intro">
+        <h1>Tesla Robotaxi insurance cost per mile</h1>
+      </div>
+      <div class="panel">
+        <div class="split">
+          <div>
+            <small id="kind">Modeled insurance cost</small>
+            <div class="price">
+              <span id="price" aria-live="polite">$0.1706</span><span> / mi</span>
             </div>
+            <strong id="sample">45 priced reports / 3,112,541 miles</strong>
+            <p id="warning">
+              Feb–Oct 2026 · 4 monitor reports excluded. NHTSA gives only the month, so dates may overlap the cutoff.
+            </p>
+          </div>
+          <div>
+            <div id="scale">
+              <div class="bar"><span>Your model</span><div><i style="width: 57%"></i></div><b>$0.1706</b></div>
+              <div class="bar"><span>AAA</span><div><i style="width: 47%"></i></div><b>$0.140</b></div>
+              <div class="bar"><span>ARK*</span><div><i style="width: 3%"></i></div><b>$0.010</b></div>
+              <div class="bar"><span>UBS*</span><div><i style="width: 50%"></i></div><b>$0.150</b></div>
+              <div class="bar"><span>Morgan Stanley*</span><div><i style="width: 100%"></i></div><b>$0.300</b></div>
+            </div>
+            <span class="muted">* Analyst estimate</span>
+          </div>
         </div>
-    </section>
-
-    <!-- Main Chart Section with Metrics (side by side on desktop) -->
-    <section id="trend" class="chart-section">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-header-row">
-                    <div>
-                        <h2>Robotaxi Safety Trend Analysis</h2>
-                        <p>Each data point shows Tesla Robotaxi Miles Per Incident (MPI) aggregated by NHTSA public data release, with an exponential trendline toward human driver crash rates. Toggle to "By Month" to view the legacy incident-date grouping.</p>
-                    </div>
-                    <div class="section-header-controls">
-                        <div class="fleet-toggle" role="group" aria-label="Fleet metric toggle">
-                            <button class="fleet-toggle-btn active" data-mode="total" title="Use total fleet size (all registered vehicles)">Total Fleet</button>
-                            <button class="fleet-toggle-btn" data-mode="active" title="Use active fleet size (vehicles actually on road)">Active Fleet</button>
-                        </div>
-                        <div class="aggregation-toggle fleet-toggle" role="group" aria-label="Aggregation mode toggle">
-                            <button class="aggregation-toggle-btn fleet-toggle-btn active" data-mode="release" title="Group incidents by NHTSA public release window (aligns with actual data publication cadence; avoids NHTSA's first-of-month date redaction)">By NHTSA Release</button>
-                            <button class="aggregation-toggle-btn fleet-toggle-btn" data-mode="month" title="Group incidents by NHTSA incident date (clusters on first-of-month due to NHTSA redaction)">By Month</button>
-                        </div>
-                        <div class="incident-filters" role="group" aria-label="Incident type filters">
-                            <label class="filter-checkbox" title="Include parking lot incidents (low-speed, 1-2 mph reversing events)">
-                                <input type="checkbox" id="filter-backing">
-                                <span class="filter-label">Parking Lots</span>
-                            </label>
-                            <label class="filter-checkbox" title="Include incidents where the robotaxi was stationary (0 mph)">
-                                <input type="checkbox" id="filter-stationary" checked>
-                                <span class="filter-label">Stationary</span>
-                            </label>
-                        </div>
-                        <div class="share-icons">
-                            <a href="#" id="share-x" class="share-icon" target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Post on X">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                                </svg>
-                            </a>
-                            <a href="#" id="share-reddit" class="share-icon" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit" title="Share on Reddit">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="chart-metrics-layout">
-                <div class="chart-area">
-                    <div class="chart-container">
-                        <canvas id="mpiChart" role="img" aria-label="Chart showing Tesla Robotaxi miles per incident trend from 14,100 to 92,500 miles, with exponential growth doubling safety every 79 days compared to human driver benchmarks of 300K and 500K miles"></canvas>
-                    </div>
-                    <div class="chart-legend">
-                        <div class="legend-group">
-                            <div class="legend-item">
-                                <span class="legend-dot" style="background: #ef4444;"></span>
-                                Miles per Incident
-                            </div>
-                            <div class="legend-item">
-                                <span class="legend-dot hollow" style="border-color: #f59e0b;"></span>
-                                Miles Since Last Incident
-                            </div>
-                            <div class="legend-item">
-                                <span class="legend-line" style="background: #3b82f6;"></span>
-                                Trend
-                            </div>
-                        </div>
-                        <span class="legend-divider"></span>
-                        <div class="legend-group">
-                            <div class="legend-item">
-                                <span class="legend-line dashed" style="--dash-color: #22c55e;"></span>
-                                Human - Police Reports (500K)
-                            </div>
-                            <div class="legend-item">
-                                <span class="legend-line dashed" style="--dash-color: #a855f7;"></span>
-                                Human - Insurance Claims (300K)
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Chart Scale Toggle -->
-                    <div class="chart-scale-toggle">
-                        <button class="scale-toggle-btn active" data-scale="log" title="Logarithmic scale (default)">Log Scale</button>
-                        <button class="scale-toggle-btn" data-scale="linear" title="Linear scale">Linear Scale</button>
-                    </div>
-                </div>
-                <!-- Key Metrics Cards (side panel on desktop, below on mobile) -->
-                <div id="metrics" class="metrics-side">
-                    <div class="metrics-grid-vertical">
-                        <div class="metric-card">
-                            <div class="metric-label">Latest Interval</div>
-                            <div class="metric-value" id="latest-mpi">92,500</div>
-                            <div class="metric-change positive">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M18 15l-6-6-6 6"/>
-                                </svg>
-                                +61% from previous
-                            </div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-label">Current Streak</div>
-                            <div class="metric-value" id="miles-since-incident">--</div>
-                            <div class="metric-subtext">miles since last incident</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-label">Total Incidents</div>
-                            <div class="metric-value" id="total-incidents">10</div>
-                            <div class="metric-subtext">Since June 2025</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-label">vs Human Drivers</div>
-                            <div class="metric-value negative" id="vs-human">5.4x</div>
-                            <div class="metric-subtext">worse (latest interval)</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div id="controls">
+          <fieldset>
+            <legend>Scope</legend>
+            <label><input type="radio" name="g0" value="0" checked /><span>Unsupervised</span></label>
+            <label><input type="radio" name="g0" value="1" /><span>All ADS</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Severity</legend>
+            <label><input type="radio" name="g1" value="0" /><span>Low</span></label>
+            <label><input type="radio" name="g1" value="1" checked /><span>Base</span></label>
+            <label><input type="radio" name="g1" value="2" /><span>High</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Recovery</legend>
+            <label><input type="radio" name="g2" value="0" checked /><span>0%</span></label>
+            <label><input type="radio" name="g2" value="1" /><span>50%</span></label>
+            <label><input type="radio" name="g2" value="2" /><span>100%</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Expense load</legend>
+            <label><input type="radio" name="g3" value="0" /><span>Pure loss</span></label>
+            <label><input type="radio" name="g3" value="1" checked /><span>1.49×</span></label>
+          </fieldset>
         </div>
-    </section>
-
-    <!-- Trend Analysis Stats -->
-    <section class="trend-stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M23 6l-9.5 9.5-5-5L1 18"/>
-                            <path d="M17 6h6v6"/>
-                        </svg>
-                    </div>
-                    <div class="stat-content">
-                        <div class="stat-label">Best Fit Model</div>
-                        <div class="stat-value" id="stat-best-model">Exponential</div>
-                        <div class="stat-detail" id="stat-equation">MPI = a·e<sup>bt</sup></div>
-                        <div class="stat-detail" id="stat-r-squared">R² = 0.955</div>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 6v6l4 2"/>
-                        </svg>
-                    </div>
-                    <div class="stat-content">
-                        <div class="stat-label">Doubling Time</div>
-                        <div class="stat-value" id="stat-doubling-time">79 days</div>
-                        <div class="stat-detail" id="stat-doubling-detail">Safety doubles every ~2 months</div>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 20V10"/>
-                            <path d="M18 20V4"/>
-                            <path d="M6 20v-4"/>
-                        </svg>
-                    </div>
-                    <div class="stat-content">
-                        <div class="stat-label">Daily Growth</div>
-                        <div class="stat-value" id="stat-daily-growth">+1.0%</div>
-                        <div class="stat-detail">Compound daily rate</div>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                        </svg>
-                    </div>
-                    <div class="stat-content">
-                        <div class="stat-label">30-Day Forecast</div>
-                        <div class="stat-value" id="stat-forecast">137,400</div>
-                        <div class="stat-detail">Projected miles/incident</div>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <p id="pending"></p>
+      <div class="actions">
+        <a id="share" href="/">Scenario link</a>
+        <button id="reset">Reset</button>
+      </div>
+      <section id="trend-time">
+        <h2>Insurance cost per mile over time</h2>
+        <div class="trend-summary" id="trend-summary">
+          <span id="trend-period">Oct 2026</span>
+          <span><i class="key-line"></i>Cumulative <b id="cumulative">$0.1095/mi</b></span>
+          <span><i class="key-bar"></i>Monthly <b id="monthly">$0.1201/mi</b></span>
+          <span id="exposure">21 reports · 2,574,020 miles</span>
         </div>
-    </section>
-
-    <!-- Safety Parity Projection -->
-    <section class="parity-projection-section">
-        <div class="container">
-            <div class="parity-card">
-                <div class="parity-content">
-                    <div class="parity-header">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 8v4l3 3"/>
-                            <circle cx="12" cy="12" r="10"/>
-                        </svg>
-                        <span class="parity-label">Trend Projection</span>
-                    </div>
-                    <p class="parity-title">Based on the current exponential trend (R² = <span id="parity-r-squared">0.955</span>), Tesla Robotaxi MPI is projected to reach human-driver parity around <strong id="parity-date">--</strong>.</p>
-                    <p class="parity-detail">At a doubling time of ~<span id="parity-doubling">79</span> days, the trend suggests MPI will cross the 500K police-reported crash benchmark by <span id="parity-date-2">--</span>. This projection assumes the current exponential improvement rate is sustained, which is not guaranteed.</p>
-                </div>
+        <div id="chart" class="chart" tabindex="0" role="slider"
+          aria-label="Insurance cost per mile by month" aria-valuemin="1"
+          aria-valuemax="10" aria-valuenow="10"></div>
+        <p id="trend-note" class="note">
+          <span id="trend-method">The headline uses Tesla’s Oct 18 cutoff (3.11M miles).
+          The chart pairs October reports with the full month (4.85M cumulative
+          miles through Oct 31, $0.1095/mi). November 2026 filings lag by about
+          a month.</span>
+          <span id="attribution">We calibrated car-days from
+          <a href="https://robotaxilog.com/">The Robotaxi Log</a>
+          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
+          to Tesla’s two mileage totals.</span>
+          <a href="methodology.html">Methodology</a>
+        </p>
+      </section>
+      <section id="bridge">
+        <h2>Cost of one large settlement</h2>
+        <div class="split">
+          <div>
+            <label
+              >Additional injury settlement <b id="stress">$0</b
+              ><input type="range" min="0" max="3" value="0" id="tail"
+            /></label>
+            <div class="line">
+              <span>$0</span><span>$250K</span><span>$1M</span><span>$5M</span>
             </div>
+            <p id="shock">A $1 million settlement would add $0.3213 per mile.</p>
+          </div>
+          <div>
+            <div id="waterfall">
+              <div class="bar"><span>Gross damage</span><div><i style="width: 67%"></i></div><b>$0.1145</b></div>
+              <div class="bar"><span>Recovery</span><div><i style="width: 0%; margin-left: 67%"></i></div><b>$0.0000</b></div>
+              <div class="bar"><span>Expenses</span><div><i style="width: 33%; margin-left: 67%"></i></div><b>$0.0561</b></div>
+              <div class="bar"><span>Settlement</span><div><i style="width: 0%; margin-left: 100%"></i></div><b>$0.0000</b></div>
+              <div class="bar"><span>Final cost</span><div><i style="width: 100%"></i></div><b>$0.1706</b></div>
+            </div>
+            <p id="formula">$531,027.57 ÷ 3,112,541 miles = $0.1706/mi</p>
+          </div>
         </div>
-    </section>
-
-    <!-- Chart Reading Explainer (Task 5) -->
-    <section class="chart-explainer-section">
-        <div class="container">
-            <details class="explainer-collapsible">
-                <summary class="section-header explainer-summary">
-                    <h2>How to Read This Chart</h2>
-                    <p>Understanding the safety trend visualization and what the numbers mean</p>
-                    <span class="explainer-toggle-hint">Click to expand</span>
-                </summary>
-            <div class="explainer-grid">
-                <div class="explainer-card">
-                    <div class="explainer-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 3v18h18"/>
-                            <path d="M7 16l4-8 4 4 4-12"/>
-                        </svg>
-                    </div>
-                    <h3>Why Log Scale?</h3>
-                    <p>The Y-axis uses a <strong>logarithmic scale</strong> by default. This is standard for data spanning orders of magnitude (10K to 1M miles). On a log scale, equal vertical distances represent equal <em>multiplicative</em> changes (e.g., 10K&rarr;100K is the same distance as 100K&rarr;1M).</p>
-                </div>
-                <div class="explainer-card">
-                    <div class="explainer-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                        </svg>
-                    </div>
-                    <h3>Straight Line on Log = Exponential Growth</h3>
-                    <p>A straight, upward-sloping line on a log chart means <strong>exponential improvement</strong>. Safety is doubling at a consistent rate. If the line curves upward, improvement is <em>accelerating</em>. If it flattens, growth is slowing.</p>
-                </div>
-                <div class="explainer-card">
-                    <div class="explainer-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="3"/>
-                            <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
-                        </svg>
-                    </div>
-                    <h3>What's Being Fit</h3>
-                    <p>The blue trend line fits an <strong>exponential curve</strong> (MPI = a&middot;e<sup>bt</sup>) to the raw MPI data points (red dots) over time. Each red dot is the actual miles driven between two consecutive incidents. The fit is applied to MPI vs. time&mdash;not to cumulative data.</p>
-                </div>
-                <div class="explainer-card">
-                    <div class="explainer-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>
-                    </div>
-                    <h3>Linear vs. Log: No Tricks</h3>
-                    <p>Use the <strong>Log Scale / Linear Scale</strong> toggle above the chart to switch views. Linear shows absolute distances between values. Log reveals the growth <em>rate</em>. Both tell the same story&mdash;different emphasis. We default to log because the data naturally spans a wide range.</p>
-                </div>
-            </div>
-            </details>
+      </section>
+      <section id="profit">
+        <h2>Cybercab profit</h2>
+        <div class="split">
+          <div id="dials">
+            <label
+              >Fare per paid mile <b>$1.5</b
+              ><input
+                id="fare"
+                type="range"
+                min="1"
+                max="2.5"
+                step=".05"
+                value="1.5"
+            /></label>
+            <label
+              >Annual miles per Cybercab <b>60,000</b
+              ><input
+                id="miles"
+                type="range"
+                min="10000"
+                max="150000"
+                step="1000"
+                value="60000"
+            /></label>
+            <label
+              >Paid share of miles <b>75%</b
+              ><input id="paid" type="range" min="10" max="100" value="75"
+            /></label>
+            <label
+              >Fleet size <b>1,000</b
+              ><input id="fleet" type="range" min="1" max="100000" value="1000"
+            /></label>
+            <label
+              >Compare with
+              <select id="compare"
+                ><option value="0.13986666666666667">AAA · $0.140/mi</option></select
+            ></label>
+          </div>
+          <div class="results" id="results">
+            <small>Annual gross profit change per Cybercab</small>
+            <h2>−$1,844.54</h2>
+            <span>At $0.1706/mi · $0.0307 above reference</span>
+            <div class="line">Fleet profit change <b>−$1,844,541</b></div>
+            <div class="line">Fleet revenue <b>$67,500,000</b></div>
+            <div class="line">Operating margin change <b>−2.73 pp</b></div>
+          </div>
         </div>
-    </section>
-
-    <!-- Fleet Size Chart -->
-    <section class="chart-section secondary">
-        <div class="container">
-            <div class="section-header">
-                <h2>Fleet Size Over Time</h2>
-                <p>Tesla Robotaxi fleet growth in Austin — unsupervised autonomous driving system (ADS) vehicles</p>
-            </div>
-            <div class="chart-container small">
-                <canvas id="fleetChart" role="img" aria-label="Chart showing Tesla Robotaxi fleet size growth in Austin from 10 to 80 vehicles between June 2025 and January 2026"></canvas>
-            </div>
+      </section>
+      <section id="trend">
+        <h2 id="median">Median Tesla speed before impact: 1 mph</h2>
+        <p id="physics">
+          In 36 of 66 reports, another road user appears to have struck a
+          stopped or slow Tesla.
+        </p>
+        <div id="patterns"></div>
+        <p class="note">
+          Each dot represents one report. Blue indicates a contact that another
+          road user appears to have initiated.
+        </p>
+      </section>
+      <section id="ledger">
+        <h2>Incident ledger</h2>
+        <div id="filters">
+          <input
+            type="search"
+            id="query"
+            placeholder="Search ID or narrative"
+            aria-label="Search reports"
+          /><select id="subset" aria-label="Ledger scope">
+            <option>All reports</option>
+            <option>Safety window</option></select
+          ><select id="city" aria-label="City"><option value="">All cities</option></select
+          ><select id="vehicle" aria-label="Vehicle"><option value="">All models</option></select
+          ><select id="tier" aria-label="Tier"><option value="">All tiers</option></select
+          ><select id="pattern" aria-label="Pattern"><option value="">All patterns</option></select
+          ><button id="clear">Clear filters</button>
         </div>
-    </section>
-
-    <!-- Expansion CTA -->
-    <section class="expansion-cta">
-        <div class="container">
-            <h3>Track the Expansion</h3>
-            <p>See which cities Tesla is launching next and compare coverage with Waymo</p>
-            <a href="/expansion.html" class="btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                </svg>
-                View City Tracker
-            </a>
-        </div>
-    </section>
-
-    <!-- AEO: Natural Language Summary with Datestamp -->
-    <section class="aeo-summary-section">
-        <div class="container">
-            <div class="aeo-summary-card">
-                <div class="aeo-summary-header">
-                    <h2>Tesla Robotaxi Safety Summary</h2>
-                    <span class="aeo-datestamp">Last updated: <time id="aeo-datestamp" datetime="2026-01-29">January 29, 2026</time></span>
-                </div>
-                <div class="aeo-summary-content">
-                    <p id="aeo-summary-paragraph">As of January 2026, Tesla Robotaxi has driven <strong><span id="aeo-current-streak">--</span> miles without an incident</strong> in Austin, TX. The fleet of <span id="aeo-fleet-size">--</span> unsupervised Cybercab vehicles achieves a latest miles-per-incident rate of <strong><span id="aeo-latest-mpi">--</span> miles</strong>, with safety doubling every <span id="aeo-doubling-time">--</span> days. Compared to human drivers, who average 500,000 miles between police-reported crashes (<a href="https://crashstats.nhtsa.dot.gov/Api/Public/Publication/813705" target="_blank" rel="noopener noreferrer">NHTSA CRSS 2023</a>), Tesla Robotaxi is currently <span id="aeo-vs-human">--</span>x less safe — but closing the gap rapidly. <a href="https://waymo.com/blog/2023/09/waymos-autonomous-vehicles-are-significantly-safer-than-human-driven-ones/" target="_blank" rel="noopener noreferrer">Waymo reports</a> over 1,000,000 miles per incident, setting the industry benchmark for autonomous vehicle safety.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AEO: Top 5 Key Insights Table -->
-    <section class="key-insights-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Top 5 Insights from Latest Robotaxi Incidents</h2>
-                <p>Key takeaways from Tesla's autonomous vehicle safety data, updated with the latest <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA incident reports</a></p>
-            </div>
-            <div class="table-wrapper">
-                <table class="data-table insights-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Insight</th>
-                            <th>Data Point</th>
-                            <th>Significance</th>
-                        </tr>
-                    </thead>
-                    <tbody id="insights-table-body">
-                        <tr>
-                            <td>1</td>
-                            <td>Safety is improving exponentially</td>
-                            <td>MPI doubled from 14,100 to <span id="insight-latest-mpi">92,500</span> in 6 months</td>
-                            <td>R² = <span id="insight-r-squared">0.955</span> confirms strong exponential trend</td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Doubling time is consistent</td>
-                            <td>Safety doubles every ~<span id="insight-doubling">79</span> days</td>
-                            <td>At this rate, Tesla could match human drivers in <span id="insight-months-to-human">--</span> months</td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>Current streak exceeds prior best</td>
-                            <td><span id="insight-streak">--</span> miles since last incident</td>
-                            <td>Longest incident-free stretch since operations began June 2025</td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>Fleet growing while safety improves</td>
-                            <td>Fleet grew from 10 to <span id="insight-fleet">72</span> vehicles</td>
-                            <td>Safety improvements hold even as fleet scales 7x</td>
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td>Gap with Waymo is narrowing</td>
-                            <td>Tesla at <span id="insight-latest-mpi-2">92,500</span> vs Waymo at 1M+ MPI</td>
-                            <td>Tesla at ~<span id="insight-waymo-pct">--</span>% of Waymo's safety level, up from 1.4%</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- Incident Table -->
-    <section class="data-table-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Monthly Incident Summary</h2>
-                <p>Monthly aggregated MPI estimates (NHTSA data has month-level resolution only) — see <a href="#methodology">how we calculate MPI</a></p>
-            </div>
-            <div class="table-wrapper">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>Month</th>
-                            <th>Incidents</th>
-                            <th>Avg Fleet</th>
-                            <th>Total Miles</th>
-                            <th>MPI</th>
-                        </tr>
-                    </thead>
-                    <tbody id="incident-table-body">
-                        <!-- Populated by JS -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- Incident Composition Breakdown -->
-    <section class="incident-composition-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Incident Composition Breakdown</h2>
-                <p>Aggregated incident characteristics from NHTSA SGO reports &mdash; by movement type, speed, and collision partner</p>
-            </div>
-            <div class="composition-grid">
-                <div class="composition-card">
-                    <h3>By Tesla Movement</h3>
-                    <table class="data-table composition-table">
-                        <thead>
-                            <tr>
-                                <th>Movement Type</th>
-                                <th>Count</th>
-                                <th>%</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Stopped (0 mph)</td>
-                                <td>4</td>
-                                <td>24%</td>
-                            </tr>
-                            <tr>
-                                <td>Proceeding Straight</td>
-                                <td>9</td>
-                                <td>53%</td>
-                            </tr>
-                            <tr>
-                                <td>Backing (1-2 mph)</td>
-                                <td>2</td>
-                                <td>12%</td>
-                            </tr>
-                            <tr>
-                                <td>Other/Unknown</td>
-                                <td>2</td>
-                                <td>12%</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="composition-card">
-                    <h3>By Collision Partner</h3>
-                    <table class="data-table composition-table">
-                        <thead>
-                            <tr>
-                                <th>Partner Type</th>
-                                <th>Count</th>
-                                <th>%</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Passenger Car</td>
-                                <td>7</td>
-                                <td>41%</td>
-                            </tr>
-                            <tr>
-                                <td>SUV</td>
-                                <td>3</td>
-                                <td>18%</td>
-                            </tr>
-                            <tr>
-                                <td>Fixed Object</td>
-                                <td>3</td>
-                                <td>18%</td>
-                            </tr>
-                            <tr>
-                                <td>Cyclist/Pedestrian</td>
-                                <td>2</td>
-                                <td>12%</td>
-                            </tr>
-                            <tr>
-                                <td>Bus/Other</td>
-                                <td>2</td>
-                                <td>12%</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="composition-card">
-                    <h3>By Month</h3>
-                    <table class="data-table composition-table">
-                        <thead>
-                            <tr>
-                                <th>Month</th>
-                                <th>Incidents</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Jul 2025</td>
-                                <td>5</td>
-                            </tr>
-                            <tr>
-                                <td>Sep 2025</td>
-                                <td>4</td>
-                            </tr>
-                            <tr>
-                                <td>Oct 2025</td>
-                                <td>2</td>
-                            </tr>
-                            <tr>
-                                <td>Nov 2025</td>
-                                <td>1</td>
-                            </tr>
-                            <tr>
-                                <td>Dec 2025</td>
-                                <td>1</td>
-                            </tr>
-                            <tr>
-                                <td>Jan 2026</td>
-                                <td>4</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            <div class="composition-summary">
-                <div class="composition-stat">
-                    <span class="composition-stat-value">17</span>
-                    <span class="composition-stat-label">Total incidents (Jul 2025 - Jan 2026)</span>
-                </div>
-                <div class="composition-stat">
-                    <span class="composition-stat-value">100%</span>
-                    <span class="composition-stat-label">Property damage only (no injuries)</span>
-                </div>
-                <div class="composition-stat">
-                    <span class="composition-stat-value">0%</span>
-                    <span class="composition-stat-label">Airbag deployments</span>
-                </div>
-                <div class="composition-stat">
-                    <span class="composition-stat-value">100%</span>
-                    <span class="composition-stat-label">Narratives redacted by Tesla</span>
-                </div>
-            </div>
-            <div class="scope-note" style="margin-top: 16px;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M12 16v-4"/>
-                    <path d="M12 8h.01"/>
-                </svg>
-                <span>Tesla redacts the narrative field in all SGO reports, preventing determination of fault. Movement type, speed, and collision partner are from structured NHTSA SGO fields. Backing incidents (2 total) are low-speed parking lot events. Stationary incidents (4 total) occurred when the Tesla was at 0 mph.</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Comparison Section -->
-    <section class="comparison">
-        <div class="container">
-            <div class="section-header">
-                <h2>Robotaxi Safety Comparison: Tesla vs Waymo vs Human Drivers</h2>
-                <p>How robotaxi safety compares across Tesla, Waymo, and human driver crash rates</p>
-            </div>
-            <div class="comparison-bars">
-                <div class="comparison-item">
-                    <div class="comparison-label">
-                        <span class="company">Tesla Robotaxi (Latest)</span>
-                        <span class="value">92,500</span>
-                    </div>
-                    <div class="comparison-bar-bg">
-                        <div class="comparison-bar tesla" style="width: 9.25%;"></div>
-                    </div>
-                </div>
-                <div class="comparison-item">
-                    <div class="comparison-label">
-                        <span class="company">Tesla Robotaxi (Current Streak)</span>
-                        <span class="value" id="current-streak-value">--</span>
-                    </div>
-                    <div class="comparison-bar-bg">
-                        <div class="comparison-bar current" id="current-streak-bar" style="width: 0%;"></div>
-                    </div>
-                </div>
-                <div class="comparison-item">
-                    <div class="comparison-label">
-                        <span class="company">Human - Insurance Claims</span>
-                        <span class="value">300,000</span>
-                    </div>
-                    <div class="comparison-bar-bg">
-                        <div class="comparison-bar insurance" style="width: 30%;"></div>
-                    </div>
-                </div>
-                <div class="comparison-item">
-                    <div class="comparison-label">
-                        <span class="company">Human - Police Reports</span>
-                        <span class="value">500,000</span>
-                    </div>
-                    <div class="comparison-bar-bg">
-                        <div class="comparison-bar human" style="width: 50%;"></div>
-                    </div>
-                </div>
-                <div class="comparison-item">
-                    <div class="comparison-label">
-                        <span class="company">Waymo (Reported)</span>
-                        <span class="value">1,000,000+</span>
-                    </div>
-                    <div class="comparison-bar-bg">
-                        <div class="comparison-bar waymo" style="width: 100%;"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Human Benchmark Explanation -->
-    <section class="benchmark-explanation">
-        <div class="container">
-            <div class="section-header">
-                <h2>Understanding the Human Driver Benchmarks</h2>
-                <p>Why we show two different comparison lines</p>
-            </div>
-            <div class="benchmark-grid">
-                <div class="benchmark-card">
-                    <div class="benchmark-header">
-                        <div class="benchmark-icon" style="background: rgba(34, 197, 94, 0.2); color: #22c55e;">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                                <line x1="16" y1="13" x2="8" y2="13"/>
-                                <line x1="16" y1="17" x2="8" y2="17"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3>500K - Police-Reported Crashes</h3>
-                            <span class="benchmark-value">~529,000 miles/crash</span>
-                        </div>
-                    </div>
-                    <div class="benchmark-body">
-                        <p><strong>Source:</strong> NHTSA Crash Report Sampling System (CRSS) 2023</p>
-                        <p><strong>Calculation:</strong> ~6.14 million police-reported crashes ÷ 3,247 billion vehicle miles traveled = ~1.89 crashes per million miles</p>
-                        <p><strong>Limitation:</strong> Significantly undercounts actual crashes. NHTSA estimates 60% of property damage crashes and 32% of injury crashes are never reported to police.</p>
-                        <p class="benchmark-note">This is the "official" statistic but represents a best-case scenario for human drivers.</p>
-                    </div>
-                </div>
-                <div class="benchmark-card">
-                    <div class="benchmark-header">
-                        <div class="benchmark-icon" style="background: rgba(168, 85, 247, 0.2); color: #a855f7;">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3>300K - Insurance Claims</h3>
-                            <span class="benchmark-value">~307,000 miles/claim</span>
-                        </div>
-                    </div>
-                    <div class="benchmark-body">
-                        <p><strong>Source:</strong> Swiss Re / Waymo study (2023), analyzing 500,000+ claims over 200 billion miles</p>
-                        <p><strong>Calculation:</strong> 3.26 property damage claims per million miles for human drivers</p>
-                        <p><strong>Advantage:</strong> Insurance claims capture incidents that go unreported to police, providing a more complete picture of actual crash frequency.</p>
-                        <p class="benchmark-note">This is a more realistic comparison for AV incident data, which captures all crashes regardless of severity.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="benchmark-comparison-note">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M12 16v-4"/>
-                    <path d="M12 8h.01"/>
-                </svg>
-                <div>
-                    <strong>Why this matters:</strong> Tesla robotaxi incidents are reported to NHTSA under Standing General Order 2021-01, which requires reporting <em>any</em> crash where ADS was engaged within 30 seconds—including minor incidents that human drivers would never report. Comparing AV data to police-reported human crashes (500K) may overstate human safety. The insurance-adjusted benchmark (300K) provides a more apples-to-apples comparison.
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Data Scope Section -->
-    <section class="data-scope">
-        <div class="container">
-            <div class="section-header">
-                <h2>Data Scope: Austin Only</h2>
-                <p>Why all incidents are from Austin, TX</p>
-            </div>
-            <div class="scope-content">
-                <div class="scope-card">
-                    <div class="scope-icon austin">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 6v6l4 2"/>
-                        </svg>
-                    </div>
-                    <div class="scope-info">
-                        <h3>Austin, TX</h3>
-                        <div class="scope-badge active">Tracked</div>
-                        <p><strong>Unsupervised ADS (Level 4)</strong> - No human driver. Incidents must be reported to NHTSA under Standing General Order 2021-01.</p>
-                        <p class="scope-detail">Tesla has begun removing safety monitors from some vehicles in Austin. However, most of the fleet still operates with monitors present. This tracker estimates when large-scale removal becomes viable.</p>
-                    </div>
-                </div>
-                <div class="scope-card">
-                    <div class="scope-icon bayarea">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M16 12h-4V8"/>
-                        </svg>
-                    </div>
-                    <div class="scope-info">
-                        <h3>Bay Area, CA</h3>
-                        <div class="scope-badge inactive">Not Tracked</div>
-                        <p><strong>Supervised Testing</strong> - Human safety driver required by California law. Not subject to ADS incident reporting requirements.</p>
-                        <p class="scope-detail">164 vehicles operate with safety drivers per California regulations. Tesla must accumulate sufficient supervised miles before applying for driverless permits. Any incidents are reported under ADAS (Level 2) rules, not ADS.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="scope-note">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M12 16v-4"/>
-                    <path d="M12 8h.01"/>
-                </svg>
-                <span>All 10 Tesla incidents are from Austin — the only location with unsupervised robotaxi operations. Some Austin vehicles now operate without safety monitors, though most still have monitors. Bay Area vehicles operate with safety drivers as required by California law.</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Fleet Size Math Calculator (Task 10) -->
-    <section class="calculator-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Fleet Size Math: Check the Numbers Yourself</h2>
-                <p>The biggest uncertainty in MPI calculations is fleet size and utilization. Adjust the assumptions below to see how they affect implied fleet size and daily miles.</p>
-            </div>
-            <div class="calculator-card">
-                <div class="calculator-grid">
-                    <div class="calc-input-group">
-                        <label for="calc-miles-per-day">Miles per vehicle per day</label>
-                        <input type="range" id="calc-miles-per-day" min="50" max="250" value="115" step="5">
-                        <div class="calc-range-labels">
-                            <span>50</span>
-                            <span class="calc-current-value" id="calc-miles-display">115 mi/day</span>
-                            <span>250</span>
-                        </div>
-                    </div>
-                    <div class="calc-input-group">
-                        <label for="calc-active-hours">Active hours per day</label>
-                        <input type="range" id="calc-active-hours" min="4" max="24" value="16" step="1">
-                        <div class="calc-range-labels">
-                            <span>4h</span>
-                            <span class="calc-current-value" id="calc-hours-display">16 hrs</span>
-                            <span>24h</span>
-                        </div>
-                    </div>
-                    <div class="calc-input-group">
-                        <label for="calc-utilization">Utilization rate (% of active time with passenger)</label>
-                        <input type="range" id="calc-utilization" min="10" max="90" value="50" step="5">
-                        <div class="calc-range-labels">
-                            <span>10%</span>
-                            <span class="calc-current-value" id="calc-util-display">50%</span>
-                            <span>90%</span>
-                        </div>
-                    </div>
-                    <div class="calc-input-group">
-                        <label for="calc-fleet-size">Fleet size (Austin)</label>
-                        <input type="range" id="calc-fleet-size" min="10" max="200" value="80" step="1">
-                        <div class="calc-range-labels">
-                            <span>10</span>
-                            <span class="calc-current-value" id="calc-fleet-display">80 vehicles</span>
-                            <span>200</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="calc-results">
-                    <div class="calc-result-item">
-                        <span class="calc-result-label">Daily Fleet Miles</span>
-                        <span class="calc-result-value" id="calc-daily-miles">9,200</span>
-                    </div>
-                    <div class="calc-result-item">
-                        <span class="calc-result-label">Monthly Fleet Miles</span>
-                        <span class="calc-result-value" id="calc-monthly-miles">276,000</span>
-                    </div>
-                    <div class="calc-result-item">
-                        <span class="calc-result-label">Implied Avg Speed</span>
-                        <span class="calc-result-value" id="calc-avg-speed">7.2 mph</span>
-                    </div>
-                    <div class="calc-result-item highlight">
-                        <span class="calc-result-label">Current Streak at These Assumptions</span>
-                        <span class="calc-result-value" id="calc-streak-miles">--</span>
-                    </div>
-                </div>
-                <div class="calc-note">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M12 16v-4"/>
-                        <path d="M12 8h.01"/>
-                    </svg>
-                    <span><strong>Why this matters:</strong> Tesla does not publicly disclose exact daily miles per vehicle. Our default of 115 mi/day is derived from Tesla's Q3 2025 report (~250K total miles). Fleet size comes from robotaxitracker.com. Changing these assumptions shifts all MPI values proportionally&mdash;the <em>trend direction</em> stays the same, but absolute values change. This is the primary source of uncertainty.</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Methodology Section -->
-    <section id="methodology" class="methodology">
-        <div class="container">
-            <div class="section-header">
-                <h2>Methodology</h2>
-                <p>How we calculate miles per incident for the <a href="#trend">safety trend analysis</a></p>
-            </div>
-            <div class="methodology-grid">
-                <div class="method-card">
-                    <div class="method-number">01</div>
-                    <h3>Fleet Data</h3>
-                    <p>We use <strong>total fleet size</strong> (all vehicles in the Austin fleet) scraped from <a href="https://robotaxitracker.com" target="_blank" rel="noopener noreferrer">robotaxitracker.com</a>, interpolated daily between known data points.</p>
-                </div>
-                <div class="method-card">
-                    <div class="method-number">02</div>
-                    <h3>Miles Estimation</h3>
-                    <p>Daily miles = Fleet size × 115 mi/vehicle/day (based on Tesla's 250K miles Q3 2025 report).</p>
-                </div>
-                <div class="method-card">
-                    <div class="method-number">03</div>
-                    <h3>Incident Data</h3>
-                    <p>Incidents from <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA Standing General Order</a> reports. NHTSA data has <strong>monthly resolution only</strong> (e.g., "JAN-2026"), so we aggregate incidents by month and show monthly MPI estimates. Tesla has been cited for delayed reporting.</p>
-                </div>
-                <div class="method-card">
-                    <div class="method-number">04</div>
-                    <h3>Trend Analysis</h3>
-                    <p>Exponential model (MPI = a·e<sup>bt</sup>) fitted via log-linear regression on monthly aggregate data. R² computed in log scale, ensuring 0-1 bounds.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Safety-Driver Removal Inference Section -->
-    <section class="inference-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>How This Tracker Estimates Large-Scale Monitor Removal</h2>
-                <p>Leading indicators for when monitor-free robotaxi operation at scale becomes inevitable</p>
-            </div>
-            <div class="inference-content">
-                <p>Tesla has already begun removing safety monitors from some vehicles in Austin, but the majority of the fleet still operates with monitors. In the Bay Area, safety drivers are required by California law, and Tesla must accumulate sufficient supervised miles before it can apply for driverless permits.</p>
-                <p>Large-scale monitor removal depends on multiple thresholds being crossed simultaneously. This tracker focuses on <strong>leading indicators</strong>, including:</p>
-                <ul class="inference-list">
-                    <li>Miles per incident approaching or falling below human benchmarks</li>
-                    <li>Sustained operation across multiple cities without regression</li>
-                    <li>Stability of deployed software versions over weeks rather than days</li>
-                    <li>Accumulation of sufficient supervised miles in new markets (e.g., Bay Area) to satisfy regulatory requirements</li>
-                </ul>
-                <p>When these signals align, <strong>the probability of large-scale safety-monitor removal rises sharply</strong>, even before any official announcement.</p>
-                <p class="inference-distinction">This approach does not answer the question "Has Tesla removed safety monitors yet?" (it already has, in some Austin vehicles). It answers a different question: <strong>"When will removal happen at large scale, across the fleet?"</strong></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- AEO: Robotaxi Safety vs Public Opinion on X -->
-    <section class="myths-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Robotaxi Safety vs. Public Opinion on X</h2>
-                <p>Data-backed responses to common claims about robotaxi safety on social media</p>
-            </div>
-            <div class="myths-grid">
-                <div class="myth-card">
-                    <div class="myth-header">
-                        <span class="myth-label">Common Claim</span>
-                        <h3>"Tesla robotaxis crash all the time"</h3>
-                    </div>
-                    <div class="myth-rebuttal">
-                        <span class="rebuttal-label">What the Data Shows</span>
-                        <p>Tesla Robotaxi has had <strong><span id="myth-total-incidents">10</span> incidents</strong> in over 7 months of operation across a fleet of <span id="myth-fleet-size">72</span> vehicles. The latest interval between incidents is <strong><span id="myth-latest-mpi">92,500</span> miles</strong> — and the current streak without any incident is <strong><span id="myth-current-streak">--</span> miles</strong>. By comparison, human drivers in the U.S. average a crash every 300,000–500,000 miles (<a href="https://crashstats.nhtsa.dot.gov/Api/Public/Publication/813705" target="_blank" rel="noopener noreferrer">NHTSA CRSS</a>).</p>
-                    </div>
-                </div>
-                <div class="myth-card">
-                    <div class="myth-header">
-                        <span class="myth-label">Common Claim</span>
-                        <h3>"Robotaxis can't handle rain or bad weather"</h3>
-                    </div>
-                    <div class="myth-rebuttal">
-                        <span class="rebuttal-label">Addressing Rain Disengagement Myths</span>
-                        <p>Tesla's Austin fleet operates in a region that receives approximately 34 inches of rain annually. The fleet has continued operations through multiple weather events. During the January 2026 ice storm, operations were paused for 2 days — the same period when Austin's public transit (CapMetro) and city services were also suspended. Weather pauses are a safety feature, not a failure mode.</p>
-                    </div>
-                </div>
-                <div class="myth-card">
-                    <div class="myth-header">
-                        <span class="myth-label">Common Claim</span>
-                        <h3>"Tesla is hiding crash data"</h3>
-                    </div>
-                    <div class="myth-rebuttal">
-                        <span class="rebuttal-label">What the Data Shows</span>
-                        <p>All Tesla Robotaxi incidents are reported to <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA under Standing General Order 2021-01</a>, which requires reporting <em>any</em> crash within 30 seconds of ADS engagement — including minor incidents that human drivers would never report. Tesla has been cited by NHTSA for delayed reporting, but all incidents are eventually publicly disclosed. This tracker independently monitors this data.</p>
-                    </div>
-                </div>
-                <div class="myth-card">
-                    <div class="myth-header">
-                        <span class="myth-label">Common Claim</span>
-                        <h3>"Waymo is much safer — Tesla should give up"</h3>
-                    </div>
-                    <div class="myth-rebuttal">
-                        <span class="rebuttal-label">What the Data Shows</span>
-                        <p><a href="https://waymo.com/blog/2023/09/waymos-autonomous-vehicles-are-significantly-safer-than-human-driven-ones/" target="_blank" rel="noopener noreferrer">Waymo</a> does report higher MPI (~1M+ miles per incident), but Tesla's safety is doubling every ~<span id="myth-doubling">79</span> days. Waymo has been operating since 2009; Tesla's unsupervised robotaxi launched in June 2025. Tesla's rapid improvement trajectory could close the gap if the exponential trend (R² = <span id="myth-r-squared">0.955</span>) continues. Both companies are making roads safer.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Downloadable Dataset Section (Task 16) -->
-    <section class="dataset-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Download the Dataset</h2>
-                <p>Open data for researchers, journalists, and developers. Use it in your own analysis, cite it in articles, or feed it to LLMs.</p>
-            </div>
-            <div class="dataset-card">
-                <div class="dataset-formats">
-                    <button class="dataset-btn" id="download-csv">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="7 10 12 15 17 10"/>
-                            <line x1="12" y1="15" x2="12" y2="3"/>
-                        </svg>
-                        Download CSV
-                    </button>
-                    <button class="dataset-btn" id="download-json">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="7 10 12 15 17 10"/>
-                            <line x1="12" y1="15" x2="12" y2="3"/>
-                        </svg>
-                        Download JSON
-                    </button>
-                </div>
-                <div class="dataset-fields">
-                    <h4>Dataset Fields (Monthly Aggregates)</h4>
-                    <div class="dataset-field-list">
-                        <div class="dataset-field"><code>month</code> <span>Month and year (e.g., "Jul 2025")</span></div>
-                        <div class="dataset-field"><code>incident_count</code> <span>Number of incidents in the month</span></div>
-                        <div class="dataset-field"><code>avg_fleet_size</code> <span>Average fleet size during the month</span></div>
-                        <div class="dataset-field"><code>total_miles</code> <span>Estimated fleet miles for the month</span></div>
-                        <div class="dataset-field"><code>mpi</code> <span>Miles per incident (total_miles / incident_count)</span></div>
-                    </div>
-                    <p class="dataset-note" style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">Note: NHTSA SGO data has month-level date resolution only, so incidents are aggregated by month.</p>
-                    <p class="dataset-source">Sources: <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA SGO 2021-01</a>, <a href="https://robotaxitracker.com" target="_blank" rel="noopener noreferrer">robotaxitracker.com</a>, Tesla Q3 2025 report. Licensed under MIT.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AEO: Shareable Data / Cross-Promote Section -->
-    <section class="share-data-section">
-        <div class="container">
-            <div class="share-data-card">
-                <div class="share-data-content">
-                    <h3>Share This Data on X</h3>
-                    <p>Help counter misinformation with real data. Share the latest Tesla Robotaxi safety statistics and let AI search engines index the facts.</p>
-                    <div class="share-data-stats">
-                        <div class="share-stat">
-                            <span class="share-stat-value" id="share-mpi">--</span>
-                            <span class="share-stat-label">Miles Per Incident</span>
-                        </div>
-                        <div class="share-stat">
-                            <span class="share-stat-value" id="share-doubling">--</span>
-                            <span class="share-stat-label">Day Doubling Time</span>
-                        </div>
-                        <div class="share-stat">
-                            <span class="share-stat-value" id="share-streak">--</span>
-                            <span class="share-stat-label">Current Streak (mi)</span>
-                        </div>
-                    </div>
-                    <div class="share-data-actions">
-                        <a href="#" id="share-data-x" class="btn-share-x" target="_blank" rel="noopener noreferrer">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                            </svg>
-                            Share on X
-                        </a>
-                        <a href="#" id="share-data-reddit-2" class="btn-share-reddit" target="_blank" rel="noopener noreferrer">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/>
-                            </svg>
-                            Share on Reddit
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About the Creator -->
-    <section id="creator" class="creator-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>About the Creator</h2>
-                <p>Independent analysis by Kangning Huang</p>
-            </div>
-            <div class="creator-content">
-                <div class="creator-info">
-                    <p>This robotaxi safety tracker was created to provide transparent, data-driven insights into Tesla Cybercab safety performance. Follow for more analysis on robotaxi safety, autonomous vehicles, and technology.</p>
-                    <div class="social-links">
-                        <a href="https://x.com/FytasoK60918" target="_blank" rel="noopener noreferrer" class="social-link x">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                            </svg>
-                            <span>@FytasoK60918</span>
-                        </a>
-                        <a href="https://open.substack.com/pub/kangninghuang" target="_blank" rel="noopener noreferrer" class="social-link substack">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
-                            </svg>
-                            <span>Substack</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="related-reading">
-                    <h3>Related Reading</h3>
-                    <div class="article-links">
-                        <a href="https://kangninghuang.substack.com/p/i-spent-a-weekend-building-what-tesla" target="_blank" rel="noopener noreferrer" class="article-link">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                <polyline points="15 3 21 3 21 9"/>
-                                <line x1="10" y1="14" x2="21" y2="3"/>
-                            </svg>
-                            <span>I Spent a Weekend Building What Tesla Should Have Made</span>
-                        </a>
-                        <a href="https://open.substack.com/pub/kangninghuang/p/could-fleets-of-self-driving-cars" target="_blank" rel="noopener noreferrer" class="article-link">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                <polyline points="15 3 21 3 21 9"/>
-                                <line x1="10" y1="14" x2="21" y2="3"/>
-                            </svg>
-                            <span>Could Fleets of Self-Driving Cars Transform Our Cities?</span>
-                        </a>
-                        <a href="https://open.substack.com/pub/kangninghuang/p/the-hidden-geometry-of-inequality" target="_blank" rel="noopener noreferrer" class="article-link">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                <polyline points="15 3 21 3 21 9"/>
-                                <line x1="10" y1="14" x2="21" y2="3"/>
-                            </svg>
-                            <span>The Hidden Geometry of Inequality</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="faq-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Robotaxi Safety FAQ</h2>
-                <p>Common questions about robotaxi safety, Tesla Cybercab crash rates, incident data, MPI methodology, and what the headlines get wrong</p>
-            </div>
-
-            <div class="faq-grid">
-                <!-- Q: Safety driver removal timing -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>When will Tesla remove safety monitors from robotaxis at large scale?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Tesla has already begun removing safety monitors from some vehicles in Austin, but this is not yet at large scale. Fleet-wide removal is expected only after safety metrics consistently match or exceed human drivers across cities and scale. In the Bay Area, California law requires safety drivers, and Tesla must accumulate sufficient supervised miles before applying for driverless permits.</p>
-                            <p>Key conditions for large-scale monitor removal include sustained MPI at or above human-driver benchmarks (300,000–500,000 miles), geographic expansion without incident regression, stable software versions across the fleet, and meeting regulatory requirements in states like California.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q: Signals vs announcements -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>What signals matter more than announcements for robotaxi safety?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Fleet growth rate, intervention density, geographic expansion, and software stability are more predictive than press releases or earnings calls.</p>
-                            <p>This tracker focuses on these quantitative signals because they reflect <strong>operational reality</strong> — the conditions under which removing safety monitors at large scale becomes economically rational, regardless of what has been publicly announced.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q0 - Broad "robotaxi safety" targeting -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>How is robotaxi safety measured and tracked?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Robotaxi safety is primarily measured using <strong>miles per incident (MPI)</strong> — the average distance a robotaxi drives between crashes or reportable incidents. Higher MPI means better safety. In the U.S., all autonomous driving system (ADS) incidents must be reported to <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA under Standing General Order 2021-01</a>, providing a transparent public record of robotaxi safety performance.</p>
-                            <p>This tracker monitors robotaxi safety for Tesla's Cybercab fleet in Austin, TX — the only fully unsupervised (Level 4) Tesla robotaxi deployment. Key robotaxi safety metrics include MPI trend over time, comparison to human driver crash rates, and fleet-wide incident frequency. Waymo, the other major U.S. robotaxi operator, publishes its own safety data showing over 1,000,000 MPI.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q1 -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>How safe are Tesla robotaxis compared to human drivers?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Tesla robotaxis in Austin average approximately <strong><span id="faq-latest-mpi">--</span> miles between incidents</strong>. For comparison, human drivers average about 500,000 miles between police-reported crashes, or approximately 300,000 miles between insurance claims.</p>
-                            <p>Tesla's safety is improving rapidly, with the interval between incidents <strong>doubling approximately every <span id="faq-doubling-time">--</span> days</strong>.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q2 -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>How many Tesla robotaxi incidents have occurred?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Tesla has reported <strong><span id="faq-total-incidents">--</span> incidents</strong> to NHTSA since launching in Austin in June 2025. All incidents occurred in Austin, Texas, which is the only location where Tesla operates true unsupervised autonomous driving (Level 4).</p>
-                            <p>The Bay Area fleet operates with safety drivers and follows different reporting requirements.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q3 -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>Is Tesla robotaxi safety improving?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p><strong>Yes, significantly.</strong> Our analysis shows Tesla robotaxi safety is doubling approximately every <span id="faq-doubling-time-2">--</span> days. The most recent interval between incidents reached <span id="faq-latest-mpi-2">--</span> miles — a <span id="faq-change-percent">--</span>% improvement from the previous interval.</p>
-                            <p>This exponential improvement trend (R² = <span id="faq-r-squared">--</span>) suggests the system is learning and becoming safer over time.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q4 -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>How does Tesla robotaxi compare to Waymo?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Waymo reports approximately <strong>1,000,000+ miles per incident</strong> based on their published safety data. Tesla's latest interval is <span id="faq-latest-mpi-3">--</span> miles per incident — roughly <span id="faq-waymo-ratio">--</span>x less than Waymo's reported figures.</p>
-                            <p>However, Tesla's rapid improvement rate (doubling every ~<span id="faq-doubling-time-3">--</span> days) could narrow this gap significantly if the trend continues.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q5 -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>Where does Tesla operate robotaxis?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Tesla currently operates robotaxis in two markets: <strong>Austin, Texas</strong> (unsupervised, with some vehicles already running without safety monitors) and the <strong>San Francisco Bay Area</strong> (with safety drivers, required by California law). Tesla must accumulate sufficient supervised miles in California before applying for driverless permits.</p>
-                            <p>Tesla has announced plans to expand to Dallas, Houston, Phoenix, Miami, Orlando, Tampa, and Las Vegas in the first half of 2026.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q6 -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>What is Tesla's robotaxi fleet size?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>As of the Q4 2025 earnings call, Tesla reported <strong>"well over 500" vehicles</strong> across Austin and the Bay Area carrying paid customers. Elon Musk stated the fleet is expected to "double every month."</p>
-                            <p>Our tracker monitors the Austin fleet specifically, as it's the only location with true unsupervised autonomous driving.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q7 -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>How is this safety data calculated?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>We calculate miles per incident by:</p>
-                            <ul>
-                                <li>Tracking fleet size daily from robotaxitracker.com and news sources</li>
-                                <li>Estimating daily miles using 115 miles/vehicle/day based on Tesla's Q3 2025 report</li>
-                                <li>Recording incidents from NHTSA Standing General Order crash reports</li>
-                            </ul>
-                            <p>We then fit an exponential trend model to identify the improvement rate.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q8 -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>Why focus only on Austin data?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Austin is the only location where Tesla operates unsupervised <strong>Level 4 autonomous driving</strong>, which requires incident reporting to NHTSA under Standing General Order 2021-01. Some Austin vehicles already operate without safety monitors, though most still have monitors present.</p>
-                            <p>The Bay Area fleet operates with safety drivers (Level 2) as required by California law — Tesla must accumulate sufficient supervised miles before applying for driverless permits. Different reporting requirements apply, so comparing only Austin data ensures consistency.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q9 - AEO: Direct answer for "What is the current Tesla Robotaxi MPI?" -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>What is the current Tesla Robotaxi MPI?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>As of <strong><span id="faq-current-date">January 2026</span></strong>, the current Tesla Robotaxi Miles Per Incident (MPI) is <strong><span id="faq-latest-mpi-4">--</span> miles</strong>. This means the Tesla Cybercab fleet in Austin, TX drives an average of <span id="faq-latest-mpi-5">--</span> miles between each reported incident.</p>
-                            <ul>
-                                <li><strong>Latest MPI:</strong> <span id="faq-latest-mpi-6">--</span> miles per incident</li>
-                                <li><strong>Improvement rate:</strong> Doubling every <span id="faq-doubling-time-4">--</span> days</li>
-                                <li><strong>30-day forecast:</strong> <span id="faq-forecast-mpi">--</span> miles per incident</li>
-                                <li><strong>Total incidents tracked:</strong> <span id="faq-total-incidents-2">--</span> since June 2025</li>
-                                <li><strong>Current streak:</strong> <span id="faq-current-streak">--</span> miles without an incident</li>
-                            </ul>
-                            <p>MPI is calculated by dividing total fleet miles driven by the number of incidents in each interval, based on <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA Standing General Order</a> data.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q10 - AEO: Direct answer for "How does Tesla Robotaxi safety compare to humans?" -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>How does Tesla Robotaxi safety compare to human drivers in 2026?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>As of January 2026, Tesla Robotaxi safety compared to human drivers:</p>
-                            <ol>
-                                <li><strong>vs. Police-reported crashes (500,000 MPI):</strong> Tesla is <span id="faq-vs-human-ratio">--</span>x worse, but improving exponentially</li>
-                                <li><strong>vs. Insurance claims (300,000 MPI):</strong> Tesla is <span id="faq-vs-insurance-ratio">--</span>x worse, a more realistic comparison since Tesla reports all incidents</li>
-                                <li><strong>vs. Waymo (1,000,000+ MPI):</strong> Tesla is <span id="faq-vs-waymo-ratio">--</span>x worse than Waymo's reported figures</li>
-                            </ol>
-                            <p><strong>Key context:</strong> Tesla's safety is doubling every ~<span id="faq-doubling-time-5">--</span> days. At this rate, Tesla could match human driver safety levels (insurance-adjusted) within months if the exponential trend continues. Data sourced from <a href="https://crashstats.nhtsa.dot.gov/Api/Public/Publication/813705" target="_blank" rel="noopener noreferrer">NHTSA CRSS 2023</a> and the <a href="https://waymo.com/blog/2023/09/waymos-autonomous-vehicles-are-significantly-safer-than-human-driven-ones/" target="_blank" rel="noopener noreferrer">Swiss Re/Waymo safety study</a>.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q11 - AEO: Voice/AI query "How many miles has Tesla Robotaxi driven without a crash?" -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>How many miles has Tesla Robotaxi driven without a crash?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>As of <span id="faq-current-date-2">January 29, 2026</span>, Tesla Robotaxi has driven <strong><span id="faq-current-streak-2">--</span> miles without an incident</strong> in Austin, TX. The fleet of <span id="faq-fleet-size">--</span> unsupervised vehicles has been operating incident-free since <span id="faq-last-incident-date">--</span>.</p>
-                            <p>This ongoing streak already exceeds the latest completed interval of <span id="faq-latest-mpi-7">--</span> miles, suggesting continued safety improvement.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q12 - AEO: "What is Tesla Robotaxi crash frequency?" -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>What is Tesla Robotaxi's crash frequency?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Tesla Robotaxi crash frequency as of January 2026:</p>
-                            <ul>
-                                <li><strong>Total incidents:</strong> <span id="faq-total-incidents-3">--</span> reported to NHTSA since June 2025</li>
-                                <li><strong>Latest crash rate:</strong> 1 incident per <span id="faq-latest-mpi-8">--</span> miles driven</li>
-                                <li><strong>Improving trend:</strong> Crash frequency is decreasing, with MPI doubling every <span id="faq-doubling-time-6">--</span> days</li>
-                                <li><strong>Data source:</strong> All incidents reported under <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA SGO 2021-01</a>, which requires reporting any crash within 30 seconds of ADS engagement</li>
-                            </ul>
-                            <p>Note: This crash frequency captures <em>all</em> incidents regardless of severity, including minor ones that human drivers would typically never report to police.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q13 - News debunking: "Are reports that Tesla Robotaxi crashes 10x–12x more than humans accurate?" -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>Are reports that Tesla Robotaxi crashes "10x–12x more than humans" accurate?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Several news outlets have reported alarming crash rate comparisons:</p>
-                            <ul class="faq-news-refs">
-                                <li><a href="https://www.carscoops.com/2026/01/tesla-robotaxi-crash-rate-redacted-data-austin/" target="_blank" rel="noopener noreferrer">Carscoops</a>: "Tesla's Robotaxi Crash Rate Is Way Worse Than We First Thought"</li>
-                                <li><a href="https://www.commondreams.org/news/tesla-robotaxi-crash-rate" target="_blank" rel="noopener noreferrer">Common Dreams</a>: "Tesla Robotaxis Are Crashing More Than 12 Times as Frequently as Human Drivers"</li>
-                                <li><a href="https://electrek.co/2026/01/29/teslas-own-robotaxi-data-confirms-crash-rate-3x-worse-than-humans-even-with-monitor/" target="_blank" rel="noopener noreferrer">Electrek</a>: "Tesla's own Robotaxi data confirms crash rate 3x worse than humans"</li>
-                                <li><a href="https://electrek.co/2025/11/17/tesla-robotaxi-had-3-more-crashes-now-7-total/" target="_blank" rel="noopener noreferrer">Electrek</a>: "Tesla Robotaxi had 3 more crashes, now 7 total"</li>
-                                <li><a href="https://futurism.com/advanced-transport/tesla-robotaxi-crash-four-times-month" target="_blank" rel="noopener noreferrer">Futurism</a>: "Tesla's Robotaxi Crashes Four Times In a Single Month"</li>
-                            </ul>
-                            <p>These reports rely on <strong>simple averages</strong> of past performance — dividing total incidents by total fleet miles since launch. While mathematically correct, this approach misses what the data actually shows: <strong>a rapidly improving safety trend.</strong></p>
-                            <p><strong>What the trend analysis reveals:</strong></p>
-                            <ul>
-                                <li><strong>Current incident-free streak:</strong> <span id="faq-news-current-streak">--</span> miles without an incident — already approaching the human driver benchmark of 500,000 miles between police-reported crashes</li>
-                                <li><strong>Safety is doubling every <span id="faq-news-doubling">--</span> days</strong> (R² = <span id="faq-news-r-squared">--</span>), an exponential improvement that simple averages completely hide</li>
-                                <li><strong>Latest completed interval:</strong> <span id="faq-news-latest-mpi">--</span> miles per incident — already <span id="faq-latest-vs-avg">--</span>x better than the simple average of ~<span id="faq-simple-avg-mpi">--</span> MPI across all <span id="faq-news-total-incidents">--</span> incidents</li>
-                            </ul>
-                            <p>The news articles treat the crash data as a static snapshot. Our analysis tracks the <strong>trajectory</strong> — and the trajectory shows a system that started poorly but is improving at an exponential rate. The current streak, with a fleet of <span id="faq-news-fleet-size">--</span> vehicles driving daily, already demonstrates near-human-level safety performance.</p>
-                            <p>Additionally, <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA SGO 2021-01</a> requires reporting <em>all</em> incidents — including minor ones that human drivers would never report to police. Human crash statistics (1 per 500,000 miles) only count police-reported crashes, making direct comparisons inherently unfair.</p>
-                            <p><strong>Bottom line:</strong> Judging Tesla Robotaxi's current safety by a simple average of all past performance is like judging a student's current ability by their lifetime GPA instead of their latest semester. The data shows a system that is learning and improving — and the current streak already rivals human driver safety levels.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q14 - News reference: "Does Tesla redact Robotaxi crash data?" -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>Does Tesla redact Robotaxi crash data from NHTSA reports?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Yes. Multiple news outlets have reported that Tesla redacts crash narrative details from NHTSA Standing General Order reports:</p>
-                            <ul class="faq-news-refs">
-                                <li><a href="https://www.carscoops.com/2026/01/tesla-robotaxi-crash-rate-redacted-data-austin/" target="_blank" rel="noopener noreferrer">Carscoops</a> reported that Tesla redacts the "narrative" section of each crash report, preventing the public from knowing how crashes happened</li>
-                                <li><a href="https://sherwood.news/tech/teslas-29-austin-robotaxis-have-crashed-8-times-since-june-as-data-suggests/" target="_blank" rel="noopener noreferrer">Sherwood News</a> noted that one crash was more heavily redacted than usual, with no disclosure of what the robotaxi hit</li>
-                                <li><a href="https://www.webpronews.com/teslas-robotaxi-safety-data-reveals-collision-rates-triple-that-of-human-drivers-despite-oversight/" target="_blank" rel="noopener noreferrer">WebProNews</a> highlighted the contrast with Waymo's more transparent reporting</li>
-                            </ul>
-                            <p>While this is a legitimate transparency concern, it does <strong>not</strong> affect the core safety metrics tracked here. This tracker uses only the structured, non-redacted NHTSA SGO data fields:</p>
-                            <ul>
-                                <li><strong>Incident dates</strong> — reported to NHTSA (not redacted)</li>
-                                <li><strong>ADS engagement status</strong> — whether autonomous driving was active (not redacted)</li>
-                                <li><strong>Fleet size</strong> — tracked daily from <a href="https://robotaxitracker.com" target="_blank" rel="noopener noreferrer">robotaxitracker.com</a></li>
-                                <li><strong>Daily miles</strong> — estimated at 115 mi/vehicle/day from Tesla's Q3 2025 report</li>
-                            </ul>
-                            <p>The MPI trend (R² = <span id="faq-redact-r-squared">--</span>) and safety doubling time (<span id="faq-redact-doubling">--</span> days) are fully calculable from non-redacted data. More narrative transparency from Tesla would be welcome, but the quantitative safety trajectory is clear from the data we do have.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q15 - What counts as an incident? -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>What counts as an incident?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>An "incident" on this site means a crash event that appears in <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA Standing General Order (SGO) 2021-01</a> ADS crash reports for Tesla's Austin robotaxi program. This can include minor low-speed contact that human drivers often wouldn't report to police.</p>
-                            <p>Incidents may be not-at-fault (e.g., being rear-ended). We do not count near-misses or disengagements unless they result in a reportable crash.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q: Is Tesla robotaxi safer than humans? (Task 12) -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>Is Tesla robotaxi safer than human drivers?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p><strong>Not yet, on a simple average basis.</strong> Tesla Robotaxi's latest interval between incidents is <span id="faq-safe-mpi">--</span> miles, compared to human drivers' 500,000 miles between police-reported crashes. However, safety is doubling every ~<span id="faq-safe-doubling">--</span> days, meaning Tesla is on an exponential trajectory toward parity.</p>
-                            <p>The comparison is also complicated by reporting differences: NHTSA SGO 2021-01 captures <em>all</em> incidents (including minor ones), while human crash statistics only count police-reported events. Using the insurance-adjusted benchmark (300,000 miles), the gap is narrower.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q: What is miles per incident? (Task 12) -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>What is "miles per incident" and why does it matter?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p><strong>Miles per incident (MPI)</strong> measures the average distance an autonomous vehicle drives between reportable incidents. It is the primary safety metric for comparing AV performance against human drivers and other AV operators like Waymo.</p>
-                            <p>Higher MPI = safer vehicle. A human driver averages ~500,000 miles between police-reported crashes (~300,000 between insurance claims). Waymo reports 1,000,000+ MPI. MPI matters because it normalizes safety across fleets of different sizes and operating hours.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q: Does NHTSA SGO include minor crashes? (Task 12) -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>Does NHTSA SGO 2021-01 include minor crashes?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p><strong>Yes.</strong> <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA Standing General Order 2021-01</a> requires AV operators to report <em>any</em> crash where the automated driving system was engaged within 30 seconds of the incident&mdash;regardless of severity. This includes minor fender-benders, parking lot scrapes, and incidents where the AV was stationary and struck by another vehicle.</p>
-                            <p>By contrast, human crash statistics (500,000 MPI) only count police-reported crashes, which miss an estimated 60% of property-damage-only incidents. This reporting asymmetry makes direct AV-to-human comparisons inherently skewed against AVs.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q: How does reporting lag affect the streak? (Task 12) -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>How does reporting lag affect the current streak?</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>NHTSA SGO 2021-01 requires initial crash reports within 1 day and updated reports within 10 days. However, Tesla has been cited for <strong>delayed reporting</strong>. This means the "current streak" number may be artificially high if an incident occurred recently but hasn't yet appeared in the public NHTSA database.</p>
-                            <p>We treat streak data as <strong>provisional</strong> until the reporting window catches up (typically 2-4 weeks). Historical MPI intervals for completed periods are more reliable than the ongoing streak figure.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q16 - Why comparisons to human crash rates are tricky -->
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <h3>Why comparisons to human crash rates are tricky</h3>
-                        <span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <div>
-                            <p>Robotaxi incidents are reported under <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA SGO 2021-01</a>, which can capture more minor events than police-reported human crash stats. Robotaxis also operate in a limited geofenced ODD, while national human benchmarks include highway/rural driving.</p>
-                            <p>Finally, SGO crash reports can arrive with reporting lag, so "current streak" numbers near the latest date are best treated as provisional until the reporting window catches up.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-info">
-                    <p>Created by <a href="https://x.com/FytasoK60918" target="_blank" rel="noopener noreferrer">Kangning Huang</a></p>
-                    <p>Data sources: <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting" target="_blank" rel="noopener noreferrer">NHTSA SGO</a>, <a href="https://robotaxitracker.com" target="_blank" rel="noopener noreferrer">robotaxitracker.com</a>, <a href="https://crashstats.nhtsa.dot.gov/Api/Public/Publication/813705" target="_blank" rel="noopener noreferrer">NHTSA CRSS</a>, <a href="https://waymo.com/blog/2023/09/waymos-autonomous-vehicles-are-significantly-safer-than-human-driven-ones/" target="_blank" rel="noopener noreferrer">Swiss Re/Waymo</a></p>
-                    <p class="disclaimer">This is an independent robotaxi safety analysis tool. Not affiliated with Tesla, Inc.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="/methodology.html">Methodology</a>
-                    <span class="divider">|</span>
-                    <a href="/about.html">About</a>
-                    <span class="divider">|</span>
-                    <a href="/contact.html">Contact</a>
-                    <span class="divider">|</span>
-                    <a href="/privacy.html">Privacy Policy</a>
-                    <span class="divider">|</span>
-                    <a href="https://github.com/kangning-huang/tesla_robotaxi_mile_per_incident_tracker" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <span class="divider">|</span>
-                    <a href="https://x.com/FytasoK60918" target="_blank" rel="noopener noreferrer">X</a>
-                    <span class="divider">|</span>
-                    <a href="https://open.substack.com/pub/kangninghuang" target="_blank" rel="noopener noreferrer">Substack</a>
-                    <span class="divider">|</span>
-                    <span>Updated: <span id="last-updated">Feb 4, 2026</span></span>
-                </div>
-            </div>
-        </div>
+        <p id="count">66 of 66 reports</p>
+        <div id="rows"></div>
+      </section>
+      <section id="method">
+        <h2>How costs are estimated</h2>
+        <p id="window">
+          45 reports approximately match 3,112,541 autonomous miles, or 69,168 miles per report.
+          Tesla covers 2026-01-22 through 2026-10-18. NHTSA publishes months only,
+          so some final-month reports may fall outside the period. Last verified 2026-12-25.
+          Autonomous miles and incidents without an in-vehicle safety monitor, including remote assistance.
+        </p>
+        <p id="safety">
+          Austin 50 · Dallas 12 · Houston 3 · Tampa 1 · Cybercab 15 · Model Y 51 across full history.
+          <a href="tesla-robotaxi-crash-rate.html">Monthly reports</a> · <a href="expansion.html">City miles</a>
+        </p>
+        <p>
+          We use the highest numeric version of each NHTSA Report ID. Pattern
+          assignments interpret the narrative. Recovery applies to the full
+          estimated loss on other-initiated contacts only. The expense proxy
+          divides retained losses by 0.671. Liability averages already include
+          some adjustment expenses, so costs can overlap.
+        </p>
+        <div id="bands"></div>
+        <p>
+          The ranges reflect scenario assumptions. T1 uses ¼, ½ and
+          all of self-pay. T2 uses collision, EV repair and property liability.
+          T3 uses property liability, EV plus property liability, then twice
+          property liability. T4 uses one, two and four times the EV plus
+          property sum.
+        </p>
+        <p>
+          T5 adds ½, one or two bodily injury averages to the underlying
+          property tier for alleged hospitalization. Without hospitalization we
+          halve those additions. Unknown injury gets no injury allowance.
+          Tesla’s first-contact injury definition differs from NHTSA
+          allegations.
+        </p>
+        <a href="data/cost.json" download
+          >Download incident data and model inputs</a
+        >
+      </section>
+      <section id="sources">
+        <h2>Sources and benchmarks</h2>
+        <p>
+          <a
+            href="https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv"
+            >NHTSA SGO ADS filings ↗</a
+          >
+          · Incident fields and narratives.
+          <a href="https://www.tesla.com/robotaxi/safety"
+            >Tesla safety report ↗</a
+          >
+          · Reported autonomous mileage.
+        </p>
+        <p>
+          <a href="https://robotaxilog.com/">The Robotaxi Log (robotaxilog.com) ↗</a>
+          · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          We aggregated vehicle sightings across all cities into daily fleet
+          counts and used Tesla’s December 14 counter reading to estimate monthly miles.
+        </p>
+        <p>
+          <a
+            href="https://www.iii.org/fact-statistic/facts-statistics-auto-insurance"
+            >III / ISO · 2025 ↗</a
+          >
+          · Private passenger paid claims averaged $6,705 for property damage
+          liability, $29,098 for bodily injury liability, $5,349 for collision
+          and $2,237 for comprehensive.
+        </p>
+        <p>
+          <a href="https://theevreport.com/mitchell-ev-collision-claims-q3-2026"
+            >Mitchell via The EV Report · Q3 2026 ↗</a
+          >
+          · Average repair was $5,810 for battery EVs and $4,771 for combustion
+          vehicles.
+        </p>
+        <p>
+          <a
+            href="https://www.cccis.com/news-and-insights/posts/crash-course-2026-mid-year-update"
+            >CCC Intelligent Solutions · 1H 2026 ↗</a
+          >
+          · Repairs averaged $4,821 overall and $1,941 for self-pay orders.
+        </p>
+        <p>
+          <a
+            href="https://insurancenewsnet.com/oarticle/bests-market-segment-report-us-personal-auto-insurance-segment-carries-momentum-into-2026-following-highest-underwriting-profit-in-over-a-decade"
+            >AM Best via InsuranceNewsNet · 1H 2026 ↗</a
+          >
+          · US personal auto loss ratio of 67.1% implies about 1.49× losses in
+          premiums. Commercial fleet pricing may differ.
+        </p>
+        <p>
+          <a
+            href="https://newsroom.aaa.com/wp-content/uploads/2026/09/AAA_YDC-Fact-Sheet_2026.pdf"
+            >AAA Your Driving Costs · 2026 ↗</a
+          >
+          · $2,098 annual personal full coverage ÷ 15,000 miles ≈ $0.140/mi.
+        </p>
+        <p>
+          <a href="https://fsdriving.com/costs">External analyst estimates ↗</a>
+          · ARK Cybercab 2030E ≈ $0.01/mi, UBS Tesla Network $0.15/mi and Morgan
+          Stanley August 2026 ≈ $0.30/mi. These are assumptions.
+        </p>
+        <p>
+          <a href="https://waymo.com/blog/2026/12/swissre220milestudy/"
+            >Swiss Re / Waymo · December 2026 ↗</a
+          >
+          · Across 220.7 million autonomous miles, Waymo had 93.7% fewer
+          property damage liability claims and 95.2% fewer bodily injury
+          liability claims than human drivers in the same ZIP codes. This
+          measures frequency only.
+        </p>
+      </section>
+    </main>
+    <footer id="creator">
+      <div id="cookie-consent-banner">
+        Allow Google analytics and advertising cookies?
+        <a href="privacy.html">Privacy</a>
+        <button onclick="cookieConsentAccept()">Accept</button
+        ><button onclick="cookieConsentReject()">Decline</button>
+      </div>
+      <a href="expansion.html">Tesla Robotaxi cities</a>
+      <a href="faq.html">Robotaxi safety FAQ</a>
+      <a href="methodology.html">Methodology & limitations</a>
+      <a href="tesla-robotaxi-crash-rate.html">Tesla Robotaxi crash rate</a>
+      <a href="nhtsa-sgo-2021-01-explained.html"
+        >NHTSA Standing General Order 2021-01</a
+      >
+      <a href="tesla-vs-waymo-safety.html">Tesla vs Waymo safety</a>
+      <a href="austin-robotaxi-safety.html">Austin Robotaxi safety</a>
+      <a href="about.html">About the tracker</a>
+      <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a>
     </footer>
-
-    <!-- Subscribe Modal -->
-    <div class="subscribe-overlay" id="subscribe-overlay">
-        <div class="subscribe-modal" id="subscribe-modal">
-            <button class="subscribe-close" id="subscribe-close" aria-label="Close">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="18" y1="6" x2="6" y2="18"/>
-                    <line x1="6" y1="6" x2="18" y2="18"/>
-                </svg>
-            </button>
-            <div class="subscribe-icon-wrap">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                </svg>
-            </div>
-            <h3 class="subscribe-title">Subscribe to Weekly Updates</h3>
-            <p class="subscribe-desc">Get a weekly safety report with the latest miles-per-incident data, fleet growth, and trend analysis delivered to your inbox every Monday.</p>
-
-            <!-- Form state: input -->
-            <form class="subscribe-form" id="subscribe-form" action="https://formsubmit.co/ajax/weekly-update@robotaxi-safety-tracker.com" method="POST">
-                <input type="hidden" name="_subject" value="New Subscriber - Tesla Robotaxi Safety Tracker">
-                <input type="hidden" name="_template" value="table">
-                <input type="text" name="_honey" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off">
-                <input type="hidden" name="_captcha" value="false">
-                <div class="subscribe-input-row">
-                    <label for="subscribe-email" class="visually-hidden">Email address</label>
-                    <input
-                        type="email"
-                        name="email"
-                        id="subscribe-email"
-                        placeholder="your@email.com"
-                        required
-                        autocomplete="email"
-                        class="subscribe-input"
-                    >
-                    <button type="submit" class="subscribe-submit" id="subscribe-submit">
-                        <span class="submit-text">Subscribe</span>
-                        <span class="submit-loading" style="display:none;">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spinner">
-                                <circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-dashoffset="32"/>
-                            </svg>
-                        </span>
-                    </button>
-                </div>
-            </form>
-
-            <!-- Form state: success -->
-            <div class="subscribe-success" id="subscribe-success" style="display:none;">
-                <div class="success-icon">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                        <polyline points="22 4 12 14.01 9 11.01"/>
-                    </svg>
-                </div>
-                <p class="success-text">You're subscribed! Check your inbox for a confirmation.</p>
-            </div>
-
-            <!-- Form state: error -->
-            <div class="subscribe-error" id="subscribe-error" style="display:none;">
-                <p class="error-text" id="error-text">Something went wrong. Please try again.</p>
-            </div>
-
-            <p class="subscribe-footer-note">No spam. Unsubscribe anytime. We only send safety data.</p>
-        </div>
-    </div>
-
-    <script src="app.js"></script>
-    <!-- Cookie Consent Banner -->
-    <div id="cookie-consent-banner" class="cookie-consent">
-        <div class="cookie-consent-inner">
-            <div class="cookie-consent-text">
-                This site uses cookies for analytics and advertising. By clicking "Accept," you consent to the use of cookies by Google Analytics and Google AdSense. See our <a href="/privacy.html">Privacy Policy</a> for details.
-            </div>
-            <div class="cookie-consent-buttons">
-                <button class="cookie-btn cookie-btn-reject" onclick="cookieConsentReject()">Decline</button>
-                <button class="cookie-btn cookie-btn-accept" onclick="cookieConsentAccept()">Accept</button>
-            </div>
-        </div>
-    </div>
-    <script src="/cookie-consent.js"></script>
-</body>
+  </body>
 </html>

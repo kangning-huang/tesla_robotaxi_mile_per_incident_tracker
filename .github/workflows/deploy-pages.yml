@@ -15,6 +15,8 @@ on:
     paths:
       - 'docs/**'
       - 'data/analysis_results.json'
+      - 'data/reviews.csv'
+      - 'data/tesla_official_miles.json'
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -38,9 +40,9 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
-      - name: Copy latest data to docs
+      - name: Build reviewed model and copy Austin data
         run: |
-          cp data/analysis_results.json docs/data.json || true
+          python3 scripts/build_cost_model.py
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

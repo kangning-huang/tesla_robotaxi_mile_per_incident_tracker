@@ -1,0 +1,15 @@
+<svg viewBox="0 0 440 138" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#171a20" stroke-width="1.6">
+<defs>
+<pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke-width="1"/></pattern>
+<g id="half">
+<path d="M72 69V37Q73 21 97 18L165 11H293Q318 11 350 24Q368 31 370 69" fill="#ffffff"/>
+<path d="M76 30Q79 21 110 19L139 16M278 12L315 13Q333 15 353 26" stroke-width="5"/>
+<path d="M91 69L96 39L167 24L256 22Q292 24 307 38L310 69" fill="url(#h)"/>
+<path d="M175 69L169 28L245 26Q263 39 263 69M281 19L311 4L317 7L305 24M93 38L78 32M307 38L342 30L355 34M359 69L357 42L343 27M126 16L178 21H257L288 15"/>
+<path d="M117 69L122 36L154 30L156 69M276 69L269 31Q294 33 301 40L304 69" fill="#171a20"/>
+<path d="M364 68L362 43L352 28M83 68V32" stroke="#3e6ae1" stroke-width="4"/>
+</g></defs>
+<g stroke-dasharray="9 5" stroke-width="1" opacity=".42"><path d="M0 12H440M0 126H440M0 69H440"/></g>
+<use href="#half"/><use href="#half" transform="translate(0 138) scale(1 -1)"/>
+<path d="M183 69H252M36 69H105M322 69H434" stroke-dasharray="4 3"/>
+<g stroke="#3e6ae1"><path d="M53 44Q44 69 53 94M39 33Q26 69 39 105M24 23Q6 69 24 115M388 40Q401 69 388 98M402 27Q420 69 402 111"/><circle cx="74" cy="69" r="8" fill="#3e6ae1"/></g></svg>
