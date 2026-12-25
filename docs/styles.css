@@ -224,6 +224,15 @@ fieldset label:hover input:checked + span, #cookie-consent-banner button:first-o
 .chart .cumul-dot { fill: #ffffff; stroke-width: 2.5; }
 .chart .selected { fill: var(--blue); r: 5px; }
 .chart .mark { stroke: var(--secondary); stroke-dasharray: 4 4; }
+.chart .bench { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 7 5; }
+.chart .bench-label {
+  fill: var(--ink);
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
 .note { margin: 16px 0 0; max-width: 96ch; }
 #trend-note { min-height: 4.5em; }
 
@@ -412,6 +421,7 @@ footer {
   .key-bar { width: 10px; height: 10px; }
   .chart { aspect-ratio: 420 / 300; }
   .chart .axis { font-size: 15px; }
+  .chart .bench-label { font-size: 14px; }
   #trend-note { min-height: 10.5em; }
   #shock, #formula { min-height: 3em; }
   .results { padding: 20px 16px; }
