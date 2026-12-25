@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <!-- Clean dark background -->
-  <rect width="512" height="512" rx="64" fill="#0f172a"/>
+  <rect width="512" height="512" rx="64" fill="#171a20"/>
   <!-- Minimalist car body outline -->
-  <path d="M96 320l40-56 48-72h144l48 72 40 56" fill="none" stroke="#3b82f6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 320l40-56 48-72h144l48 72 40 56" fill="none" stroke="#3e6ae1" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
   <!-- Roof line -->
-  <line x1="184" y1="192" x2="328" y2="192" stroke="#3b82f6" stroke-width="14" stroke-linecap="round"/>
+  <line x1="184" y1="192" x2="328" y2="192" stroke="#3e6ae1" stroke-width="14" stroke-linecap="round"/>
   <!-- Wheels -->
-  <circle cx="160" cy="328" r="28" fill="none" stroke="#3b82f6" stroke-width="12"/>
-  <circle cx="352" cy="328" r="28" fill="none" stroke="#3b82f6" stroke-width="12"/>
+  <circle cx="160" cy="328" r="28" fill="none" stroke="#3e6ae1" stroke-width="12"/>
+  <circle cx="352" cy="328" r="28" fill="none" stroke="#3e6ae1" stroke-width="12"/>
   <!-- Ground line -->
-  <line x1="64" y1="368" x2="448" y2="368" stroke="#3b82f6" stroke-width="6" opacity="0.3"/>
+  <line x1="64" y1="368" x2="448" y2="368" stroke="#3e6ae1" stroke-width="6" opacity="0.3"/>
   <!-- Sensor pulse arcs -->
-  <path d="M224 148l32-28 32 28" fill="none" stroke="#3b82f6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
-  <path d="M200 120l56-40 56 40" fill="none" stroke="#3b82f6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+  <path d="M224 148l32-28 32 28" fill="none" stroke="#3e6ae1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <path d="M200 120l56-40 56 40" fill="none" stroke="#3e6ae1" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
 </svg>

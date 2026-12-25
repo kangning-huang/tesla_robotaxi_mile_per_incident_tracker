@@ -2,9 +2,13 @@
 
 import csv, json, statistics, unittest
 from collections import Counter
+from datetime import date
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
-from scripts.build_cost_model import ADS, DOCS, build, scenario, incident, latest
+from scripts.build_cost_model import (
+    ADS, DATA, DOCS, build, calibrated_miles, scenario, incident, latest,
+)
+from scripts.fetch_robotaxilog_miles import daily_counts
 
 
 class Model(unittest.TestCase):
@@ -76,26 +80,49 @@ class Model(unittest.TestCase):
                     self.assertAlmostEqual(result["total"], total)
                     self.assertAlmostEqual(result["perMile"], total / miles)
 
+    def test_active_days(self):
+        car = dict(firstSeen="2026-01-22", lastSeen="2026-01-23", city="Austin",
+                   unsupervised=True, testVehicle=False, deprecated=False)
+        cars = [
+            car,
+            dict(car, city="Dallas", deprecated=True, retiredOn="2026-01-24"),
+            dict(car, deprecated=True, retiredOn=None, firstSeen="2026-01-23"),
+            dict(car, testVehicle=True),
+            dict(car, unsupervised=False),
+        ]
+        self.assertEqual(daily_counts(cars, date(2026, 1, 25)), {
+            "2026-01-22": 2, "2026-01-23": 3, "2026-01-24": 2, "2026-01-25": 1,
+        })
+
+    def test_calibration(self):
+        snapshot = json.loads((DATA / "robotaxilog_unsupervised_miles.json").read_text())
+        daily, segments = calibrated_miles(self.data["miles"], snapshot)
+        self.assertEqual((min(daily), max(daily)), ("2026-01-22", "2026-12-14"))
+        self.assertEqual([s["carDays"] for s in segments], [35772, 80896])
+        self.assertEqual(sum(v for d, v in daily.items() if d <= "2026-10-18"), 3112541)
+        self.assertEqual(sum(v for d, v in daily.items() if d >= "2026-10-19"), 11161985)
+        self.assertEqual(sum(daily.values()), 14274526)
+        for month in self.data["timeline"]["months"]:
+            if "2026-01" <= month["month"] <= "2026-10":
+                miles = sum(v for d, v in daily.items() if d[:7] == month["month"])
+                self.assertAlmostEqual(month["unsupervisedMiles"], float(miles), places=2)
+
     def test_timeline(self):
-        t = self.data["timeline"]
-        months = t["months"]
+        months = self.data["timeline"]["months"]
         self.assertEqual(months[0]["month"], "2025-06")
         self.assertEqual(months[-1]["month"], "2026-11")
-        self.assertAlmostEqual(
-            sum(r["unsupervisedMiles"] for r in months), 3112541, places=1
-        )
         self.assertEqual(
             sum(r["austinModeledMiles"] for r in months),
             json.loads((DOCS / "data.json").read_text())["summary"]["total_miles"],
         )
-        self.assertEqual(
-            [r["date"] for r in t["milestones"]], ["2026-01-22", "2026-10-18"]
-        )
-        miles = sum(r["unsupervisedMiles"] for r in months)
-        self.assertAlmostEqual(
-            scenario(self.matched, 1)["total"] / miles,
-            self.data["default"]["perMile"],
-        )
+        trend = [r for r in months if r["unsupervisedMiles"]]
+        self.assertEqual([r["month"] for r in trend], [f"2026-{i:02}" for i in range(1, 11)])
+        self.assertGreater(trend[-1]["unsupervisedMiles"], 2500000)
+        self.assertEqual(trend[-1]["unsupervisedMiles"], 2574019.81)
+        miles = sum(r["unsupervisedMiles"] for r in trend)
+        self.assertAlmostEqual(miles, 4848736.33)
+        self.assertEqual(round(scenario(self.matched, miles)["perMile"], 4), 0.1095)
+        self.assertEqual(round(self.data["default"]["perMile"], 4), 0.1706)
 
     def test_public_files(self):
         self.assertEqual(

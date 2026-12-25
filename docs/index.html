@@ -18,14 +18,16 @@
   </head>
   <body>
     <header>
-      <nav>
-        <a href="/" class="brand"><i></i>Robotaxi Safety Tracker</a
-        ><a href="/#bridge">Cost model</a><a href="/#profit">Profit</a
-        ><a href="/#ledger">Ledger</a><a href="/expansion.html">Cities</a
-        ><a href="/#sources">Sources</a>
+      <nav aria-label="Main">
+        <a href="/" class="brand">Robotaxi Safety Tracker</a>
+        <a href="/#model">Cost model</a>
+        <a href="/#profit">Profit</a>
+        <a href="/#ledger">Ledger</a>
+        <a href="/expansion.html">Cities</a>
+        <a href="/#sources">Sources</a>
       </nav>
     </header>
-    <main>
+    <main id="model">
       <div class="intro">
         <h1>Tesla Robotaxi insurance cost per mile</h1>
       </div>
@@ -38,8 +40,7 @@
             </div>
             <strong id="sample">45 priced reports / 3,112,541 miles</strong>
             <p id="warning">
-              2026-02 to 2026-10 · 4 monitor reports excluded. Month-only dates
-              make this an approximate match.
+              Feb–Oct 2026 · 4 monitor reports excluded. NHTSA gives only the month, so dates may overlap the cutoff.
             </p>
           </div>
           <div>
@@ -53,30 +54,57 @@
             <span class="muted">* Analyst estimate</span>
           </div>
         </div>
-        <div id="controls"><fieldset><legend>Scope</legend><label><input type="radio" name="g0" value="0" checked /><span>Unsupervised</span></label><label><input type="radio" name="g0" value="1" /><span>All ADS</span></label></fieldset><fieldset><legend>Severity</legend><label><input type="radio" name="g1" value="0" /><span>Low</span></label><label><input type="radio" name="g1" value="1" checked /><span>Base</span></label><label><input type="radio" name="g1" value="2" /><span>High</span></label></fieldset><fieldset><legend>Recovery</legend><label><input type="radio" name="g2" value="0" checked /><span>0%</span></label><label><input type="radio" name="g2" value="1" /><span>50%</span></label><label><input type="radio" name="g2" value="2" /><span>100%</span></label></fieldset><fieldset><legend>Expense load</legend><label><input type="radio" name="g3" value="0" /><span>Pure loss</span></label><label><input type="radio" name="g3" value="1" checked /><span>1.49×</span></label></fieldset></div>
+        <div id="controls">
+          <fieldset>
+            <legend>Scope</legend>
+            <label><input type="radio" name="g0" value="0" checked /><span>Unsupervised</span></label>
+            <label><input type="radio" name="g0" value="1" /><span>All ADS</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Severity</legend>
+            <label><input type="radio" name="g1" value="0" /><span>Low</span></label>
+            <label><input type="radio" name="g1" value="1" checked /><span>Base</span></label>
+            <label><input type="radio" name="g1" value="2" /><span>High</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Recovery</legend>
+            <label><input type="radio" name="g2" value="0" checked /><span>0%</span></label>
+            <label><input type="radio" name="g2" value="1" /><span>50%</span></label>
+            <label><input type="radio" name="g2" value="2" /><span>100%</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Expense load</legend>
+            <label><input type="radio" name="g3" value="0" /><span>Pure loss</span></label>
+            <label><input type="radio" name="g3" value="1" checked /><span>1.49×</span></label>
+          </fieldset>
+        </div>
       </div>
       <p id="pending"></p>
-      <div class="line">
-        <a id="share" href="/">Scenario link</a
-        ><button id="reset">Reset</button>
+      <div class="actions">
+        <a id="share" href="/">Scenario link</a>
+        <button id="reset">Reset</button>
       </div>
       <section id="trend-time">
         <h2>Insurance cost per mile over time</h2>
-        <p id="trend-summary" class="trend-summary">
-          May 2026: cumulative $0.0107/mi. Oct 2026: cumulative $0.1706/mi.
-        </p>
-        <div class="legend">
-          <span><i class="key-line"></i>Cumulative</span
-          ><span><i class="key-bar"></i>Monthly</span>
+        <div class="trend-summary" id="trend-summary">
+          <span id="trend-period">Oct 2026</span>
+          <span><i class="key-line"></i>Cumulative <b id="cumulative">$0.1095/mi</b></span>
+          <span><i class="key-bar"></i>Monthly <b id="monthly">$0.1201/mi</b></span>
+          <span id="exposure">21 reports · 2,574,020 miles</span>
         </div>
-        <div id="chart" class="chart"></div>
+        <div id="chart" class="chart" tabindex="0" role="slider"
+          aria-label="Insurance cost per mile by month" aria-valuemin="1"
+          aria-valuemax="10" aria-valuenow="10"></div>
         <p id="trend-note" class="note">
-          Unsupervised reports from Jan 2026 to Oct 2026. Tesla publishes only
-          cumulative miles by city for 2026-01-22 to 2026-10-18. Monthly miles
-          are estimated: the Austin fleet model (115 miles per vehicle-day) sets
-          each month's share, scaled to Tesla's 3,112,541 total miles. NHTSA
-          gives months only. No FSD software version dates are in the source
-          data.
+          <span id="trend-method">The headline uses Tesla’s Oct 18 cutoff (3.11M miles).
+          The chart pairs October reports with the full month (4.85M cumulative
+          miles through Oct 31, $0.1095/mi). November 2026 filings lag by about
+          a month.</span>
+          <span id="attribution">We calibrated car-days from
+          <a href="https://robotaxilog.com/">The Robotaxi Log</a>
+          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
+          to Tesla’s two mileage totals.</span>
+          <a href="methodology.html">Methodology</a>
         </p>
       </section>
       <section id="bridge">
@@ -84,7 +112,7 @@
         <div class="split">
           <div>
             <label
-              >Additional injury settlement <b id="stress"></b
+              >Additional injury settlement <b id="stress">$0</b
               ><input type="range" min="0" max="3" value="0" id="tail"
             /></label>
             <div class="line">
@@ -100,7 +128,7 @@
               <div class="bar"><span>Settlement</span><div><i style="width: 0%; margin-left: 100%"></i></div><b>$0.0000</b></div>
               <div class="bar"><span>Final cost</span><div><i style="width: 100%"></i></div><b>$0.1706</b></div>
             </div>
-            <p id="formula">$531,028 ÷ 3,112,541 miles = $0.1706/mi</p>
+            <p id="formula">$531,027.57 ÷ 3,112,541 miles = $0.1706/mi</p>
           </div>
         </div>
       </section>
@@ -109,7 +137,7 @@
         <div class="split">
           <div id="dials">
             <label
-              >Fare per paid mile <b></b
+              >Fare per paid mile <b>$1.5</b
               ><input
                 id="fare"
                 type="range"
@@ -119,7 +147,7 @@
                 value="1.5"
             /></label>
             <label
-              >Annual miles per Cybercab <b></b
+              >Annual miles per Cybercab <b>60,000</b
               ><input
                 id="miles"
                 type="range"
@@ -129,11 +157,11 @@
                 value="60000"
             /></label>
             <label
-              >Paid share of miles <b></b
+              >Paid share of miles <b>75%</b
               ><input id="paid" type="range" min="10" max="100" value="75"
             /></label>
             <label
-              >Fleet size <b></b
+              >Fleet size <b>1,000</b
               ><input id="fleet" type="range" min="1" max="100000" value="1000"
             /></label>
             <label
@@ -160,8 +188,8 @@
         </p>
         <div id="patterns"></div>
         <p class="note">
-          One dot per report. Orange: another road user appears to have caused
-          the contact. Select a row to filter the ledger.
+          Each dot represents one report. Blue indicates a contact that another
+          road user appears to have initiated.
         </p>
       </section>
       <section id="ledger">
@@ -186,8 +214,16 @@
       </section>
       <section id="method">
         <h2>How costs are estimated</h2>
-        <p id="window"></p>
-        <p id="safety"></p>
+        <p id="window">
+          45 reports approximately match 3,112,541 autonomous miles, or 69,168 miles per report.
+          Tesla covers 2026-01-22 through 2026-10-18. NHTSA publishes months only,
+          so some final-month reports may fall outside the period. Last verified 2026-12-25.
+          Autonomous miles and incidents without an in-vehicle safety monitor, including remote assistance.
+        </p>
+        <p id="safety">
+          Austin 50 · Dallas 12 · Houston 3 · Tampa 1 · Cybercab 15 · Model Y 51 across full history.
+          <a href="tesla-robotaxi-crash-rate.html">Monthly reports</a> · <a href="expansion.html">City miles</a>
+        </p>
         <p>
           We use the highest numeric version of each NHTSA Report ID. Pattern
           assignments interpret the narrative. Recovery applies to the full
@@ -197,7 +233,7 @@
         </p>
         <div id="bands"></div>
         <p>
-          These are scenario choices, not confidence limits. T1 uses ¼, ½ and
+          The ranges reflect scenario assumptions. T1 uses ¼, ½ and
           all of self-pay. T2 uses collision, EV repair and property liability.
           T3 uses property liability, EV plus property liability, then twice
           property liability. T4 uses one, two and four times the EV plus
@@ -226,6 +262,12 @@
             >Tesla safety report ↗</a
           >
           · Reported autonomous mileage.
+        </p>
+        <p>
+          <a href="https://robotaxilog.com/">The Robotaxi Log (robotaxilog.com) ↗</a>
+          · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          We aggregated vehicle sightings across all cities into daily fleet
+          counts and used Tesla’s December 14 counter reading to estimate monthly miles.
         </p>
         <p>
           <a

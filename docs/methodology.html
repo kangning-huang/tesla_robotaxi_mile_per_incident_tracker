@@ -10,16 +10,17 @@
     />
     <link rel="icon" href="favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
-    <script defer src="app.js"></script>
     <script defer src="cookie-consent.js"></script>
   </head>
   <body>
     <header>
-      <nav>
-        <a href="/" class="brand"><i></i>Robotaxi Safety Tracker</a
-        ><a href="/#bridge">Cost model</a><a href="/#profit">Profit</a
-        ><a href="/#ledger">Ledger</a><a href="/expansion.html">Cities</a
-        ><a href="/#sources">Sources</a>
+      <nav aria-label="Main">
+        <a href="/" class="brand">Robotaxi Safety Tracker</a>
+        <a href="/#model">Cost model</a>
+        <a href="/#profit">Profit</a>
+        <a href="/#ledger">Ledger</a>
+        <a href="/expansion.html">Cities</a>
+        <a href="/#sources">Sources</a>
       </nav>
     </header>
     <main>
@@ -33,11 +34,32 @@
         </p>
         <p>
           Our <a href="/#method">tier rules and calculations</a> use incident
-          months because exact dates are unavailable. The exposure comes from
-          the Tesla city table. Fleet estimates appear only in the historical
-          Austin analysis. NHTSA incidents can arrive late and multiple parties
-          may file about the same crash.
+          months because NHTSA omits exact dates. Several parties may file
+          reports about one crash. The headline pairs February–October reports
+          without a known monitor with Tesla’s 3,112,541 miles from January 22
+          through October 18, 2026. Some October incidents may fall after that cutoff.
         </p>
+        <h2>Monthly mileage</h2>
+        <p>
+          We count each unsupervised, non-test vehicle from its first sighting
+          through retirement or, if no retirement date is recorded for a retired
+          vehicle, its last sighting. Each active vehicle contributes one car-day.
+          Sightings cannot tell us exactly when a car drove or how far.
+        </p>
+        <p>
+          We divide Tesla’s first 3,112,541 miles by 35,772 car-days through
+          October 18. The next 11,161,985 miles span 80,896 car-days from
+          October 19 through December 14, when the counter reached 14,274,526.
+          The two rates are about 87.01 and 137.98 miles per car-day.
+        </p>
+        <p>
+          October combines both rates for an estimated 2,574,020 miles across
+          all 31 days. We stop there because November filings can take about a
+          month to appear. The All ADS chart includes monitors and compares
+          all cities’ reports with Austin mileage alone. That mismatch can inflate
+          the rate. Neither chart includes the hypothetical settlement.
+        </p>
+        <h2 id="sources">Sources and benchmarks</h2>
         <p>
           <a
             href="https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv"
@@ -48,6 +70,12 @@
             >Tesla safety report ↗</a
           >
           · Reported autonomous mileage.
+        </p>
+        <p>
+          <a href="https://robotaxilog.com/">The Robotaxi Log (robotaxilog.com) ↗</a>
+          · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          We aggregated vehicle sightings across all cities into daily fleet
+          counts and used Tesla’s December 14 counter reading to estimate monthly miles.
         </p>
         <p>
           <a

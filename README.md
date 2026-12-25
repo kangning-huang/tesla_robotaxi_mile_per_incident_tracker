@@ -13,7 +13,7 @@ python3 -m unittest discover -s tests -v
 python3 -m http.server 8317 --bind 127.0.0.1 --directory docs
 ```
 
-Open http://127.0.0.1:8317/ and use **Link to scenario** to reproduce any model setting. In another terminal run `python3 tests/browser.py` with Playwright and Google Chrome installed. Screenshots go to /tmp/rt-*.png. Tests pin the December 2026 snapshot. Reconcile expected totals with new filings before changing the fixtures. The scheduled build does not freeze the incident count.
+Open http://127.0.0.1:8317/ and use **Scenario link** to reproduce any model setting. In another terminal run `python3 tests/browser.py` with Playwright and Google Chrome installed. Screenshots go to /tmp/rt-*.png. Tests pin the December 2026 snapshot. Reconcile expected totals with new filings before changing the fixtures. The scheduled build does not freeze the incident count.
 
 ## Daily data
 
@@ -28,6 +28,20 @@ Patterns A, B, D, F and G are rear impacts, reversing vehicles, pedicab or scoot
 1. Open [Tesla’s safety report](https://www.tesla.com/robotaxi/safety) manually. Record the reported period and city table. Ignore the live estimate.
 2. Increment version in data/tesla_official_miles.json. Replace start, end, verified, headline, total and cities. Confirm the monitor exclusions are unchanged. Set first_month to the first incident month to include after reviewing the boundary month. All five January 2026 filings mention a monitor.
 3. Run both builders, review the city sum, matching counts, benchmarks and tests, then commit the inputs and generated JSON together. If the report changes city coverage, revise the dated commentary on expansion.html. No Actions job requests Tesla.
+
+## Refresh the monthly mileage model
+
+The offline builder reads `data/robotaxilog_unsupervised_miles.json`. To regenerate it from saved `cars.json`, `miles.json` and `summary.json`, run the following command with the cache directory.
+
+```sh
+python3 scripts/fetch_robotaxilog_miles.py --from-dir /path/to/data-cache
+python3 scripts/build_cost_model.py
+python3 -m unittest discover -s tests -v
+```
+
+Omit `--from-dir` to refresh from [The Robotaxi Log](https://robotaxilog.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The snapshot retains daily counts and a dated mileage reading. It omits vehicle identifiers. The counts include non-test unsupervised vehicles across all cities from first sighting through retirement, using last sighting as a fallback for retired cars. They can differ from the API’s current fleet summary.
+
+We allocate Tesla’s first 3,112,541 miles across January 22–October 18, 2026, then allocate the increment to 14,274,526 miles across October 19–December 14. The reported counter reading must agree between the miles and summary responses. The headline still uses the October 18 city total. The default chart combines both rates for October and excludes incomplete November filings. Review the reporting cutoff, source dates and chart text when updating the snapshot.
 
 ## Interpreting results
 

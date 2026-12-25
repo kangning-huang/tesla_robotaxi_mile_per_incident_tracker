@@ -171,14 +171,14 @@ async function main() {
     if (e.type === "range" || refs.some(([, v]) => String(v) === value))
       e.value = value;
   }
-  let trend = [];
+  const compact = matchMedia("(max-width: 640px)");
   function drawTrend(full, band, rec, loaded) {
-    const months = timeline.months.filter((t) =>
-      full ? true : t.unsupervisedMiles > 0,
-    );
+    const months = full
+      ? timeline.months
+      : timeline.months.filter((t) => t.unsupervisedMiles > 0);
     let cumCost = 0,
       cumMiles = 0;
-    trend = months.map((t) => {
+    const trend = months.map((t) => {
       const rows = all.filter(
         (r) => r.month === t.month && r.costs && (full || r.matched),
       );
@@ -199,12 +199,12 @@ async function main() {
         cumulative: cumMiles ? cumCost / cumMiles : 0,
       };
     });
-    const narrow = document.documentElement.clientWidth <= 640;
+    const narrow = compact.matches;
     const W = narrow ? 420 : 1000,
       H = narrow ? 300 : 360,
       L = narrow ? 62 : 78,
       R = narrow ? 12 : 24,
-      T = narrow ? 40 : 44,
+      T = 42,
       B = 46;
     const top = Math.max(
       0.01,
@@ -222,41 +222,79 @@ async function main() {
     for (let v = 0; v <= ymax + 1e-9; v += step) {
       svg += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${L - 10}" y="${y(v) + 4}" text-anchor="end">$${v.toFixed(2)}</text>`;
     }
+    const stride = narrow ? (full ? 4 : 2) : (full ? 2 : 1);
+    let lastYear;
     trend.forEach((d, i) => {
       const h = y(0) - y(d.monthly);
       svg += `<rect class="month" x="${x(i) - bw * 0.3}" y="${y(d.monthly)}" width="${bw * 0.6}" height="${Math.max(0, h)}"><title>${monthName(d.month)}: monthly ${rate(d.monthly)}/mi, cumulative ${rate(d.cumulative)}/mi, ${d.reports} reports, ${num(Math.round(d.miles))} miles</title></rect>`;
-      let label =
-        n <= 10 || i % 2 === 0 || d.month.endsWith("-01")
-          ? monthName(d.month).replace(" ", " ")
-          : "";
-      if (narrow && n > 10 && i % 2 === 1) label = "";
-      if (label)
-        svg += `<text class="axis" x="${x(i)}" y="${H - B + 24}" text-anchor="middle">${narrow ? label.slice(0, 3) + (d.month.endsWith("-01") || i === 0 ? " ’" + d.month.slice(2, 4) : "") : d.month.endsWith("-01") || i === 0 ? label : label.slice(0, 3)}</text>`;
+      // Keep year boundaries legible even with 18 months on a phone.
+      if (i === n - 1 || (i % stride === 0 && n - i > stride)) {
+        const label = monthName(d.month).slice(0, 3);
+        const year = d.month.slice(2, 4);
+        svg += `<text class="axis" x="${x(i)}" y="${H - B + 25}" text-anchor="middle">${label}${year !== lastYear ? " ’" + year : ""}</text>`;
+        lastYear = year;
+      }
     });
     svg += `<polyline class="cumul" points="${trend.map((d, i) => `${x(i)},${y(d.cumulative)}`).join(" ")}"/>`;
     trend.forEach((d, i) => {
       svg += `<circle class="cumul-dot" cx="${x(i)}" cy="${y(d.cumulative)}" r="4"><title>${monthName(d.month)}: cumulative ${rate(d.cumulative)}/mi</title></circle>`;
     });
-    for (const ms of timeline.milestones) {
-      const i = trend.findIndex((d) => d.month === ms.date.slice(0, 7));
-      if (i < 0) continue;
-      const day = +ms.date.slice(8, 10);
-      const dim = new Date(
-        Date.UTC(+ms.date.slice(0, 4), +ms.date.slice(5, 7), 0),
-      ).getUTCDate();
-      const mx = x(i) + bw * ((day - 0.5) / dim - 0.5);
-      const end = ms.date === m.end;
-      svg += `<line class="mark" x1="${mx}" x2="${mx}" y1="${T - 8}" y2="${y(0)}"/><text class="axis mark-label" x="${end ? mx - 6 : mx + 6}" y="${T - 16 + (narrow && end ? 14 : 0)}" text-anchor="${end ? "end" : "start"}">${narrow ? (end ? "Ends " : "Starts ") : end ? "Window ends " : "Window starts "}${ms.date}</text>`;
+    if (!full) {
+      for (const ms of timeline.milestones) {
+        const i = trend.findIndex((d) => d.month === ms.date.slice(0, 7));
+        if (i < 0) continue;
+        const day = Number(ms.date.slice(8));
+        const dim = new Date(Date.UTC(+ms.date.slice(0, 4), +ms.date.slice(5, 7), 0)).getUTCDate();
+        const mx = L + bw * (i + (day - 0.5) / dim);
+        const end = ms.date === m.end;
+        const label = monthName(trend[i].month).slice(0, 3) + " " + day;
+        svg += `<line class="mark" x1="${mx}" x2="${mx}" y1="${T - 6}" y2="${y(0)}"/><text class="axis" x="${mx}" y="${T - 16}" text-anchor="${end ? "end" : "start"}">${ms.label} · ${label}</text>`;
+      }
     }
-    $("chart").innerHTML =
-      `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Insurance cost per mile by month, monthly and cumulative">${svg}</svg>`;
-    const first = trend.find((d) => d.reports > 0) || trend[0];
-    const last = trend[trend.length - 1];
-    $("trend-summary").textContent =
-      `${monthName(first.month)}: cumulative ${rate(first.cumulative)}/mi. ${monthName(last.month)}: cumulative ${rate(last.cumulative)}/mi.`;
-    $("trend-note").textContent = full
-      ? "All ADS reports, including safety-monitor reports, from June 2025 to November 2026. Monthly miles are estimated: interpolated Austin fleet counts × 115 miles per vehicle-day, minus stoppage days. Reports from other cities are included, so later months overstate cost per mile. The headline above divides all reports by Tesla's unsupervised miles, so it differs from the last point. No FSD software version dates are in the source data."
-      : `Unsupervised reports from ${monthName(trend[0].month)} to ${monthName(last.month)}. Tesla publishes only cumulative miles by city for ${m.start} to ${m.end}. Monthly miles are estimated: the Austin fleet model (${timeline.dailyMilesPerVehicle} miles per vehicle-day) sets each month's share, scaled to Tesla's ${num(M)} total miles. NHTSA gives months only. No FSD software version dates are in the source data.`;
+    const chart = $("chart");
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>`;
+    const dots = chart.querySelectorAll(".cumul-dot");
+    let selected;
+    function inspect(i) {
+      if (selected === i) return;
+      dots[selected]?.classList.remove("selected");
+      selected = i;
+      dots[i].classList.add("selected");
+      const d = trend[i];
+      const exposure = `${d.reports} report${d.reports === 1 ? "" : "s"} · ${num(Math.round(d.miles))} miles`;
+      $("trend-period").textContent = monthName(d.month);
+      $("cumulative").textContent = rate(d.cumulative) + "/mi";
+      $("monthly").textContent = rate(d.monthly) + "/mi";
+      $("exposure").textContent = exposure;
+      chart.setAttribute("aria-valuenow", i + 1);
+      chart.setAttribute("aria-valuetext", `${monthName(d.month)}, cumulative ${rate(d.cumulative)}/mi, monthly ${rate(d.monthly)}/mi, ${exposure}`);
+    }
+    chart.setAttribute("aria-valuemax", n);
+    chart.onpointerdown = chart.onpointermove = (event) => {
+      const box = chart.getBoundingClientRect();
+      const pos = (event.clientX - box.left) * W / box.width;
+      inspect(Math.min(n - 1, Math.max(0, Math.floor((pos - L) / bw))));
+    };
+    chart.onpointerleave = (event) => {
+      if (event.pointerType === "mouse") inspect(n - 1);
+    };
+    chart.onkeydown = (event) => {
+      const next = {
+        ArrowLeft: selected - 1, ArrowRight: selected + 1,
+        ArrowDown: selected - 1, ArrowUp: selected + 1,
+        Home: 0, End: n - 1,
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      inspect(Math.max(0, Math.min(n - 1, next)));
+    };
+    inspect(n - 1);
+    const millions = (miles) => (miles / 1e6).toFixed(2) + "M";
+    const shortDate = (iso) => monthName(iso.slice(0, 7)).slice(0, 3) + " " + Number(iso.slice(8));
+    $("attribution").hidden = full;
+    $("trend-method").textContent = full
+      ? `All ADS includes reports from every city and cars with monitors. The chart uses Austin fleet estimates (${timeline.dailyMilesPerVehicle} miles per car-day, excluding stoppages), which can inflate the rate. The headline uses Tesla’s unsupervised miles. November 2026 filings are incomplete.`
+      : `The headline uses Tesla’s ${shortDate(m.end)} cutoff (${millions(M)} miles). The chart pairs October reports with the full month (${millions(cumMiles)} cumulative miles through ${shortDate(timeline.completeThrough)}, ${rate(trend[n - 1].cumulative)}/mi). November 2026 filings lag by about a month.`;
   }
   function calculate() {
     const [full, band, rec, loaded] = controls.map(
@@ -285,18 +323,10 @@ async function main() {
     $("sample").textContent =
       rows.length + " priced reports / " + num(M) + " miles";
     $("warning").textContent = full
-      ? "Mismatched exposure. All history, including monitors, divided by a shorter unsupervised period. Sensitivity only."
-      : m.first_month +
-        " to " +
-        m.end.slice(0, 7) +
-        " · " +
-        all.filter(
-          (r) =>
-            r.month >= m.first_month &&
-            r.month <= m.end.slice(0, 7) &&
-            r.monitor,
-        ).length +
-        " monitor reports excluded. Month-only dates make this an approximate match.";
+      ? "Mismatched exposure. All reports, including monitors, divided by a shorter period of unsupervised miles."
+      : `${monthName(m.first_month).slice(0, 3)}–${monthName(m.end.slice(0, 7))} · ${all.filter(
+          (r) => r.month >= m.first_month && r.month <= m.end.slice(0, 7) && r.monitor,
+        ).length} monitor reports excluded. NHTSA gives only the month, so dates may overlap the cutoff.`;
     bars("scale", [
       ["Your model", cost, rate(cost)],
       ...refs.map(([k, v]) => [k, v, "$" + v.toFixed(3)]),
@@ -339,6 +369,7 @@ async function main() {
     );
     drawTrend(full, band, rec, loaded);
   }
+  compact.addEventListener("change", calculate);
   for (const id of ["controls", "tail", "dials"]) $(id).oninput = calculate;
   $("reset").onclick = () => {
     document
@@ -374,7 +405,7 @@ async function main() {
       .sort((a, b) => b[1] - a[1])
       .map(
         ([key, n]) =>
-          `<button data-key="${key}">${patterns[key]}<span class="${"ABDFG".includes(key) ? "orange" : ""}">${"<i></i>".repeat(n)}</span><b>${n}</b></button>`,
+          `<button data-key="${key}">${patterns[key]}<span class="${"ABDFG".includes(key) ? "eligible" : ""}">${"<i></i>".repeat(n)}</span><b>${n}</b></button>`,
       )
       .join(""),
   );

@@ -15,11 +15,13 @@
   </head>
   <body>
     <header>
-      <nav>
-        <a href="/" class="brand"><i></i>Robotaxi Safety Tracker</a
-        ><a href="/#bridge">Cost model</a><a href="/#profit">Profit</a
-        ><a href="/#ledger">Ledger</a><a href="/expansion.html">Cities</a
-        ><a href="/#sources">Sources</a>
+      <nav aria-label="Main">
+        <a href="/" class="brand">Robotaxi Safety Tracker</a>
+        <a href="/#model">Cost model</a>
+        <a href="/#profit">Profit</a>
+        <a href="/#ledger">Ledger</a>
+        <a href="/expansion.html">Cities</a>
+        <a href="/#sources">Sources</a>
       </nav>
     </header>
     <main>
@@ -28,7 +30,12 @@
         Tesla names eight operating cities in its December 2026 safety page
         snapshot. Six have mileage in the reported period. Fort Worth and San
         Antonio have no separate mileage in that breakdown.
-        <div id="cities"></div>
+        <div id="cities">
+          <h2>3.1M reported miles</h2>
+          <p><a href="https://www.tesla.com/robotaxi/safety">Tesla</a> · 2026-01-22 – 2026-10-18 · Last verified 2026-12-25</p>
+          <small>City / miles / all-time reports</small>
+          <div id="citybars"></div>
+        </div>
         <p>
           Incident counts cover full NHTSA history. Comparing them directly with
           period miles would mix scopes.

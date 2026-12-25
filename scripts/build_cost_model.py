@@ -4,13 +4,13 @@ import calendar
 import csv
 import json
 import sys
-from datetime import timedelta
-from datetime import date, datetime
-
+from collections import Counter
+from datetime import date, datetime, timedelta
+from fractions import Fraction
 from pathlib import Path
+from shutil import copyfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from shutil import copyfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -125,53 +125,89 @@ def scenario(rows, miles, band=1, recovery=0, loaded=True, tail=0):
     )
 
 
-def timeline(m):
-    """Monthly Austin fleet-model miles for the cost-over-time chart.
+def calibrated_miles(m, snapshot):
+    """Allocate each Tesla increment across its inclusive dates by car-days."""
+    daily = {}
+    segments = []
+    start = date.fromisoformat(m["start"])
+    previous = 0
+    for point in ({"date": m["end"], "miles": m["total"]}, snapshot["milestone"]):
+        end = date.fromisoformat(point["date"])
+        increment = point["miles"] - previous
+        if end < start or increment <= 0:
+            raise ValueError("Expected increasing Tesla milestone dates and miles")
+        # Index every date explicitly so gaps cannot silently inflate other days.
+        weights = {}
+        for offset in range((end - start).days + 1):
+            day = (start + timedelta(days=offset)).isoformat()
+            weights[day] = snapshot["dailyActive"][day]
+        car_days = sum(weights.values())
+        if car_days <= 0 or min(weights.values()) < 0:
+            raise ValueError("Invalid unsupervised car-days")
+        rate = Fraction(increment, car_days)
+        daily.update({day: count * rate for day, count in weights.items()})
+        segments.append(
+            dict(
+                start=start.isoformat(),
+                end=end.isoformat(),
+                carDays=car_days,
+                miles=increment,
+                milesPerCarDay=float(rate),
+            )
+        )
+        start, previous = end + timedelta(days=1), point["miles"]
+    return daily, segments
 
-    Uses the original Austin estimate: interpolated Austin fleet counts times
-    115 miles per vehicle-day, minus recorded stoppage days. Tesla publishes
-    only cumulative city totals, so the unsupervised series rescales these
-    modeled miles to Tesla's official total for 2026-01-22 to 2026-10-18.
-    """
+
+def timeline(m):
+    """Match month-only NHTSA reports to full months of calibrated exposure."""
     from analyze_tesla_incidents import (
         FleetInterpolator,
         load_fleet_data,
         load_service_stoppages,
     )
 
+    snapshot = json.loads((DATA / "robotaxilog_unsupervised_miles.json").read_text())
+    daily, segments = calibrated_miles(m, snapshot)
+    # November filings are still incomplete in the December NHTSA release.
+    complete_through = "2026-10-31"
+    if segments[-1]["end"] < complete_through:
+        raise ValueError("Calibration must cover the full final reporting month")
+    monthly = Counter()
+    for day, miles in daily.items():
+        if day <= complete_through:
+            monthly[day[:7]] += miles
+
+    # Preserve the separate historical Austin exposure for All ADS sensitivity.
     fleet = FleetInterpolator(load_fleet_data(DATA), field="austin_vehicles")
     excluded, _ = load_service_stoppages(DATA)
-
-    def miles(a, b):
-        return fleet.calculate_miles_in_period(a, b, 115, excluded)[0]
-
-    start, end = date.fromisoformat(m["start"]), date.fromisoformat(m["end"])
-    window = miles(datetime.combine(start, datetime.min.time()), datetime.combine(end, datetime.min.time()))
-    scale = m["total"] / window
     months = []
     cursor = datetime(2025, 6, 25)
     last = datetime(2026, 11, 30)
     while cursor <= last:
         month_end = cursor.replace(day=calendar.monthrange(cursor.year, cursor.month)[1])
         key = cursor.strftime("%Y-%m")
-        modeled = miles(cursor, month_end)
-        lo = max(cursor.date(), start)
-        hi = min(month_end.date(), end)
-        inside = 0
-        if lo <= hi:
-            inside = miles(datetime.combine(lo, datetime.min.time()), datetime.combine(hi, datetime.min.time()))
+        modeled = fleet.calculate_miles_in_period(cursor, month_end, 115, excluded)[0]
         months.append(
-            dict(month=key, austinModeledMiles=modeled, unsupervisedMiles=round(inside * scale, 2))
+            dict(
+                month=key,
+                austinModeledMiles=modeled,
+                unsupervisedMiles=round(float(monthly[key]), 2),
+            )
         )
         cursor = month_end + timedelta(days=1)
     return dict(
         dailyMilesPerVehicle=115,
-        modeledWindowMiles=window,
-        scale=scale,
+        fleetSource=snapshot["source"],
+        fleetLicense=snapshot["license"],
+        fleetAsOf=snapshot["asOf"],
+        completeThrough=complete_through,
+        segments=segments,
         months=months,
         milestones=[
-            dict(date=m["start"], label="Tesla unsupervised mileage window starts"),
-            dict(date=m["end"], label="Tesla unsupervised mileage window ends"),
+            dict(date=m["start"], label="Start"),
+            dict(date=m["end"], label="Headline cutoff"),
+            dict(date=snapshot["milestone"]["date"], label="Counter reading"),
         ],
     )
 
