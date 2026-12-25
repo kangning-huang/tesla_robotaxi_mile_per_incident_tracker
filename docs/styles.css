@@ -132,6 +132,17 @@ small, .muted, .note, #warning, #count {
 #pending:empty { display: none; }
 #pending, .flag { color: var(--flag); }
 
+/* Desktop keeps the scenario controls under the hero. Mobile source order puts the chart first. */
+.lead {
+  display: flex;
+  flex-direction: column;
+}
+.lead > .panel { order: 1; }
+.lead > #controls { order: 2; }
+.lead > #pending { order: 3; }
+.lead > .actions { order: 4; }
+.lead > #trend-time { order: 5; }
+
 /* The four fieldsets share a baseline and keep their native radio semantics. */
 #controls {
   margin-top: 32px;
@@ -375,6 +386,11 @@ footer {
   .results .line { font-size: 14px; }
 }
 @media (max-width: 900px) {
+  .lead > .panel,
+  .lead > #controls,
+  .lead > #pending,
+  .lead > .actions,
+  .lead > #trend-time { order: 0; }
   nav { gap: 16px; }
   #controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: 1fr; gap: 24px; }
