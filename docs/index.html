@@ -31,29 +31,54 @@
       <div class="intro">
         <h1>Tesla Robotaxi insurance cost per mile</h1>
       </div>
-      <div class="panel">
-        <div class="split">
-          <div>
-            <small id="kind">Modeled insurance cost</small>
-            <div class="price">
-              <span id="price" aria-live="polite">$0.1706</span><span> / mi</span>
+      <div class="lead">
+        <div class="panel">
+          <div class="split">
+            <div>
+              <small id="kind">Modeled insurance cost</small>
+              <div class="price">
+                <span id="price" aria-live="polite">$0.1706</span><span> / mi</span>
+              </div>
+              <strong id="sample">45 priced reports / 3,112,541 miles</strong>
+              <p id="warning">
+                Feb–Oct 2026 · 4 monitor reports excluded. NHTSA gives only the month, so dates may overlap the cutoff.
+              </p>
             </div>
-            <strong id="sample">45 priced reports / 3,112,541 miles</strong>
-            <p id="warning">
-              Feb–Oct 2026 · 4 monitor reports excluded. NHTSA gives only the month, so dates may overlap the cutoff.
-            </p>
-          </div>
-          <div>
-            <div id="scale">
-              <div class="bar"><span>Your model</span><div><i style="width: 57%"></i></div><b>$0.1706</b></div>
-              <div class="bar"><span>Human-driven</span><div><i style="width: 47%"></i></div><b>$0.140</b></div>
-              <div class="bar"><span>ARK*</span><div><i style="width: 3%"></i></div><b>$0.010</b></div>
-              <div class="bar"><span>UBS*</span><div><i style="width: 50%"></i></div><b>$0.150</b></div>
-              <div class="bar"><span>Morgan Stanley*</span><div><i style="width: 100%"></i></div><b>$0.300</b></div>
+            <div>
+              <div id="scale">
+                <div class="bar"><span>Your model</span><div><i style="width: 57%"></i></div><b>$0.1706</b></div>
+                <div class="bar"><span>Human-driven</span><div><i style="width: 47%"></i></div><b>$0.140</b></div>
+                <div class="bar"><span>ARK*</span><div><i style="width: 3%"></i></div><b>$0.010</b></div>
+                <div class="bar"><span>UBS*</span><div><i style="width: 50%"></i></div><b>$0.150</b></div>
+                <div class="bar"><span>Morgan Stanley*</span><div><i style="width: 100%"></i></div><b>$0.300</b></div>
+              </div>
+              <span class="muted">* Analyst estimate</span>
             </div>
-            <span class="muted">* Analyst estimate</span>
           </div>
         </div>
+        <section id="trend-time">
+          <h2>Insurance cost per mile over time</h2>
+          <div class="trend-summary" id="trend-summary">
+            <span id="trend-period">Oct 2026</span>
+            <span><i class="key-line"></i>Cumulative <b id="cumulative">$0.1095/mi</b></span>
+            <span><i class="key-bar"></i>Monthly <b id="monthly">$0.1201/mi</b></span>
+            <span id="exposure">21 reports · 2,574,020 miles</span>
+          </div>
+          <div id="chart" class="chart" tabindex="0" role="slider"
+            aria-label="Insurance cost per mile by month" aria-valuemin="1"
+            aria-valuemax="10" aria-valuenow="10"></div>
+          <p id="trend-note" class="note">
+            <span id="trend-method">The headline uses Tesla’s Oct 18 cutoff (3.11M miles).
+            The chart pairs October reports with the full month (4.85M cumulative
+            miles through Oct 31, $0.1095/mi). November 2026 filings lag by about
+            a month.</span>
+            <span id="attribution">We calibrated car-days from
+            <a href="https://robotaxilog.com/">The Robotaxi Log</a>
+            (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
+            to Tesla’s two mileage totals.</span>
+            <a href="methodology.html">Methodology</a>
+          </p>
+        </section>
         <div id="controls">
           <fieldset>
             <legend>Scope</legend>
@@ -78,35 +103,12 @@
             <label><input type="radio" name="g3" value="1" checked /><span>1.49×</span></label>
           </fieldset>
         </div>
-      </div>
-      <p id="pending"></p>
-      <div class="actions">
-        <a id="share" href="/">Scenario link</a>
-        <button id="reset">Reset</button>
-      </div>
-      <section id="trend-time">
-        <h2>Insurance cost per mile over time</h2>
-        <div class="trend-summary" id="trend-summary">
-          <span id="trend-period">Oct 2026</span>
-          <span><i class="key-line"></i>Cumulative <b id="cumulative">$0.1095/mi</b></span>
-          <span><i class="key-bar"></i>Monthly <b id="monthly">$0.1201/mi</b></span>
-          <span id="exposure">21 reports · 2,574,020 miles</span>
+        <p id="pending"></p>
+        <div class="actions">
+          <a id="share" href="/">Scenario link</a>
+          <button id="reset">Reset</button>
         </div>
-        <div id="chart" class="chart" tabindex="0" role="slider"
-          aria-label="Insurance cost per mile by month" aria-valuemin="1"
-          aria-valuemax="10" aria-valuenow="10"></div>
-        <p id="trend-note" class="note">
-          <span id="trend-method">The headline uses Tesla’s Oct 18 cutoff (3.11M miles).
-          The chart pairs October reports with the full month (4.85M cumulative
-          miles through Oct 31, $0.1095/mi). November 2026 filings lag by about
-          a month.</span>
-          <span id="attribution">We calibrated car-days from
-          <a href="https://robotaxilog.com/">The Robotaxi Log</a>
-          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
-          to Tesla’s two mileage totals.</span>
-          <a href="methodology.html">Methodology</a>
-        </p>
-      </section>
+      </div>
       <section id="bridge">
         <h2>Cost of one large settlement</h2>
         <div class="split">
