@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "source": "https://www.tesla.com/robotaxi/safety",
+  "verified": "2026-12-25",
+  "start": "2026-01-22",
+  "end": "2026-10-18",
+  "first_month": "2026-02",
+  "scope": "Autonomous miles and incidents without an in-vehicle safety monitor, including remote assistance",
+  "headline": "3.1M",
+  "total": 3112541,
+  "cities": {"Austin":2118015,"Dallas":608130,"Houston":225964,"Miami":46262,"Orlando":61053,"Tampa":53117}
+}

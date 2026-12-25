@@ -1,0 +1,2397 @@
+{
+  "miles": {
+    "version": 1,
+    "source": "https://www.tesla.com/robotaxi/safety",
+    "verified": "2026-12-25",
+    "start": "2026-01-22",
+    "end": "2026-10-18",
+    "first_month": "2026-02",
+    "scope": "Autonomous miles and incidents without an in-vehicle safety monitor, including remote assistance",
+    "headline": "3.1M",
+    "total": 3112541,
+    "cities": {
+      "Austin": 2118015,
+      "Dallas": 608130,
+      "Houston": 225964,
+      "Miami": 46262,
+      "Orlando": 61053,
+      "Tampa": 53117
+    }
+  },
+  "ratio": 0.671,
+  "bands": {
+    "1": [
+      485.25,
+      970.5,
+      1941
+    ],
+    "2": [
+      5349,
+      5810,
+      6705
+    ],
+    "3": [
+      6705,
+      12515,
+      13410
+    ],
+    "4": [
+      12515,
+      25030,
+      50060
+    ]
+  },
+  "incidents": [
+    {
+      "id": "13781-17789",
+      "version": 1,
+      "month": "2026-11",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Heavy Truck",
+      "speed": 2,
+      "tow": "Yes Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Left",
+        "Rear"
+      ],
+      "partnerContact": [
+        "Front Left",
+        "Front Right"
+      ],
+      "narrative": "Summary:  The ADS was stopped at a red light at an intersection. A semi-truck stopped in the adjacent left lane with its right turn signal active began to steer toward the ADS. In response, the ADS increased vehicle speed to as fast as 2MPH and steered to the right, and the front right of the semi-truck collided with the rear left of the ADS. The ADS had no passengers in the vehicle.",
+      "pattern": "F",
+      "summary": "A semi turned toward the Tesla. The Tesla moved right before the truck struck its rear left.",
+      "tier": 3,
+      "propertyTier": 3,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        6705,
+        12515,
+        13410
+      ],
+      "eligible": true,
+      "matched": false
+    },
+    {
+      "id": "13781-17641",
+      "version": 1,
+      "month": "2026-11",
+      "city": "Houston",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 3,
+      "tow": "Yes Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Left",
+        "Front Left",
+        "Top",
+        "Front",
+        "Right",
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was turning left in a parking lot and made contact with a low-hanging metal chain at approximately 3MPH. The pole on the right side holding the chain fell and was dragged into the right side of the ADS. The ADS had no passengers in the vehicle.",
+      "pattern": "C",
+      "summary": "A chain brought down a pole that dragged along the Tesla.",
+      "tier": 3,
+      "propertyTier": 3,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        6705,
+        12515,
+        13410
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-17788",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Passenger Car",
+      "speed": 3,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Left"
+      ],
+      "partnerContact": [
+        "Front"
+      ],
+      "narrative": "Summary: The ADS was slowing down to yield for crossing traffic at a left turn when it was rear-ended by a passenger car. The ADS had two passengers in the vehicle.",
+      "pattern": "A",
+      "summary": "A passenger car rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17787",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Pickup Truck",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was stopped in traffic on a city street. A pickup truck that was stopped behind the ADS proceeded forward and rear-ended the ADS. The ADS had two passengers in the vehicle.",
+      "pattern": "A",
+      "summary": "A pickup truck rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17786",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Bus",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear"
+      ],
+      "partnerContact": [
+        "Front Left"
+      ],
+      "narrative": "Summary: The ADS was stopped in traffic on a city street. A transit bus that had been stopped behind the ADS, partially in the intersection, attempted to complete its left turn and pass the ADS on the ADS's left side. The front bike rack of the bus made contact with the ADS's rear left. The ADS had one passenger in the vehicle.",
+      "pattern": "F",
+      "summary": "A turning bus caught the Cybercab with its front bike rack.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17785",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "SUV",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear"
+      ],
+      "partnerContact": [
+        "Rear"
+      ],
+      "narrative": "Summary: The ADS slowed to a stop on a residential street and began reversing at less than 0.5MPH when an SUV backing out of a driveway struck the ADS's rear. The ADS had two passengers in the vehicle.",
+      "pattern": "B",
+      "summary": "An SUV backed out of a driveway and hit the slowly reversing Cybercab.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17784",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Pickup Truck",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear",
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Left",
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was stopped in traffic at an intersection in the right turn only lane with red circular traffic lights. The red lights transitioned to green and the ADS began to proceed forward and slowed to less than 0.5MPH before it was rear ended by a pick-up truck. There were no passengers in the vehicle.",
+      "pattern": "A",
+      "summary": "A pickup truck rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17783",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Left",
+        "Bottom"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was turning right in a parking lot and the rear right wheel made contact with a curb at approximately 1MPH. The ADS had three passengers in the vehicle.",
+      "pattern": "C",
+      "summary": "A wheel contacted the curb.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-17782",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other, see Narrative",
+      "speed": 45,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front",
+        "Front Right"
+      ],
+      "partnerContact": [
+        "Unknown"
+      ],
+      "narrative": "Summary: The ADS was proceeding straight behind a lead SUV when a chair came out from under the lead SUV and collided with the front and front left of the ADS. The ADS had two passengers in the vehicle.",
+      "pattern": "E",
+      "summary": "A chair came out from under a leading SUV and hit the Tesla.",
+      "tier": 3,
+      "propertyTier": 3,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        6705,
+        12515,
+        13410
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-17781",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Pickup Truck",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was turning left at an intersection with green circular traffic lights that is intended to yield for crosswalk traffic. During the turn, a pedestrian from the right sidewalk approached the crosswalk. The ADS slowed in response, reducing vehicle speed to a less than 1MPH as the pedestrian began crossing in the crosswalk. As the ADS was slowing down, a pickup truck that was turning behind the ADS rear-ended the ADS.",
+      "pattern": "A",
+      "summary": "A pickup truck rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17780",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Pole / Tree",
+      "speed": 2,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: Remote Support was providing remote assistance to the ADS. A Remote Support operator was turning right and was applying the accelerator pedal when exiting a parking lot and the right side of the ADS made contact with a utility pole at approximately 2MPH.  There were no passengers in the vehicle.",
+      "pattern": "C",
+      "summary": "A remote operator hit a pole.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-17779",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Pickup Truck",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was stopped in a right turn only lane and crept forward then came to a stop to yield for crossing traffic. A pickup truck behind the ADS proceeded forward and rear-ended the ADS. There were no passengers in the vehicle.",
+      "pattern": "A",
+      "summary": "A pickup truck rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17554",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Pickup Truck",
+      "speed": 2,
+      "tow": "Yes Subject Vehicle, Yes Crash Partner",
+      "bag": "Yes Subject Vehicle, Yes Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear"
+      ],
+      "partnerContact": [
+        "Front"
+      ],
+      "narrative": "Summary: The ADS was proceeding straight on a one-lane undivided street and came to a stop at an all-way stop intersection. The ADS then proceeded straight across the intersection. As the ADS was crossing the intersection, a high-speed pickup truck from the left cross street was approaching the intersection. The pickup truck was approaching with no illuminated headlights or running lights. The ADS slowed in response and activated its hazard lights and the pickup truck proceeded into the intersection against a stop sign without stopping. The pickup truck's front left collided with the rear left of the ADS. The ADS had no passengers in the vehicle. According to the Austin Police Department, from a media article, the driver of the pickup was alleged to have stabbed two people, fled the crime scene before colliding with the unoccupied Tesla Cybercab. Media Article: https://[XXX]",
+      "pattern": "G",
+      "summary": "A pickup ran a stop sign and struck the Tesla. Both vehicles were towed.",
+      "tier": 4,
+      "propertyTier": 4,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        12515,
+        25030,
+        50060
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17421",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "SUV",
+      "speed": 3,
+      "tow": "Yes Subject Vehicle, Unknown Crash Partner",
+      "bag": "Yes Crash Partner, No Subject Vehicle",
+      "injury": "Minor W/O Hospitalization",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Rear Right",
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was slowing for vehicle traffic behind a lead pickup truck that was also slowing. As the ADS came to a near stop, an SUV that was slowing to a near stop behind the ADS was rear-ended by a passenger car and pushed into the rear of the ADS. The ADS had no passengers in the vehicle. The driver of the passenger car that rear-ended the SUV reported pain but did not seek medical care and their vehicle had airbag deployment.",
+      "pattern": "A",
+      "summary": "A car pushed an SUV into the Cybercab. The car driver reported pain without seeking care.",
+      "tier": 5,
+      "propertyTier": 4,
+      "injuryCosts": [
+        7274.5,
+        14549.0,
+        29098.0
+      ],
+      "costs": [
+        19789.5,
+        39579.0,
+        79158.0
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17393",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Passenger Car",
+      "speed": 0,
+      "tow": "Yes Subject Vehicle, Yes Crash Partner",
+      "bag": "Yes Crash Partner, No Subject Vehicle",
+      "injury": "Unknown",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Rear Right",
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was stopped in vehicle traffic. A passenger vehicle that was slowing down behind the ADS, was rear-ended and pushed into the rear of the ADS. The ADS had one passenger in the vehicle.",
+      "pattern": "A",
+      "summary": "A car was pushed into the stopped Cybercab from behind.",
+      "tier": 4,
+      "propertyTier": 4,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        12515,
+        25030,
+        50060
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17305",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Passenger Car",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Right"
+      ],
+      "partnerContact": [
+        "Rear Right"
+      ],
+      "narrative": "Summary: The ADS was stopped in a parking lot when a passenger car backed into the ADS's right side.  There were no passengers in the vehicle",
+      "pattern": "B",
+      "summary": "A passenger car reversed into the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17304",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Left"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was making a left turn in a parking lot next to a parking garage. As the ADS turned, the front right of the ADS made contact with a metal gate at less than 1MPH. The ADS had no passengers in the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla hit a gate.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-17303",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "SUV",
+      "speed": 4,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Left"
+      ],
+      "partnerContact": [
+        "Front Left"
+      ],
+      "narrative": "Summary: The ADS was proceeding straight on a street going as fast as 29MPH. While the ADS was proceeding straight through an intersection with no traffic control for its direction of travel, an SUV stopped at a stop sign on the right cross street proceeded into the intersection toward the ADS. The ADS reduced vehicle speed to 4MPH while steering left before the front right of the SUV collided with the ADS's rear right side. The ADS had no passengers in the vehicle.",
+      "pattern": "G",
+      "summary": "An SUV entered the intersection and struck the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17302",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Other Fixed Object",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was turning left into an alley. As the ADS turned, the ADS's front made contact with a fence at approximately 1MPH. The ADS had two passengers in the vehicle. The right passenger was unbuckled at the time of the collision.",
+      "pattern": "C",
+      "summary": "The Tesla hit a fence.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-17301",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 6,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Top",
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was turning left into a parking lot and made contact with a metal chain that was blocking the entrance at approximately 6MPH. The ADS had two passengers in the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla hit a chain.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-17300",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "SUV",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front",
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was turning left at an intersection with green circular traffic lights. During the turn, pedestrians from the left sidewalk began crossing in the crosswalk. The ADS slowed in response, reducing vehicle speed to a near stop, before an SUV that was turning behind the ADS rear ended the ADS. The ADS had three passengers in the vehicle.",
+      "pattern": "A",
+      "summary": "An SUV rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17299",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Pickup Truck",
+      "speed": 0,
+      "tow": "Yes Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was stopped behind stopped vehicle traffic. A pick-up truck came to a stop behind the ADS, crept forward and rear ended the ADS. The ADS had two passengers in the vehicle.",
+      "pattern": "A",
+      "summary": "A pickup truck rear-ended the Tesla.",
+      "tier": 3,
+      "propertyTier": 3,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        6705,
+        12515,
+        13410
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17203",
+      "version": 1,
+      "month": "2026-10",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "SUV",
+      "speed": 0,
+      "tow": "Yes Subject Vehicle, Yes Crash Partner",
+      "bag": "Yes Crash Partner, No Subject Vehicle",
+      "injury": "Unknown",
+      "monitor": false,
+      "teslaContact": [
+        "Front"
+      ],
+      "partnerContact": [
+        "Front"
+      ],
+      "narrative": "Summary: The ADS was stopped at an intersection stop sign, waiting to turn left and yielding to crossing traffic. An SUV that was stopped behind traffic straight across at a stop sign drove into the oncoming lane passed traffic. The SUV then drove up to the intersection, stopped, and proceeded straight, crossing into the lane and path of a passenger vehicle from their right cross street. The front of the passenger vehicle collided with the right side of the SUV and the SUV's airbags were deployed. Post collision, the SUV's front was pushed into the ADS's lane and collided into the front of the ADS. The ADS was pushed backward, causing its rear to collide with the front of another SUV that was stopped behind it. The ADS had one rider present in the vehicle. The driver of the passenger vehicle from the original collision was transported to the hospital for unknown reason.",
+      "pattern": "F",
+      "summary": "An SUV struck by another car hit the Tesla and pushed it into another SUV. A driver went to hospital for an unknown reason.",
+      "tier": 4,
+      "propertyTier": 4,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        12515,
+        25030,
+        50060
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17191",
+      "version": 1,
+      "month": "2026-09",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 2,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "[Summary: The ADS made contact with a low-hanging chain when exiting a parking lot at approximately 2MPH. The ADS had no riders in the vehicle.]",
+      "pattern": "C",
+      "summary": "The Tesla hit a chain.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-17179",
+      "version": 2,
+      "month": "2026-09",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "SUV",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear"
+      ],
+      "partnerContact": [
+        "Front Left"
+      ],
+      "narrative": "Summary: The ADS was stopped in traffic on a street. An SUV from behind collided into the rear left of the ADS when changing lanes into the adjacent left lane. The ADS had one rider in the vehicle. Amended report to uncheck CBI for AUTOMATION FEATURE VERSION from original report.",
+      "pattern": "F",
+      "summary": "An SUV changing lanes struck the stopped Tesla on the rear left.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17178",
+      "version": 1,
+      "month": "2026-09",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Other Fixed Object",
+      "speed": 3,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Bottom"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS drove over a raised concrete edge of a parking lot, crossed over the sidewalk and drove down a curb at as high as 3MPH. The ADS had one rider present in the vehicle.",
+      "pattern": "C",
+      "summary": "The Cybercab crossed a raised edge, a sidewalk and a curb.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-17015",
+      "version": 1,
+      "month": "2026-09",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 29,
+      "tow": "Yes Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Minor W/ Hospitalization",
+      "monitor": false,
+      "teslaContact": [
+        "Bottom"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was proceeding straight near a work zone on a street and drove over a pothole at approximately 29MPH. The ADS had two riders present in the vehicle. One customer alleged they sought medical care.",
+      "pattern": "C",
+      "summary": "The Tesla crossed a pothole near roadworks. A rider reported seeking medical care.",
+      "tier": 5,
+      "propertyTier": 3,
+      "injuryCosts": [
+        14549.0,
+        29098,
+        58196
+      ],
+      "costs": [
+        21254.0,
+        41613,
+        71606
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-16941",
+      "version": 1,
+      "month": "2026-09",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Pickup Truck",
+      "speed": 0,
+      "tow": "Yes Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was proceeding straight in traffic on a street going as fast as 5MPH, slowed to a stop behind a lead passenger vehicle, and was rear-ended by a pickup truck.",
+      "pattern": "A",
+      "summary": "A pickup truck rear-ended the Tesla.",
+      "tier": 3,
+      "propertyTier": 3,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        6705,
+        12515,
+        13410
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-16733",
+      "version": 1,
+      "month": "2026-09",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Passenger Car",
+      "speed": 0,
+      "tow": "Yes Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Left"
+      ],
+      "partnerContact": [
+        "Rear"
+      ],
+      "narrative": "Summary: The ADS was approaching the exit of a parking lot going as fast as 4MPH and slowing to a stop to yield for crossing traffic as the navigation route was set to turn right. As the ADS was slowing to a stop, a passenger vehicle in an adjacent parking spot to the right began reversing out of its parking spot and collided into the right side of the ADS after the ADS came to a stop. The ADS had no passengers present in the vehicle.",
+      "pattern": "B",
+      "summary": "A passenger car reversed into the Tesla.",
+      "tier": 3,
+      "propertyTier": 3,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        6705,
+        12515,
+        13410
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-17193",
+      "version": 2,
+      "month": "2026-08",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Pickup Truck",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Right"
+      ],
+      "partnerContact": [
+        "Rear Right"
+      ],
+      "narrative": "Summary: The ADS was parked in a parking spot of a parking lot. A pickup truck parked straight ahead began to reverse from its parking spot. As the pickup truck was reversing, it backed into the front of the ADS. The ADS had no riders in the vehicle. Amended report to uncheck CBI for AUTOMATION FEATURE VERSION from original report.",
+      "pattern": "B",
+      "summary": "A pickup truck reversed into the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-16679",
+      "version": 1,
+      "month": "2026-08",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The remote support operator was in control of the vehicle and the vehicle was proceeding straight through an alley, with a utility pole on the right and a dumpster on the left, and made contact with the dumpster at approximately 1MPH. No passengers were present in the vehicle.",
+      "pattern": "C",
+      "summary": "A remote operator contacted a dumpster in an alley.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-16678",
+      "version": 1,
+      "month": "2026-08",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "SUV",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front"
+      ],
+      "partnerContact": [
+        "Front"
+      ],
+      "narrative": "Summary: The ADS was stopped on a residential street between a concrete mixer truck on the right and a parked SUV on the left. The remote support operator remotely took control and while moving forward, the vehicle made contact with the SUV at approximately 0.40MPH. The ADS had no passengers present in the vehicle.",
+      "pattern": "H",
+      "summary": "A remote operator maneuvering between vehicles contacted a parked SUV.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-16677",
+      "version": 1,
+      "month": "2026-08",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Left"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was turning left in an alley and made contact with a utility meter at approximately 0.45MPH. The ADS had no passengers present in the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla hit a utility meter.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-16676",
+      "version": 1,
+      "month": "2026-08",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "SUV",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was stopped at a yield sign at an intersection and yielding to crossing traffic to make a right turn, when it was rear-ended by an SUV. The ADS had three passengers in the vehicle.",
+      "pattern": "A",
+      "summary": "An SUV rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-16675",
+      "version": 1,
+      "month": "2026-08",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Left"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was turning left into an alley between an unmanned bicycle standing upright on the road to the left and a guardrail on the right and made contact with the guardrail at approximately 0.25MPH. The ADS had no passengers present in the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla hit a guardrail.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-16674",
+      "version": 1,
+      "month": "2026-08",
+      "city": "Tampa",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 4,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Top",
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was stopped at the exit of a parking lot with the right turn signal activated. The ADS proceeded with its right turn to follow the navigation route and at approximately 4MPH made contact with a low-hanging metal chain with an octagonal sign hanging from the chain that was blocking the exit. The ADS had no passengers present in the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla hit a chain.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-16673",
+      "version": 1,
+      "month": "2026-08",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "Pickup Truck",
+      "speed": 3,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS was proceeding straight on a street going as fast as 27MPH. While the ADS was proceeding straight through an intersection with no traffic control for its direction of travel, a pickup truck stopped at a stop sign on the left cross street proceeded into the intersection toward the ADS. The ADS reduced vehicle speed to 3MPH while steering right before the pickup truck collided with its left side. The ADS had no passengers present in the vehicle.",
+      "pattern": "G",
+      "summary": "A pickup truck entered the intersection and struck the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-16672",
+      "version": 1,
+      "month": "2026-08",
+      "city": "Austin",
+      "model": "Cybercab",
+      "partner": "Other Fixed Object",
+      "speed": 5,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Bottom"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was proceeding straight in a parking lot going as fast as 5MPH and drove into a large pothole filled with water. The ADS had a safety monitor present in the vehicle with no passengers.",
+      "pattern": "C",
+      "summary": "The Cybercab entered a water-filled pothole in a parking lot.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-16671",
+      "version": 1,
+      "month": "2026-08",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 3,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was turning left into a parking lot to follow the navigation route and at approximately 3MPH, made contact with a low-hanging metal chain that was blocking the entrance of the parking lot. The ADS had no passengers present in the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla hit a chain.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-16294",
+      "version": 1,
+      "month": "2026-07",
+      "city": "Houston",
+      "model": "Model Y",
+      "partner": "SUV",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: The ADS slowed to a stop in Lane #3, the right-turn-only lane of a three-lane street at an intersection faced with red circular traffic lights. Vehicles in the adjacent lanes were stopped. The ADS then crept forward toward the intersection and slowed to a stop as a crossing SUV came into view from the perpendicular left. While stopped for cross traffic, the ADS was rear-ended by an SUV. The ADS had no passengers present in the vehicle.",
+      "pattern": "A",
+      "summary": "An SUV rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-16256",
+      "version": 2,
+      "month": "2026-07",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Left",
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was stopped at the exit of a parking lot with the right turn signal activated. The ADS proceeded with its right turn to follow the navigation route and made contact with a low-hanging metal chain at approximately 2MPH that was blocking the exit. The ADS had no passengers present in the vehicle. 09/[XXX]/2026: Tesla is filing an updated report to amend the Incident Time",
+      "pattern": "C",
+      "summary": "The Tesla hit a chain.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-16255",
+      "version": 1,
+      "month": "2026-07",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Left"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The ADS was slowly maneuvering at less than 1MPH around the left side of a shuttle bus stopped along the right curb with its hazard lights on in the hotel driveway and made contact with a metal bollard on the left side. The ADS passenger vehicle had two passengers present in the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla hit a bollard.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-15809",
+      "version": 1,
+      "month": "2026-06",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "SUV",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Rear Left"
+      ],
+      "partnerContact": [
+        "Front"
+      ],
+      "narrative": "Summary: The ADS was stopped at an intersection on a four-lane street in Lane #1, at a red left arrow light in the left-turn-only lane. An SUV behind the ADS activated their right turn signal and initiated a lane change into Lane #2, a straight-through lane, and collided with the left side of a passenger vehicle that was proceeding straight in Lane #2, before colliding with the right side of the ADS. There were no passengers.",
+      "pattern": "F",
+      "summary": "An SUV changed lanes, struck a car and then struck the stopped Tesla.",
+      "tier": 3,
+      "propertyTier": 3,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        6705,
+        12515,
+        13410
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-15808",
+      "version": 1,
+      "month": "2026-06",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "Passenger Car",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Right"
+      ],
+      "partnerContact": [
+        "Rear Right"
+      ],
+      "narrative": "Summary: The ADS was pulled over and in park on the right side of an alleyway. A passenger vehicle that was parked to the right reversed and collided with the right side of the ADS. There were no passengers.",
+      "pattern": "B",
+      "summary": "A passenger car reversed into the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-15342",
+      "version": 1,
+      "month": "2026-06",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "SUV",
+      "speed": 0,
+      "tow": "Yes Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front"
+      ],
+      "partnerContact": [
+        "Rear Left"
+      ],
+      "narrative": "[Summary: The Tesla ADS was proceeding straight in a parking lot behind an SUV. As the SUV came to stop, the ADS came to a stop behind the SUV. The SUV proceeded to reverse and made contact with the ADS's front. The ADS had one passenger present in the vehicle.]",
+      "pattern": "B",
+      "summary": "An SUV reversed into the Tesla.",
+      "tier": 3,
+      "propertyTier": 3,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        6705,
+        12515,
+        13410
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-15400",
+      "version": 1,
+      "month": "2026-05",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Heavy Truck",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Left"
+      ],
+      "partnerContact": [
+        "Rear"
+      ],
+      "narrative": "Summary: The Tesla ADS was proceeding straight on a residential street behind a construction truck. As the construction truck came to a reduced roadway width created by cars parked on the side of the road, the ADS followed behind the construction truck through the area of reduced roadway width. The construction truck stopped abruptly, forcing the Tesla ADS to stop in the area of reduced roadway width, then the truck reversed into the Tesla ADS's front right. The ADS did not have any passenger present in the vehicle.",
+      "pattern": "B",
+      "summary": "A construction truck stopped on a narrow street and reversed into the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": true
+    },
+    {
+      "id": "13781-15399",
+      "version": 1,
+      "month": "2026-05",
+      "city": "Dallas",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 5,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The Tesla ADS made a right turn into an entrance of a parking lot. As the ADS entered the parking lot, the ADS made contact with a thin metal chain that was blocking the entrance of the parking lot. The ADS did not have any passenger present in the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla hit a chain.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-15395",
+      "version": 1,
+      "month": "2026-05",
+      "city": "Houston",
+      "model": "Model Y",
+      "partner": "Pole / Tree",
+      "speed": 2,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": false,
+      "teslaContact": [
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: The Tesla ADS was stopped on a dead end residential road. While the ADS was being supported remotely out of the dead end road, the vehicle entered a grassy slope. As the remote assistance operator continued to recover the vehicle, they made contact with a hidden tree stump. The ADS did not have any passenger present in the vehicle",
+      "pattern": "C",
+      "summary": "During remote assistance on a grassy slope, the Tesla contacted a hidden stump.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": true
+    },
+    {
+      "id": "13781-15017",
+      "version": 1,
+      "month": "2026-04",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Pickup Truck",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "The Tesla ADS was stopped in traffic in the left turn only lane with a solid red left arrow light.  A pickup truck approached the rear of the stopped ADS.  The pickup truck came to a stop behind the ADS.  Moments later, the pickup truck proceeded forward and rear ended the ADS.  The ADS had a safety monitor present in the vehicle with no passengers.",
+      "pattern": "A",
+      "summary": "A pickup truck rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": false
+    },
+    {
+      "id": "13781-14631",
+      "version": 1,
+      "month": "2026-03",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Passenger Car",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: The Tesla ADS was stopped at an intersection in the left turn only lane with a flashing yellow left arrow light as an oncoming vehicle was approaching. A passenger vehicle that had been stopped behind the ADS proceeded forward and rear ended the ADS. The ADS had a safety monitor present in the vehicle with no passengers.",
+      "pattern": "A",
+      "summary": "A passenger car rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": false
+    },
+    {
+      "id": "13781-14630",
+      "version": 1,
+      "month": "2026-03",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Pickup Truck",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary:\u00c2\u00a0The Tesla ADS was stopped at a stop sign. A truck behind the ADS proceeded forward and rear ended the ADS. The ADS had a safety monitor present in the vehicle with one passenger.",
+      "pattern": "A",
+      "summary": "A pickup truck rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": false
+    },
+    {
+      "id": "13781-14043",
+      "version": 2,
+      "month": "2026-01",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 9,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Left",
+        "Bottom"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS was proceeding straight on a street and the safety monitor requested support to assist with vehicle navigation. The teleoperator\u00c2\u00a0took over vehicle control when the ADS was stopped and proceeded straight on the street. The Tesla vehicle made contact with a temporary barricade for a construction site at approximately 9MPH, scraping the front-left fender and tire. Safety monitor was present and no passengers were inside the vehicle.",
+      "pattern": "C",
+      "summary": "A remote operator made contact with a barricade.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-13648",
+      "version": 2,
+      "month": "2026-01",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Bus",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Left",
+        "Front"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS was stopped at an intersection with a red light in the left most lane (the adjacent right lane next to the ADS was blocked off with construction barriers). While the ADS remained stopped, a metrobus from the perpendicular left of the ADS made a right turn into the lane nearest the ADS. As the metrobus made the right turn, the bicycle rack in front of the metrobus sideswiped the ADS's left side. Safety monitor and two passengers were present.",
+      "pattern": "F",
+      "summary": "A bus sideswiped the stopped Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": false
+    },
+    {
+      "id": "13781-13646",
+      "version": 2,
+      "month": "2026-01",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 2,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Bottom"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS  was reversing in a parking lot. As the ADS was reversing into an empty parking space, the ADS's right rear tire made contact with a corner of a curb. Safety monitor was present and no passengers were inside the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla reversed into a curb.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-13645",
+      "version": 2,
+      "month": "2026-01",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Pole / Tree",
+      "speed": 1,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS started reversing  after encountering a blocked alley.  As the ADS was reversing, the ADS's rear end made contact with a wooden electrical pole. Safety monitor was present and no passengers were inside the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla reversed into a pole.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-13644",
+      "version": 2,
+      "month": "2026-01",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Heavy Truck",
+      "speed": 4,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Left"
+      ],
+      "partnerContact": [
+        "Rear"
+      ],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS  was proceeding straight on a street, where space was minimal due to a parked heavy duty tow truck and a parked passenger vehicle on the either side of the street. As the ADS continued straight, the ADS's left side mirror made contact with the heavy duty tow truck's left side of the bed. Safety monitor and one passenger were present.",
+      "pattern": "C",
+      "summary": "The Tesla brushed a parked truck\u2019s mirror.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-13647",
+      "version": 2,
+      "month": "2025-12",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 17,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Bottom"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS  was proceeding straight on a two lane street in the #2 lane. As the ADS continued straight on the street, the ADS's rear right tire proceeded over an uneven pavement that punctured the rear right tire. As the ADS reduced vehicle speed to approximately 18MPH while pulling over to the side of the road, the ADS's rear right tire made contact with the corner of a right curb. The ADS initiated a minimal risk condition maneuver due to the loss in tire pressure. Safety monitor and a passenger were present inside the vehicle.",
+      "pattern": "C",
+      "summary": "Uneven pavement punctured the right rear tire.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-13237",
+      "version": 2,
+      "month": "2025-11",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other, see Narrative",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Rear Left",
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS was stopped behind traffic at an intersection with a red light. A person on a motor scooter (VRU) approached the ADS from behind and moved into a gap directly behind the ADS. As the VRU was directly behind the stopped ADS, the VRU steered right and made contact with the ADS's rear end. Afterwards the VRU hopped the right curb and continued to proceed straight on the sidewalk. Safety monitor and passenger were present in the vehicle.",
+      "pattern": "D",
+      "summary": "A scooter hit the stopped Tesla.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": true,
+      "matched": false
+    },
+    {
+      "id": "13781-11986",
+      "version": 3,
+      "month": "2025-10",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other, see Narrative",
+      "speed": 18,
+      "tow": "Yes Subject Vehicle, Unknown Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS made a left turn onto a residential street. As the ADS passed a residential house, with a dump trailer parked in the driveway and the trailer's gooseneck hitch sticking out into the street, the ADS's side mirror made contact with the gooseneck hitch. Safety monitor was present and no passengers were inside the vehicle.",
+      "pattern": "C",
+      "summary": "The Tesla struck a trailer hitch protruding from a driveway.",
+      "tier": 3,
+      "propertyTier": 3,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        6705,
+        12515,
+        13410
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-11787",
+      "version": 2,
+      "month": "2025-09",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Animal",
+      "speed": 27,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Front Left"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS was proceeding straight in the center lane of the three lane street. As the Tesla ADS was approaching a green light at an intersection, a dog perpendicular to the Tesla vehicle is seen running into the intersection from the right. The Tesla ADS reduced vehicle speed and steered to the left. The dog proceeded to run onto the main road and toward the Tesla ADS's lane and path. The Tesla ADS continued to reduce vehicle speed and biased left in lane. The dog ran toward the Tesla and made contact with the bottom of the Tesla ADS's front right bumper which caused the dog to be pushed to the right, into the lane and path of an approaching van. As the Tesla ADS continued to proceed forward, the dog appeared behind the van and was seen running away from the street, only to turn around and run back toward the street. Safety monitor was present and no passengers were inside the vehicle.",
+      "pattern": "E",
+      "summary": "A dog crossed the path of the moving Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-11786",
+      "version": 2,
+      "month": "2025-09",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Non-Motorist: Cyclist",
+      "speed": 0,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS was stopped in a straight through lane with other vehicles stopped at a red light. A pedicab, approaching from behind in the bike lane on the right, made contact with the right side mirror of the stopped ADS as it rode by. Safety monitor was present and no passengers were inside the vehicle.",
+      "pattern": "D",
+      "summary": "A pedicab hit the stopped Tesla.",
+      "tier": 1,
+      "propertyTier": 1,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        485.25,
+        970.5,
+        1941
+      ],
+      "eligible": true,
+      "matched": false
+    },
+    {
+      "id": "13781-11784",
+      "version": 2,
+      "month": "2025-09",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Passenger Car",
+      "speed": 6,
+      "tow": "Yes Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Right"
+      ],
+      "partnerContact": [
+        "Rear Right"
+      ],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS proceeded straight in a parking lot. A passenger vehicle came into view while reversing from a perpendicular parking aisle on the right, which was marked for entry only, and was moving toward the Tesla ADS in the wrong direction against directional road markings. The Tesla ADS reduced vehicle speed and steered to the left. The reversing passenger vehicle continued reversing  and made contact with the right side of the Tesla vehicle. Safety monitor was present and no passengers were inside the vehicle.",
+      "pattern": "B",
+      "summary": "A passenger car reversed into the Tesla.",
+      "tier": 3,
+      "propertyTier": 3,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        6705,
+        12515,
+        13410
+      ],
+      "eligible": true,
+      "matched": false
+    },
+    {
+      "id": "13781-11687",
+      "version": 3,
+      "month": "2025-09",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 6,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS was stopped in the bi-directional turn lane (or center left turn lane) of a five lane road with its left indicator active. When the two lanes of oncoming traffic were clear, the ADS made an unprotected left turn into an entrance of a parking lot. As the ADS entered the parking lot, the ADS made contact with a metal chain. The ADS had a safety monitor present with one passenger in the vehicle. On 03/20/2026, while submitting this report and removing confidential or personally identifying information, the report was submitted in error indicating airbag deployment and tow for the subject vehicle. This is in error and the reports were updated to reflect that no airbags were deployed and no tow of the Tesla vehicle was conducted.",
+      "pattern": "C",
+      "summary": "The Tesla hit a chain.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-11507",
+      "version": 2,
+      "month": "2025-07",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "SUV",
+      "speed": 0,
+      "tow": "No Subject Vehicle, Unknown Crash Partner",
+      "bag": "No Subject Vehicle, Unknown Crash Partner",
+      "injury": "Property Damage. No Injured Reported",
+      "monitor": true,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS was stopped at a red light at an intersection. An SUV that had been stopped behind the ADS crept forward and rear ended the ADS. Safety monitor was present and no passengers were inside the vehicle.",
+      "pattern": "A",
+      "summary": "An SUV rear-ended the Tesla.",
+      "tier": 2,
+      "propertyTier": 2,
+      "injuryCosts": [
+        0,
+        0,
+        0
+      ],
+      "costs": [
+        5349,
+        5810,
+        6705
+      ],
+      "eligible": true,
+      "matched": false
+    },
+    {
+      "id": "13781-11459",
+      "version": 3,
+      "month": "2025-07",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "Other Fixed Object",
+      "speed": 8,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Minor W/O Hospitalization",
+      "monitor": true,
+      "teslaContact": [
+        "Front Right"
+      ],
+      "partnerContact": [],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS was stopped on the right side of the street. Safety monitor requested support to assist with the Tesla ADS not proceeding forward. The teleoperator took over vehicle control and gradually increased vehicle speed and turned the Tesla ADS left toward the left side of the street. The Tesla vehicle was driven up the curb and made contact with a metal fence. The safety monitor was present and no passengers were inside the vehicle.  On 03/20/2026, while submitting this report and removing confidential or personally identifying information, the report was submitted in error indicating airbag deployment and tow for the subject vehicle. This is in error and the reports were updated to reflect that no airbags were deployed and no tow of the Tesla vehicle was conducted.",
+      "pattern": "C",
+      "summary": "A remote operator drove over a curb into a metal fence. The amended filing corrects earlier tow and airbag entries.",
+      "tier": 5,
+      "propertyTier": 2,
+      "injuryCosts": [
+        7274.5,
+        14549.0,
+        29098.0
+      ],
+      "costs": [
+        12623.5,
+        20359.0,
+        35803.0
+      ],
+      "eligible": false,
+      "matched": false
+    },
+    {
+      "id": "13781-11375",
+      "version": 4,
+      "month": "2025-07",
+      "city": "Austin",
+      "model": "Model Y",
+      "partner": "SUV",
+      "speed": 2,
+      "tow": "No Subject Vehicle, No Crash Partner",
+      "bag": "No Subject Vehicle, No Crash Partner",
+      "injury": "Minor W/ Hospitalization",
+      "monitor": true,
+      "teslaContact": [
+        "Rear Right"
+      ],
+      "partnerContact": [
+        "Front Right"
+      ],
+      "narrative": "Summary: This updated report does not report a new incident or make any material changes to the factual record. It only removes confidential or personally identifying information to make the incident narrative publicly available. The Tesla ADS was in the right turn only slip lane with a yield sign yielding for cross traffic from the left. The ADS was stopped then creeped forward up to 2MPH while continuing to yield for cross traffic and was rear-ended by an SUV behind the ADS. The ADS had a safety monitor present with no passengers in the vehicle. On 07/29 Tesla received notice that the safety monitor reported a minor complaint of pain and later sought medical evaluation.",
+      "pattern": "A",
+      "summary": "An SUV rear-ended the Tesla as it yielded. The safety monitor later sought medical evaluation.",
+      "tier": 5,
+      "propertyTier": 2,
+      "injuryCosts": [
+        14549.0,
+        29098,
+        58196
+      ],
+      "costs": [
+        19898.0,
+        34908,
+        64901
+      ],
+      "eligible": true,
+      "matched": false
+    }
+  ],
+  "pending": [],
+  "default": {
+    "count": 45,
+    "gross": 356319.5,
+    "eligible": 276014.0,
+    "net": 356319.5,
+    "total": 531027.5707898658,
+    "perMile": 0.17060902034378528
+  }
+}

@@ -41,16 +41,16 @@ jobs:
       - name: Run analysis
         run: python scripts/analyze_tesla_incidents.py
 
-      - name: Sync app.js chart data
-        run: python scripts/sync_app_data.py
+      - name: Build insurance scenarios
+        run: python scripts/build_cost_model.py
 
       - name: Check for changes
         id: changes
         run: |
-          # Check both data/ and docs/app.js for changes
+          # Check both data/ and docs/data/ docs/data.json for changes
           CHANGED=false
           git diff --quiet data/ || CHANGED=true
-          git diff --quiet docs/app.js || CHANGED=true
+          git diff --quiet docs/data/ docs/data.json || CHANGED=true
           if [ "$CHANGED" = true ]; then
             echo "changed=true" >> $GITHUB_OUTPUT
           fi
@@ -60,7 +60,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/ docs/app.js
+          git add data/ docs/data/ docs/data.json
           git commit -m "Update Tesla Robotaxi analysis data - $(date +'%Y-%m-%d')"
           git push
 
@@ -70,28 +70,10 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Date:** $(date +'%Y-%m-%d %H:%M UTC')" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          if [ -f data/analysis_results.json ]; then
-            echo "### Results" >> $GITHUB_STEP_SUMMARY
-            echo '```json' >> $GITHUB_STEP_SUMMARY
-            cat data/analysis_results.json | python -c "
-          import sys, json
-          data = json.load(sys.stdin)
-          print(f\"Incidents: {data.get('incident_count', 'N/A')}\")
-          print(f\"Data Source: {data.get('data_source', 'N/A')}\")
-          scenarios = data.get('scenarios', {})
-          for name, info in scenarios.items():
-              incidents = info.get('incidents', [])
-              if incidents:
-                  final = incidents[-1]
-                  mpi = final.get('cumulative_miles_per_incident', 0)
-                  print(f\"{name}: {mpi:,.0f} miles/incident\")
-          "
-            echo '```' >> $GITHUB_STEP_SUMMARY
-          else
-            echo "No analysis results found." >> $GITHUB_STEP_SUMMARY
-          fi
+          python -c "import json; print(json.load(open('docs/data/cost.json'))['default'])" >> "$GITHUB_STEP_SUMMARY"
 
   scrape-fleet-data:
+    needs: update-data
     runs-on: ubuntu-latest
     permissions:
       contents: write

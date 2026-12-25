@@ -30,7 +30,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SUBSCRIBERS_PATH = PROJECT_ROOT / 'data' / 'subscribers.json'
 ANALYSIS_PATH = PROJECT_ROOT / 'data' / 'analysis_results.json'
 FLEET_DATA_PATH = PROJECT_ROOT / 'data' / 'fleet_data.json'
-TRACKER_URL = 'https://kangning-huang.github.io/tesla_robotaxi_mile_per_incident_tracker/'
+TRACKER_URL = 'https://robotaxi-safety-tracker.com/'
 
 
 def load_env():
@@ -76,10 +76,7 @@ def _extract_metrics(analysis, fleet_data):
 
     if analysis:
         incidents = analysis.get('incidents', [])
-        trend = analysis.get('trend_analysis', {})
         summary = analysis.get('summary', {})
-        best_fit = trend.get('best_fit', {})
-        exp_model = trend.get('all_models', {}).get('exponential', {})
         stoppages = analysis.get('service_stoppages', [])
 
         latest = incidents[-1] if incidents else {}
@@ -90,12 +87,6 @@ def _extract_metrics(analysis, fleet_data):
         metrics['latest_incident_date'] = latest.get('incident_date')
         metrics['service_start'] = analysis.get('service_start')
         metrics['analysis_date'] = analysis.get('analysis_date', '')[:10]
-
-        # Trend info
-        metrics['best_model'] = trend.get('best_model', 'N/A')
-        metrics['r_squared_raw'] = best_fit.get('r_squared')
-        metrics['current_trend'] = best_fit.get('current_trend', 'N/A')
-        metrics['doubling_time_raw'] = exp_model.get('doubling_time_days')
 
         # Service stoppages
         metrics['stoppages'] = stoppages
@@ -129,10 +120,6 @@ def build_email_html(analysis, fleet_data=None):
     cumulative_mpi = _fmt(m.get('cumulative_mpi_raw'))
     total_miles = _fmt(m.get('total_miles_raw'))
     total_incidents = m.get('total_incidents', 'N/A')
-    doubling_time = _fmt(m.get('doubling_time_raw'), '{:.0f}')
-    r_squared = _fmt(m.get('r_squared_raw'), '{:.3f}')
-    best_model = m.get('best_model', 'N/A')
-    current_trend = m.get('current_trend', 'N/A')
     austin = m.get('austin_vehicles')
     bayarea = m.get('bayarea_vehicles')
     fleet_total = (austin or 0) + (bayarea or 0) if austin or bayarea else None
@@ -142,23 +129,6 @@ def build_email_html(analysis, fleet_data=None):
         fleet_line = f'{austin} Austin (autonomous) + {bayarea} Bay Area (w/ safety driver) = {fleet_total} total'
     else:
         fleet_line = None
-
-    # Trend narrative
-    if best_model != 'N/A' and doubling_time != 'N/A':
-        trend_narrative = (
-            f'The best-fit trend model is <strong style="color:#ffffff;">{best_model}</strong> '
-            f'(R&sup2;&nbsp;=&nbsp;{r_squared}). '
-            f'The exponential model estimates safety is doubling approximately every '
-            f'<strong style="color:#22c55e;">{doubling_time}&nbsp;days</strong>.'
-        )
-    elif m.get('total_incidents') is not None:
-        trend_narrative = 'Trend data is still being calculated. Check the dashboard for updates.'
-    else:
-        trend_narrative = 'Analysis data is not yet available.'
-
-    # Current trend badge
-    trend_color = '#22c55e' if current_trend == 'improving' else '#ef4444' if current_trend == 'worsening' else '#f59e0b'
-    trend_label = current_trend.capitalize() if current_trend != 'N/A' else 'N/A'
 
     # Service stoppage note
     stoppage_html = ''
@@ -207,23 +177,12 @@ def build_email_html(analysis, fleet_data=None):
         </tr>
         <tr>
           <td style="padding:12px 8px; border-bottom:1px solid #27272a;">
-            <span style="color:#a1a1aa; font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Total Incidents</span><br>
+            <span style="color:#a1a1aa; font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Austin Reports</span><br>
             <span style="color:#ffffff; font-size:24px; font-weight:700;">{total_incidents}</span>
           </td>
           <td style="padding:12px 8px; border-bottom:1px solid #27272a; text-align:right;">
-            <span style="color:#a1a1aa; font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Total Miles Driven</span><br>
+            <span style="color:#a1a1aa; font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Estimated Austin Miles</span><br>
             <span style="color:#ffffff; font-size:24px; font-weight:700;">{total_miles}</span>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:12px 8px;">
-            <span style="color:#a1a1aa; font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Safety Doubling Time</span><br>
-            <span style="color:#22c55e; font-size:20px; font-weight:600;">{doubling_time}</span>
-            <span style="color:#71717a; font-size:13px;"> days</span>
-          </td>
-          <td style="padding:12px 8px; text-align:right;">
-            <span style="color:#a1a1aa; font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Current Trend</span><br>
-            <span style="color:{trend_color}; font-size:20px; font-weight:600;">{trend_label}</span>
           </td>
         </tr>
       </table>
@@ -240,7 +199,7 @@ def build_email_html(analysis, fleet_data=None):
     <!-- Trend Narrative -->
     <div style="background:#161616; border:1px solid #27272a; border-radius:12px; padding:20px; margin-bottom:24px;">
       <p style="color:#a1a1aa; font-size:14px; line-height:1.7; margin:0;">
-        {trend_narrative}
+        Austin estimates use 115 miles per vehicle per day. The latest interval ends at month-end and divides mileage since the prior reporting month by that month’s report count.
       </p>
     </div>
 {stoppage_html}
@@ -283,10 +242,8 @@ def build_email_text(analysis, fleet_data=None):
     if m.get('total_incidents') is not None:
         lines.append(f'Latest Interval:    {_fmt(m.get("latest_mpi_raw"))} miles/incident')
         lines.append(f'Cumulative MPI:     {_fmt(m.get("cumulative_mpi_raw"))} miles/incident')
-        lines.append(f'Total Incidents:    {m["total_incidents"]}')
-        lines.append(f'Total Miles Driven: {_fmt(m.get("total_miles_raw"))}')
-        lines.append(f'Safety Doubling:    ~{_fmt(m.get("doubling_time_raw"), "{:.0f}")} days')
-        lines.append(f'Current Trend:      {m.get("current_trend", "N/A").capitalize()}')
+        lines.append(f'Austin Reports:    {m["total_incidents"]}')
+        lines.append(f'Estimated Austin Miles: {_fmt(m.get("total_miles_raw"))}')
 
         austin = m.get('austin_vehicles')
         bayarea = m.get('bayarea_vehicles')
